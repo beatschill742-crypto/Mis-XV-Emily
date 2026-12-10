@@ -656,7 +656,7 @@
                     Sábado 13 de Marzo de 2027
                 </p>
 
-                <!-- Fotografía Exterior del Salón (nombra tu archivo salon.jpg, salon.jpeg o salon.png) -->
+                <!-- Fotografía Exterior del Salón (salon.png) -->
                 <div onclick="openSalonLightbox()"
                     class="group relative max-w-md mx-auto mb-6 rounded-2xl p-2 bg-white border border-palorosa-300/70 shadow-[0_12px_28px_rgba(154,78,95,0.14)] cursor-pointer overflow-hidden">
                     <!-- Esquinas tipo espejo -->
@@ -666,9 +666,9 @@
 
                     <div class="relative overflow-hidden rounded-xl aspect-[16/10] bg-pastel-100">
                         <img id="salon-exterior-img"
-                            src="salon.jpg"
+                            src="salon.png"
                             alt="Fachada exterior de Salón Florencia"
-                            onerror="handleSalonImageFallback(this)"
+                            onerror="window.handleSalonImageFallback && window.handleSalonImageFallback(this)"
                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                         <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-palorosa-900/70 via-palorosa-900/20 to-transparent py-2.5 px-3 flex items-center justify-end">
                             <span class="text-[10px] text-white/95 font-semibold tracking-wider uppercase flex items-center gap-1">
@@ -1973,12 +1973,12 @@
         document.querySelectorAll('.reveal-block').forEach(el => revealObserver.observe(el));
 
         // --------------------------------------------------
-        // 8. CARGA INTELIGENTE DE IMAGEN "salon" + VISOR LIGHTBOX
-        //    (Detecta automáticamente salon.jpg, salon.jpeg, salon.png, salon.webp o salon)
+        // 8. CARGA DIRECTA DE IMAGEN "salon.png" + VISOR LIGHTBOX
         // --------------------------------------------------
-        const SALON_FALLBACK_FILES = ['salon.jpeg', 'salon.png', 'salon.webp', 'salon.JPG', 'salon.JPEG', 'salon.PNG', 'salon'];
+        const SALON_FALLBACK_FILES = ['salon.PNG', 'Salon.png', 'Salon.PNG', 'salon.jpg', 'salon.jpeg', 'salon.webp'];
 
         function handleSalonImageFallback(imgEl) {
+            if (!imgEl) return;
             const attempt = parseInt(imgEl.dataset.tryIndex || '0', 10);
             if (attempt < SALON_FALLBACK_FILES.length) {
                 imgEl.dataset.tryIndex = String(attempt + 1);
@@ -1988,6 +1988,15 @@
                 imgEl.src = 'https://placehold.co/800x500/fbe4ec/783847?text=Sal%C3%B3n+Florencia+%E2%80%A2+Exterior';
             }
         }
+        window.handleSalonImageFallback = handleSalonImageFallback;
+
+        // Si la imagen intentó cargar antes de que iniciara el script, verifica y reintenta al instante
+        (function verifySalonPngLoaded() {
+            const salonImg = document.getElementById('salon-exterior-img');
+            if (salonImg && salonImg.complete && salonImg.naturalWidth === 0) {
+                handleSalonImageFallback(salonImg);
+            }
+        })();
 
         function openSalonLightbox() {
             const modal = document.getElementById('salon-lightbox');
