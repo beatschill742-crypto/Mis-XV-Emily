@@ -210,6 +210,21 @@
             height: 1px;
             background: linear-gradient(90deg, transparent 0%, rgba(181, 101, 118, 0.4) 30%, rgba(255, 255, 255, 1) 50%, rgba(181, 101, 118, 0.4) 70%, transparent 100%);
         }
+
+        /* Superficie táctil para la tarjeta Rasca y Descubre sin mover el scroll mientras rascas */
+        .scratch-canvas-touch {
+            touch-action: none;
+            cursor: pointer;
+        }
+
+        /* Vinilo / Disco espejo giratorio para la cabina DJ */
+        @keyframes spinVinylRecord {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-vinyl {
+            animation: spinVinylRecord 7s linear infinite;
+        }
     </style>
 </head>
 <body class="text-palorosa-900 font-sans antialiased overflow-x-hidden selection:bg-palorosa-300 selection:text-white">
@@ -608,33 +623,60 @@
                     <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-palorosa-600 font-semibold mt-1 block">Seg</span>
                 </div>
             </div>
+
+            <!-- Botones 1-Clic para Agendar Recordatorio en el Celular -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mis+XV+A%C3%B1os+-+Emily+%F0%9F%8E%80%E2%9C%A8&dates=20270313T190000/20270314T020000&details=Celebraci%C3%B3n+de+los+XV+A%C3%B1os+de+Emily+en+Sal%C3%B3n+Florencia.+Dress+Code:+Formal+(Palo+de+Rosa+reservado+para+la+quincea%C3%B1era).&location=Sal%C3%B3n+Florencia,+31+de+Julio+de+1859+6,+Leyes+de+Reforma+3ra+Secc,+Iztapalapa,+09310+CDMX"
+                    target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 hover:bg-white text-palorosa-700 border border-palorosa-300/80 text-[11px] font-bold tracking-[0.16em] uppercase shadow-sm transition-transform active:scale-95">
+                    <span>📅</span> Google Calendar
+                </a>
+                <button type="button" onclick="downloadEmilyICS()"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pastel-100/90 hover:bg-white text-palorosa-800 border border-palorosa-300/70 text-[11px] font-bold tracking-[0.16em] uppercase shadow-sm transition-transform active:scale-95">
+                    <span>📲</span> Guardar en iPhone / Celular
+                </button>
+            </div>
         </section>
 
-        <!-- 4. RECEPCIÓN & UBICACIÓN (SALÓN FLORENCIA) -->
+        <!-- 4. RECEPCIÓN & UBICACIÓN (SALÓN FLORENCIA + FOTO EXTERIOR "salon") -->
         <section class="reveal-block opacity-0 translate-y-6 transition-all duration-700 py-8 text-center">
-            <div class="minimal-glitter-card rounded-3xl p-8 sm:p-10">
+            <div class="minimal-glitter-card rounded-3xl p-7 sm:p-10">
                 <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
                     ✦ Lugar de la Celebración ✦
                 </p>
-                <h2 class="font-script text-5xl sm:text-6xl text-palorosa-700 mb-4">
+                <h2 class="font-script text-5xl sm:text-6xl text-palorosa-700 mb-3">
                     Recepción
                 </h2>
 
-                <!-- Mini ícono minimalista de estrella y destellos -->
-                <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-pastel-200/80 border border-white flex items-center justify-center text-palorosa-600 shadow-sm">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                </div>
-
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-palorosa-900 mb-2">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-palorosa-900 mb-1">
                     Salón Florencia
                 </h3>
 
-                <p class="text-xs uppercase tracking-[0.24em] text-palorosa-500 font-semibold mb-3">
+                <p class="text-xs uppercase tracking-[0.24em] text-palorosa-500 font-semibold mb-5">
                     Sábado 13 de Marzo de 2027
                 </p>
+
+                <!-- Fotografía Exterior del Salón (nombra tu archivo salon.jpg, salon.jpeg o salon.png) -->
+                <div onclick="openSalonLightbox()"
+                    class="group relative max-w-md mx-auto mb-6 rounded-2xl p-2 bg-white border border-palorosa-300/70 shadow-[0_12px_28px_rgba(154,78,95,0.14)] cursor-pointer overflow-hidden">
+                    <!-- Esquinas tipo espejo -->
+                    <span class="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-palorosa-800 text-[10px] font-bold tracking-[0.18em] uppercase shadow-sm border border-palorosa-300/60">
+                        🏛️ Fachada Exterior
+                    </span>
+
+                    <div class="relative overflow-hidden rounded-xl aspect-[16/10] bg-pastel-100">
+                        <img id="salon-exterior-img"
+                            src="salon.jpg"
+                            alt="Fachada exterior de Salón Florencia"
+                            onerror="handleSalonImageFallback(this)"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-palorosa-900/70 via-palorosa-900/20 to-transparent py-2.5 px-3 flex items-center justify-end">
+                            <span class="text-[10px] text-white/95 font-semibold tracking-wider uppercase flex items-center gap-1">
+                                🔍 Toca para ampliar
+                            </span>
+                        </div>
+                    </div>
+                </div>
 
                 <p class="text-sm text-palorosa-700/95 leading-relaxed max-w-sm mx-auto mb-7">
                     31 de Julio de 1859 6, Leyes de Reforma 3ra Secc, Iztapalapa, 09310 Ciudad de México, CDMX
@@ -652,7 +694,91 @@
             </div>
         </section>
 
-        <!-- 5. DRESS CODE & PALETA RESERVADA PALO DE ROSA -->
+        <!-- 4B. MOMENTOS MÁGICOS DE LA NOCHE (TARJETAS INTERACTIVAS AL TOCAR) -->
+        <section class="reveal-block opacity-0 translate-y-6 transition-all duration-700 py-8 text-center">
+            <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-600 font-semibold mb-1">
+                ✦ Toca cada estrella para descubrir ✦
+            </p>
+            <h2 class="font-script text-5xl sm:text-6xl text-palorosa-700 mb-6">
+                Una Noche Inolvidable
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left">
+                <!-- Momento 1 -->
+                <div onclick="toggleMomentCard(this, event)"
+                    class="minimal-glitter-card rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 border border-white">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-pastel-200/90 border border-white flex items-center justify-center text-lg shadow-sm">🎀</span>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.22em] text-palorosa-500 font-bold">Capítulo I</p>
+                                <h3 class="font-serif text-xl font-bold text-palorosa-900">Recepción Brillante</h3>
+                            </div>
+                        </div>
+                        <span class="moment-chevron text-palorosa-500 text-lg font-bold transition-transform duration-300">+</span>
+                    </div>
+                    <p class="moment-desc hidden mt-3 pt-3 border-t border-dashed border-palorosa-300/60 text-xs text-palorosa-700 italic leading-relaxed">
+                        Bienvenida entre luces, destellos y fotos inolvidables para dar inicio a nuestra gran velada.
+                    </p>
+                </div>
+
+                <!-- Momento 2 -->
+                <div onclick="toggleMomentCard(this, event)"
+                    class="minimal-glitter-card rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 border border-white">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-pastel-200/90 border border-white flex items-center justify-center text-lg shadow-sm">👑</span>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.22em] text-palorosa-500 font-bold">Capítulo II</p>
+                                <h3 class="font-serif text-xl font-bold text-palorosa-900">El Gran Vals</h3>
+                            </div>
+                        </div>
+                        <span class="moment-chevron text-palorosa-500 text-lg font-bold transition-transform duration-300">+</span>
+                    </div>
+                    <p class="moment-desc hidden mt-3 pt-3 border-t border-dashed border-palorosa-300/60 text-xs text-palorosa-700 italic leading-relaxed">
+                        El momento más emotivo bajo las estrellas: mi presentación, vals y el brindis por mis 15 primaveras.
+                    </p>
+                </div>
+
+                <!-- Momento 3 -->
+                <div onclick="toggleMomentCard(this, event)"
+                    class="minimal-glitter-card rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 border border-white">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-pastel-200/90 border border-white flex items-center justify-center text-lg shadow-sm">🥂</span>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.22em] text-palorosa-500 font-bold">Capítulo III</p>
+                                <h3 class="font-serif text-xl font-bold text-palorosa-900">Banquete &amp; Brindis</h3>
+                            </div>
+                        </div>
+                        <span class="moment-chevron text-palorosa-500 text-lg font-bold transition-transform duration-300">+</span>
+                    </div>
+                    <p class="moment-desc hidden mt-3 pt-3 border-t border-dashed border-palorosa-300/60 text-xs text-palorosa-700 italic leading-relaxed">
+                        Una cena especial preparada con mucho cariño para compartir sonrisas en familia.
+                    </p>
+                </div>
+
+                <!-- Momento 4 -->
+                <div onclick="toggleMomentCard(this, event)"
+                    class="minimal-glitter-card rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 border border-white">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-pastel-200/90 border border-white flex items-center justify-center text-lg shadow-sm">🪩</span>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.22em] text-palorosa-500 font-bold">Capítulo IV</p>
+                                <h3 class="font-serif text-xl font-bold text-palorosa-900">Noche Disco &amp; Baile</h3>
+                            </div>
+                        </div>
+                        <span class="moment-chevron text-palorosa-500 text-lg font-bold transition-transform duration-300">+</span>
+                    </div>
+                    <p class="moment-desc hidden mt-3 pt-3 border-t border-dashed border-palorosa-300/60 text-xs text-palorosa-700 italic leading-relaxed">
+                        ¡Se enciende la bola de disco! Música, sorpresas y la pista abierta para bailar toda la noche.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DRESS CODE & PALETA RESERVADA PALO DE ROSA + GUÍA INTERACTIVA -->
         <section class="reveal-block opacity-0 translate-y-6 transition-all duration-700 py-8 text-center">
             <div class="minimal-glitter-card rounded-3xl p-8 sm:p-10">
                 <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
@@ -680,7 +806,7 @@
                 <!-- Muestra Visual de la Paleta Exclusiva Palo de Rosa -->
                 <div class="bg-pastel-100/90 border border-palorosa-300/60 rounded-2xl p-5 max-w-md mx-auto">
                     <p class="text-[10px] tracking-[0.28em] uppercase text-palorosa-600 font-bold mb-3">
-                        ✦ Color Exclusivo de la Quinceañera ✦
+                        👑 Color Exclusivo de la Quinceañera 👑
                     </p>
 
                     <!-- Círculos de muestra Palo de Rosa -->
@@ -693,6 +819,156 @@
                     <p class="text-xs sm:text-sm text-palorosa-900 leading-relaxed">
                         La paleta de color <strong class="font-semibold text-palorosa-600">Palo de Rosa</strong> se reserva con mucho cariño exclusivamente para <strong class="font-semibold">Emily</strong>.
                     </p>
+                </div>
+
+                <!-- Botón Desplegable: Guía de Tonos Ideales para Invitados -->
+                <button type="button" onclick="toggleColorInspiration()"
+                    class="mt-5 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white hover:bg-pastel-50 border border-palorosa-300/70 text-[11px] font-semibold tracking-[0.18em] uppercase text-palorosa-700 shadow-sm transition-all active:scale-95">
+                    <span>✨</span> <span id="color-guide-btn-text">Ver tonos ideales para invitados</span>
+                </button>
+
+                <div id="guest-color-guide" class="hidden mt-4 pt-4 border-t border-dashed border-palorosa-300/60 max-w-md mx-auto">
+                    <p class="text-xs text-palorosa-700 mb-3">
+                        ¡Cualquier otro tono formal lucirá increíble! Algunas ideas que armonizan hermoso con nuestra noche estrellada:
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="w-7 h-7 rounded-full bg-[#1e2430] border-2 border-white shadow-sm"></span>
+                            <span class="text-[9px] uppercase tracking-wider text-palorosa-700">Negro</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="w-7 h-7 rounded-full bg-[#1e3a5f] border-2 border-white shadow-sm"></span>
+                            <span class="text-[9px] uppercase tracking-wider text-palorosa-700">Marino</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="w-7 h-7 rounded-full bg-[#cbd5e1] border-2 border-white shadow-sm"></span>
+                            <span class="text-[9px] uppercase tracking-wider text-palorosa-700">Plata</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="w-7 h-7 rounded-full bg-[#e6d5b8] border-2 border-white shadow-sm"></span>
+                            <span class="text-[9px] uppercase tracking-wider text-palorosa-700">Champagne</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="w-7 h-7 rounded-full bg-[#24594c] border-2 border-white shadow-sm"></span>
+                            <span class="text-[9px] uppercase tracking-wider text-palorosa-700">Esmeralda</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5B. SORPRESA INTERACTIVA: TARJETA "RASCA EL GLITTER SECRETO" -->
+        <section class="reveal-block opacity-0 translate-y-6 transition-all duration-700 py-8 text-center">
+            <div class="minimal-glitter-card rounded-3xl p-7 sm:p-9 overflow-hidden">
+                <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
+                    ✦ Sorpresa Interactiva ✦
+                </p>
+                <h2 class="font-script text-5xl sm:text-6xl text-palorosa-700 mb-2">
+                    Nota Secreta
+                </h2>
+                <p class="text-xs text-palorosa-600 mb-5">
+                    Desliza tu dedo sobre la capa de glitter plateado para revelar el mensaje oculto de Emily
+                </p>
+
+                <!-- Área Rasca y Gana / Rasca y Descubre -->
+                <div id="scratch-box" class="relative w-full max-w-sm h-44 mx-auto rounded-2xl overflow-hidden border-2 border-palorosa-300/80 shadow-inner bg-gradient-to-br from-pastel-50 via-white to-pastel-200 flex flex-col items-center justify-center p-5 select-none">
+                    <!-- Contenido Secreto Debajo del Glitter -->
+                    <span class="text-2xl mb-1">🪩🎀✨</span>
+                    <p class="font-serif italic text-lg sm:text-xl font-bold text-palorosa-900 leading-snug">
+                        “¡Ve preparando tus mejores pasos, porque esta noche vamos a brillar hasta que se apague la última estrella!”
+                    </p>
+                    <span class="mt-2 inline-block px-3 py-0.5 rounded-full bg-palorosa-500 text-white text-[10px] font-bold tracking-[0.22em] uppercase">
+                        Con cariño, Emily
+                    </span>
+
+                    <!-- Lienzo de Foil Metálico con Glitter para Rascar -->
+                    <canvas id="scratch-glitter-canvas" class="absolute inset-0 w-full h-full z-10 transition-opacity duration-700 scratch-canvas-touch"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5C. CABINA DJ DISCO: ¿QUÉ CANCIÓN BAILAMOS? -->
+        <section class="reveal-block opacity-0 translate-y-6 transition-all duration-700 py-8 text-center">
+            <div class="minimal-glitter-card rounded-3xl p-7 sm:p-9">
+                <!-- Disco Vinilo / Espejo Giratorio -->
+                <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-tr from-palorosa-700 via-palorosa-400 to-pastel-200 p-1 shadow-md animate-vinyl">
+                    <div class="w-full h-full rounded-full border border-white/70 flex items-center justify-center bg-[radial-gradient(circle,_#ffffff_0%,_#ffffff_22%,_#b56576_24%,_#783847_65%,_#d8a1ad_100%)]">
+                        <span class="w-2.5 h-2.5 rounded-full bg-palorosa-700"></span>
+                    </div>
+                </div>
+
+                <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
+                    ✦ Cabina VIP ✦
+                </p>
+                <h2 class="font-script text-5xl sm:text-6xl text-palorosa-700 mb-2">
+                    La Playlist de Emily
+                </h2>
+                <p class="text-xs sm:text-sm text-palorosa-700/90 max-w-sm mx-auto mb-5">
+                    ¿Qué canción no puede faltar bajo la bola de disco para que salgas a bailar?
+                </p>
+
+                <form id="dj-song-form" class="space-y-3 text-left max-w-sm mx-auto">
+                    <input type="text" id="dj-song-title" required placeholder="Nombre de la canción..."
+                        class="w-full px-4 py-3 rounded-2xl bg-white border border-palorosa-300/80 text-palorosa-900 placeholder-palorosa-400 text-sm focus:outline-none focus:border-palorosa-500">
+                    <input type="text" id="dj-song-artist" required placeholder="Artista o grupo (o quién la pide)"
+                        class="w-full px-4 py-3 rounded-2xl bg-white border border-palorosa-300/80 text-palorosa-900 placeholder-palorosa-400 text-sm focus:outline-none focus:border-palorosa-500">
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-full bg-palorosa-500 hover:bg-palorosa-600 text-white font-bold text-xs tracking-[0.22em] uppercase shadow-md transition-transform active:scale-95 glitter-shimmer-btn">
+                        🎶 Sugerir Canción al DJ
+                    </button>
+                </form>
+
+                <!-- Lista de canciones sugeridas -->
+                <div id="dj-songs-list" class="mt-5 space-y-2 max-w-sm mx-auto max-h-48 overflow-y-auto text-left pr-1"></div>
+            </div>
+        </section>
+
+        <!-- 5D. CONSTELACIÓN INTERACTIVA DE DESEOS + HASHTAG VIP -->
+        <section class="reveal-block opacity-0 translate-y-6 transition-all duration-700 py-8 text-center">
+            <div class="minimal-glitter-card rounded-3xl p-7 sm:p-9">
+                <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
+                    ✦ Enciende una estrella para mí ✦
+                </p>
+                <h2 class="font-script text-5xl sm:text-6xl text-palorosa-700 mb-2">
+                    Cielo de Buenos Deseos
+                </h2>
+                <p class="text-xs sm:text-sm text-palorosa-700/90 max-w-sm mx-auto mb-5">
+                    Escribe una dedicatoria y mírala convertirse en una estrella brillante dentro de mi constelación.
+                </p>
+
+                <!-- Domo Estelar Interactivo donde cada deseo brilla como una estrella -->
+                <div class="relative w-full max-w-md mx-auto mb-5 rounded-2xl overflow-hidden border border-white shadow-md bg-[radial-gradient(ellipse_at_top,_#783847_0%,_#491f2a_65%,_#2d1018_100%)] p-4 text-white">
+                    <div id="wish-sky-map" class="relative w-full h-36"></div>
+                    <div id="wish-star-spotlight" class="mt-2 pt-2.5 border-t border-white/15 text-center min-h-[52px] flex flex-col justify-center">
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-pastel-300 font-semibold" id="spotlight-author">✦ Toca cualquier estrella de arriba ✦</p>
+                        <p class="font-serif italic text-sm sm:text-base text-white mt-0.5" id="spotlight-msg">“Cada estrella guarda un deseo especial para mis XV años.”</p>
+                    </div>
+                </div>
+
+                <!-- Formulario para encender una nueva estrella -->
+                <form id="star-wish-form" class="space-y-3 text-left max-w-sm mx-auto">
+                    <input type="text" id="wish-author-input" required placeholder="Tu nombre o familia"
+                        class="w-full px-4 py-3 rounded-2xl bg-white border border-palorosa-300/80 text-palorosa-900 placeholder-palorosa-400 text-sm focus:outline-none focus:border-palorosa-500">
+                    <textarea id="wish-message-input" rows="2" required placeholder="Escribe tu mensaje para Emily..."
+                        class="w-full px-4 py-3 rounded-2xl bg-white border border-palorosa-300/80 text-palorosa-900 placeholder-palorosa-400 text-sm focus:outline-none focus:border-palorosa-500 resize-none"></textarea>
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-palorosa-600 via-palorosa-500 to-palorosa-600 text-white font-bold text-xs tracking-[0.22em] uppercase shadow-md transition-transform active:scale-95 glitter-shimmer-btn">
+                        🌠 Iluminar Mi Estrella
+                    </button>
+                </form>
+
+                <!-- Cápsula Social Hashtag Oficial -->
+                <div class="mt-7 pt-6 border-t border-dashed border-palorosa-300/70">
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-palorosa-500 font-bold mb-1">
+                        📸 Comparte tus Fotos &amp; Videos de la Fiesta
+                    </p>
+                    <p class="font-serif text-2xl font-bold text-palorosa-800 mb-3">
+                        #MisXVEmily2027
+                    </p>
+                    <button type="button" onclick="copyEmilyHashtag()"
+                        class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-pastel-100 hover:bg-pastel-200 text-palorosa-800 border border-palorosa-300/70 text-[11px] font-bold tracking-[0.18em] uppercase transition-transform active:scale-95">
+                        <span>📋</span> Copiar Hashtag
+                    </button>
                 </div>
             </div>
         </section>
@@ -775,11 +1051,32 @@
     </main>
 
     <!-- ==========================================
+         VISOR LIGHTBOX DE PANTALLA COMPLETA PARA LA FOTO DEL SALÓN
+         ========================================== -->
+    <div id="salon-lightbox" onclick="closeSalonLightbox()"
+        class="fixed inset-0 z-[10005] hidden items-center justify-center bg-palorosa-900/80 backdrop-blur-md p-4 opacity-0 transition-opacity duration-300">
+        <div class="relative max-w-2xl w-full bg-white p-3 rounded-3xl shadow-2xl border-2 border-pastel-200" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeSalonLightbox()" aria-label="Cerrar imagen"
+                class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-palorosa-600 text-white font-bold text-sm shadow-lg flex items-center justify-center hover:bg-palorosa-700">
+                ✕
+            </button>
+            <img id="salon-lightbox-img" src="" alt="Salón Florencia Exterior" class="w-full max-h-[75vh] object-contain rounded-2xl bg-pastel-50">
+            <div class="text-center pt-3 pb-1">
+                <p class="font-serif text-xl font-bold text-palorosa-900">Salón Florencia</p>
+                <p class="text-xs text-palorosa-600">31 de Julio de 1859 6, Leyes de Reforma 3ra Secc, Iztapalapa, CDMX</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
          JAVASCRIPT: MÚSICA, GLITTER MINIMALISTA Y CREADOR DE BOLETOS
          ========================================== -->
     <script>
         // Nombre del documento independiente que revela y escanea los pases QR en GitHub Pages
         const PASE_REVEAL_PAGE = 'pase_emily.html';
+
+        // URL OFICIAL CONECTADA A GOOGLE SHEETS (Pestañas automáticas: Canciones y Deseos)
+        const EMILY_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzyXyXNW73qszLF0X0WbKc2kQ7xeefO46SRP9pe4-XkL_qMzUhIQfYS2LYPrGAKu8-EfA/exec';
 
         // --------------------------------------------------
         // 1. NOTIFICACIÓN TOAST Y COPIADO AL PORTAPAPELES (SIN ALERT)
@@ -1674,6 +1971,481 @@
         }, { threshold: 0.12 });
 
         document.querySelectorAll('.reveal-block').forEach(el => revealObserver.observe(el));
+
+        // --------------------------------------------------
+        // 8. CARGA INTELIGENTE DE IMAGEN "salon" + VISOR LIGHTBOX
+        //    (Detecta automáticamente salon.jpg, salon.jpeg, salon.png, salon.webp o salon)
+        // --------------------------------------------------
+        const SALON_FALLBACK_FILES = ['salon.jpeg', 'salon.png', 'salon.webp', 'salon.JPG', 'salon.JPEG', 'salon.PNG', 'salon'];
+
+        function handleSalonImageFallback(imgEl) {
+            const attempt = parseInt(imgEl.dataset.tryIndex || '0', 10);
+            if (attempt < SALON_FALLBACK_FILES.length) {
+                imgEl.dataset.tryIndex = String(attempt + 1);
+                imgEl.src = SALON_FALLBACK_FILES[attempt];
+            } else {
+                imgEl.onerror = null;
+                imgEl.src = 'https://placehold.co/800x500/fbe4ec/783847?text=Sal%C3%B3n+Florencia+%E2%80%A2+Exterior';
+            }
+        }
+
+        function openSalonLightbox() {
+            const modal = document.getElementById('salon-lightbox');
+            const modalImg = document.getElementById('salon-lightbox-img');
+            const sourceImg = document.getElementById('salon-exterior-img');
+            if (!modal || !modalImg || !sourceImg) return;
+
+            modalImg.src = sourceImg.src;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modal.classList.add('opacity-100');
+            });
+        }
+
+        function closeSalonLightbox() {
+            const modal = document.getElementById('salon-lightbox');
+            if (!modal) return;
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 280);
+        }
+
+        // --------------------------------------------------
+        // 9. DESCARGAR RECORDATORIO EN CALENDARIO (.ICS PARA IPHONE / ANDROID)
+        // --------------------------------------------------
+        function downloadEmilyICS() {
+            const icsLines = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Mis XV Emily//ES',
+                'BEGIN:VEVENT',
+                'SUMMARY:Mis XV Años - Emily 🎀✨',
+                'DTSTART:20270313T190000',
+                'DTEND:20270314T020000',
+                'LOCATION:Salón Florencia\\, 31 de Julio de 1859 6\\, Leyes de Reforma 3ra Secc\\, Iztapalapa\\, 09310 CDMX',
+                'DESCRIPTION:Celebración de los XV Años de Emily. Dress Code: Formal (Color Palo de Rosa exclusivo para la quinceañera).',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            try {
+                const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Mis_XV_Emily_13_Marzo_2027.ics';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast('¡Recordatorio listo para tu calendario! 📅');
+            } catch (e) {
+                showToast('Usa el botón de Google Calendar para agendar ✨');
+            }
+        }
+
+        // --------------------------------------------------
+        // 10. TARJETAS INTERACTIVAS DE MOMENTOS & GUÍA DE COLORES
+        // --------------------------------------------------
+        function toggleMomentCard(cardEl, evt) {
+            const desc = cardEl.querySelector('.moment-desc');
+            const icon = cardEl.querySelector('.moment-chevron');
+            if (!desc || !icon) return;
+
+            const opening = desc.classList.contains('hidden');
+            if (opening) {
+                desc.classList.remove('hidden');
+                icon.style.transform = 'rotate(45deg)';
+                if (evt && evt.clientX) {
+                    triggerDiscoGlitterShower(evt.clientX, evt.clientY, 14);
+                }
+            } else {
+                desc.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function toggleColorInspiration() {
+            const guide = document.getElementById('guest-color-guide');
+            const label = document.getElementById('color-guide-btn-text');
+            if (!guide || !label) return;
+            const isHidden = guide.classList.contains('hidden');
+            if (isHidden) {
+                guide.classList.remove('hidden');
+                label.textContent = 'Ocultar guía de tonos';
+            } else {
+                guide.classList.add('hidden');
+                label.textContent = 'Ver tonos ideales para invitados';
+            }
+        }
+
+        function copyEmilyHashtag() {
+            try {
+                const area = document.createElement('textarea');
+                area.value = '#MisXVEmily2027';
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                document.body.removeChild(area);
+                showToast('¡Hashtag #MisXVEmily2027 copiado! 📸');
+            } catch (e) {
+                showToast('#MisXVEmily2027');
+            }
+        }
+
+        // --------------------------------------------------
+        // 11. TARJETA "RASCA EL GLITTER SECRETO" (FOIL METÁLICO TÁCTIL)
+        // --------------------------------------------------
+        (function initGlitterScratchCard() {
+            const scratchCanvas = document.getElementById('scratch-glitter-canvas');
+            const scratchBox = document.getElementById('scratch-box');
+            if (!scratchCanvas || !scratchBox) return;
+
+            const sCtx = scratchCanvas.getContext('2d');
+            let isDrawing = false;
+            let unlocked = false;
+            let strokeCounter = 0;
+
+            function paintGlitterFoil() {
+                if (unlocked) return;
+                const rect = scratchBox.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+
+                scratchCanvas.width = rect.width;
+                scratchCanvas.height = rect.height;
+                sCtx.globalCompositeOperation = 'source-over';
+
+                // Base metálica rosa-plata tipo espejo
+                const grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+                grad.addColorStop(0, '#e5c1cd');
+                grad.addColorStop(0.32, '#f8fafc');
+                grad.addColorStop(0.55, '#c78292');
+                grad.addColorStop(0.8, '#eef2f6');
+                grad.addColorStop(1, '#d8a1ad');
+                sCtx.fillStyle = grad;
+                sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+                // Textura de chispas de glitter real
+                const speckColors = ['#ffffff', '#fdf2f8', '#9a4e5f', '#f3e3c3'];
+                for (let i = 0; i < 220; i++) {
+                    sCtx.fillStyle = speckColors[i % speckColors.length];
+                    sCtx.globalAlpha = Math.random() * 0.75 + 0.25;
+                    sCtx.beginPath();
+                    sCtx.arc(
+                        Math.random() * scratchCanvas.width,
+                        Math.random() * scratchCanvas.height,
+                        Math.random() * 2.1 + 0.6,
+                        0,
+                        Math.PI * 2
+                    );
+                    sCtx.fill();
+                }
+
+                // Texto sobre el foil
+                sCtx.globalAlpha = 1;
+                sCtx.fillStyle = '#491f2a';
+                sCtx.textAlign = 'center';
+                sCtx.font = 'bold 13px Inter, sans-serif';
+                sCtx.fillText('✨ RASCA AQUÍ CON TU DEDO ✨', scratchCanvas.width / 2, scratchCanvas.height / 2 - 4);
+                sCtx.font = 'italic 16px "Cormorant Garamond", Georgia, serif';
+                sCtx.fillText('Descubre el mensaje secreto de Emily 🎀', scratchCanvas.width / 2, scratchCanvas.height / 2 + 20);
+            }
+
+            setTimeout(paintGlitterFoil, 150);
+            window.addEventListener('resize', () => {
+                if (!unlocked) paintGlitterFoil();
+            }, { passive: true });
+
+            function scratchAt(clientX, clientY) {
+                if (unlocked) return;
+                const rect = scratchCanvas.getBoundingClientRect();
+                const x = clientX - rect.left;
+                const y = clientY - rect.top;
+
+                sCtx.globalCompositeOperation = 'destination-out';
+                sCtx.beginPath();
+                sCtx.arc(x, y, 24, 0, Math.PI * 2);
+                sCtx.fill();
+
+                spawnTouchGlitter(clientX, clientY);
+                strokeCounter++;
+                if (strokeCounter % 10 === 0) checkScratchProgress();
+            }
+
+            function checkScratchProgress() {
+                if (unlocked) return;
+                try {
+                    const data = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+                    let transparent = 0;
+                    let total = 0;
+                    for (let i = 3; i < data.length; i += 64) {
+                        total++;
+                        if (data[i] < 90) transparent++;
+                    }
+                    if (total > 0 && (transparent / total) > 0.44) {
+                        unlocked = true;
+                        scratchCanvas.classList.add('opacity-0', 'pointer-events-none');
+                        const rect = scratchBox.getBoundingClientRect();
+                        triggerDiscoGlitterShower(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+                        showToast('✨ ¡Mensaje secreto de Emily revelado! 🎀');
+                    }
+                } catch (e) {}
+            }
+
+            scratchCanvas.addEventListener('mousedown', e => {
+                isDrawing = true;
+                scratchAt(e.clientX, e.clientY);
+            });
+            window.addEventListener('mousemove', e => {
+                if (isDrawing) scratchAt(e.clientX, e.clientY);
+            }, { passive: true });
+            window.addEventListener('mouseup', () => {
+                if (isDrawing) {
+                    isDrawing = false;
+                    checkScratchProgress();
+                }
+            });
+
+            scratchCanvas.addEventListener('touchstart', e => {
+                isDrawing = true;
+                if (e.touches && e.touches[0]) {
+                    scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            scratchCanvas.addEventListener('touchmove', e => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                if (e.touches && e.touches[0]) {
+                    scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: false });
+            scratchCanvas.addEventListener('touchend', () => {
+                isDrawing = false;
+                checkScratchProgress();
+            });
+        })();
+
+        // --------------------------------------------------
+        // 12. CABINA DJ DISCO & CONSTELACIÓN INTERACTIVA CONECTADAS A GOOGLE SHEETS
+        // --------------------------------------------------
+        const EMILY_SONGS_KEY = 'emily_xv_dj_playlist_v1';
+        const EMILY_WISHES_KEY = 'emily_xv_star_wishes_v1';
+        let cloudSongsCache = null;
+        let cloudWishesCache = null;
+
+        function escapeSafe(str) {
+            return String(str).replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function getCombinedSongs() {
+            let list = [];
+            if (Array.isArray(cloudSongsCache) && cloudSongsCache.length) {
+                list = cloudSongsCache.slice();
+            } else {
+                try { list = JSON.parse(localStorage.getItem(EMILY_SONGS_KEY) || '[]'); } catch (e) {}
+            }
+            if (!list.length) {
+                list = [
+                    { title: 'Dancing Queen', artist: 'ABBA' },
+                    { title: 'Tiempo de Vals', artist: 'Chayanne' }
+                ];
+            }
+            return list;
+        }
+
+        function renderDjPlaylist() {
+            const box = document.getElementById('dj-songs-list');
+            if (!box) return;
+            const songs = getCombinedSongs();
+
+            box.innerHTML = songs.map(s => `
+                <div class="flex items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-white/95 border border-pastel-200 shadow-sm">
+                    <div class="min-w-0">
+                        <p class="font-serif font-bold text-base text-palorosa-900 truncate">🪩 ${escapeSafe(s.title)}</p>
+                        <p class="text-[11px] text-palorosa-500 font-medium truncate">${escapeSafe(s.artist)}</p>
+                    </div>
+                    <span class="text-palorosa-400 text-xs shrink-0">✦</span>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('dj-song-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('dj-song-title').value.trim();
+            const artist = document.getElementById('dj-song-artist').value.trim();
+            if (!title || !artist) return;
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const prevLabel = submitBtn.innerHTML;
+            submitBtn.textContent = 'Enviando a cabina...';
+            submitBtn.disabled = true;
+
+            // 1. Mostrar al instante en pantalla
+            let localSongs = [];
+            try { localSongs = JSON.parse(localStorage.getItem(EMILY_SONGS_KEY) || '[]'); } catch (err) {}
+            localSongs.unshift({ title, artist });
+            try { localStorage.setItem(EMILY_SONGS_KEY, JSON.stringify(localSongs.slice(0, 25))); } catch (err) {}
+            if (Array.isArray(cloudSongsCache)) {
+                cloudSongsCache.unshift({ title, artist });
+            }
+            renderDjPlaylist();
+
+            const finishSongUI = () => {
+                this.reset();
+                submitBtn.innerHTML = prevLabel;
+                submitBtn.disabled = false;
+                triggerDiscoGlitterShower(window.innerWidth * 0.5, window.innerHeight * 0.4, 20);
+                showToast('¡Canción guardada para el DJ! 🎶');
+            };
+
+            // 2. Enviar directo al Google Sheets de Emily si está configurado
+            if (EMILY_SCRIPT_URL && EMILY_SCRIPT_URL.startsWith('http')) {
+                const payload = new URLSearchParams();
+                payload.append('Tipo', 'Cancion');
+                payload.append('Cancion', title);
+                payload.append('Artista', artist);
+                payload.append('Familia', currentPass.family || 'Invitado');
+
+                fetch(EMILY_SCRIPT_URL, {
+                    method: 'POST',
+                    body: payload,
+                    mode: 'no-cors'
+                }).then(finishSongUI).catch(finishSongUI);
+            } else {
+                finishSongUI();
+            }
+        });
+
+        function getStoredWishes() {
+            const baseStars = [
+                { author: 'Tus Papás Itzel e Israel', msg: 'Que nunca dejes de brillar como la estrella tan hermosa que eres. ¡Felices XV, Emily!', x: 24, y: 34 },
+                { author: 'Tu Madrina Gabriela', msg: 'Que esta noche mágica sea el inicio de los sueños más bonitos de tu vida ✨', x: 74, y: 44 }
+            ];
+
+            if (Array.isArray(cloudWishesCache) && cloudWishesCache.length) {
+                return cloudWishesCache.concat(baseStars).slice(0, 10);
+            }
+
+            let localList = [];
+            try { localList = JSON.parse(localStorage.getItem(EMILY_WISHES_KEY) || '[]'); } catch (e) {}
+            return localList.length ? localList : baseStars;
+        }
+
+        function selectWishStar(idx) {
+            const list = getStoredWishes();
+            const item = list[idx];
+            if (!item) return;
+            document.getElementById('spotlight-author').textContent = `★ Estrella de: ${item.author}`;
+            document.getElementById('spotlight-msg').textContent = `“${item.msg}”`;
+        }
+
+        function renderConstellationWishes() {
+            const sky = document.getElementById('wish-sky-map');
+            if (!sky) return;
+            const list = getStoredWishes();
+
+            let linesSvg = '<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">';
+            for (let i = 0; i < Math.min(list.length - 1, 8); i++) {
+                linesSvg += `<line x1="${list[i].x}" y1="${list[i].y}" x2="${list[i + 1].x}" y2="${list[i + 1].y}" stroke="rgba(247,208,222,0.35)" stroke-width="0.6" stroke-dasharray="1.5 1.5"/>`;
+            }
+            linesSvg += '</svg>';
+
+            const starsHtml = list.slice(0, 9).map((w, idx) => `
+                <button type="button" onclick="selectWishStar(${idx})"
+                    style="left:${w.x}%; top:${w.y}%;"
+                    class="group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center focus:outline-none cursor-pointer">
+                    <span class="text-lg sm:text-xl text-white drop-shadow-[0_0_8px_#ffffff] transition-transform duration-300 group-hover:scale-125">✦</span>
+                    <span class="text-[9px] text-pastel-200/95 font-medium max-w-[82px] truncate">${escapeSafe(w.author)}</span>
+                </button>
+            `).join('');
+
+            sky.innerHTML = linesSvg + starsHtml;
+            selectWishStar(0);
+        }
+
+        document.getElementById('star-wish-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const author = document.getElementById('wish-author-input').value.trim();
+            const msg = document.getElementById('wish-message-input').value.trim();
+            if (!author || !msg) return;
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const prevLabel = submitBtn.innerHTML;
+            submitBtn.textContent = 'Encendiendo estrella...';
+            submitBtn.disabled = true;
+
+            const randX = Math.floor(Math.random() * 72) + 14;
+            const randY = Math.floor(Math.random() * 58) + 18;
+            const newStar = { author, msg, x: randX, y: randY };
+
+            // 1. Iluminar la estrella de inmediato en pantalla
+            const list = getStoredWishes();
+            list.unshift(newStar);
+            try { localStorage.setItem(EMILY_WISHES_KEY, JSON.stringify(list.slice(0, 15))); } catch (err) {}
+            if (Array.isArray(cloudWishesCache)) {
+                cloudWishesCache.unshift(newStar);
+            }
+            renderConstellationWishes();
+
+            const finishWishUI = () => {
+                this.reset();
+                submitBtn.innerHTML = prevLabel;
+                submitBtn.disabled = false;
+                launchMegaDiscoShow();
+                showToast('🌠 ¡Tu estrella quedó guardada para Emily!');
+            };
+
+            // 2. Guardar directo en la pestaña "Deseos" del Google Sheets de Emily
+            if (EMILY_SCRIPT_URL && EMILY_SCRIPT_URL.startsWith('http')) {
+                const payload = new URLSearchParams();
+                payload.append('Tipo', 'Deseo');
+                payload.append('Autor', author);
+                payload.append('Mensaje', msg);
+                payload.append('PosX', String(randX));
+                payload.append('PosY', String(randY));
+
+                fetch(EMILY_SCRIPT_URL, {
+                    method: 'POST',
+                    body: payload,
+                    mode: 'no-cors'
+                }).then(finishWishUI).catch(finishWishUI);
+            } else {
+                finishWishUI();
+            }
+        });
+
+        // 3. Carga en vivo desde Google Sheets para que todos vean las estrellas y canciones reales
+        function syncFromEmilyGoogleSheet() {
+            if (!EMILY_SCRIPT_URL || !EMILY_SCRIPT_URL.startsWith('http')) return;
+            fetch(`${EMILY_SCRIPT_URL}?t=${Date.now()}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (!data || !data.ok) return;
+                    if (Array.isArray(data.songs) && data.songs.length) {
+                        cloudSongsCache = data.songs;
+                        renderDjPlaylist();
+                    }
+                    if (Array.isArray(data.wishes) && data.wishes.length) {
+                        cloudWishesCache = data.wishes;
+                        renderConstellationWishes();
+                    }
+                })
+                .catch(() => {});
+        }
+
+        renderDjPlaylist();
+        renderConstellationWishes();
+        syncFromEmilyGoogleSheet();
     </script>
 </body>
 </html>
