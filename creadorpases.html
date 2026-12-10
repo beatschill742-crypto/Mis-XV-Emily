@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pase Oficial QR - Mis XV Años Emily</title>
+
+    <!-- Etiquetas Open Graph para miniatura en WhatsApp -->
+    <meta property="og:title" content="🎫 Pase Oficial QR - Mis XV Años Emily 🎀">
+    <meta property="og:description" content="Pase de acceso digital para la celebración en Salón Florencia • 13 de Marzo de 2027.">
+    <meta property="og:image" content="https://placehold.co/1200x630/f8dce6/9a4e5f.png?text=%E2%9C%A6+Pase+Oficial+QR+%E2%80%A2+Emily+XV+%E2%9C%A6">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fuentes: Inter, Cormorant Garamond y Pinyon Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Generador y Lector de Códigos QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        script: ['Pinyon Script', 'cursive'],
+                    },
+                    colors: {
+                        pastel: {
+                            50: '#fff9fb',
+                            100: '#fdf1f5',
+                            200: '#fbe4ec',
+                            300: '#f7d0de',
+                            400: '#f1b6cb',
+                        },
+                        palorosa: {
+                            300: '#d8a1ad',
+                            400: '#c78292',
+                            500: '#b56576',
+                            600: '#9a4e5f',
+                            700: '#783847',
+                            900: '#491f2a',
+                        }
+                    },
+                    keyframes: {
+                        swayBall: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        revealPop: {
+                            '0%': { opacity: '0', transform: 'scale(0.93) translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        tileGlint: {
+                            '0%, 100%': { opacity: '0.25' },
+                            '50%': { opacity: '1' },
+                        }
+                    },
+                    animation: {
+                        'sway-ball': 'swayBall 5s ease-in-out infinite',
+                        'reveal-pop': 'revealPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'glint-1': 'tileGlint 2s ease-in-out infinite',
+                        'glint-2': 'tileGlint 2.6s ease-in-out infinite 0.7s',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Fondo Rosa Pastel Noche Estrellada idéntico a la invitación de Emily */
+        body {
+            background-color: #fbe4ec;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.9) 0%, transparent 42%),
+                radial-gradient(circle at 84% 22%, rgba(247, 208, 222, 0.75) 0%, transparent 46%),
+                linear-gradient(180deg, #fce8ef 0%, #fdf4f7 48%, #f8dce6 100%);
+            background-attachment: fixed;
+        }
+
+        /* Tarjeta Cristal & Glitter Minimalista */
+        .minimal-glitter-card {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.98);
+            box-shadow:
+                0 20px 45px rgba(154, 78, 95, 0.12),
+                0 1px 0 rgba(255, 255, 255, 1) inset,
+                0 0 0 1px rgba(199, 130, 146, 0.2);
+        }
+
+        /* Destello nacarado en botones */
+        .glitter-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+        .glitter-sheen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transform: translateX(-160%) skewX(-20deg);
+            animation: sweepLight 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes sweepLight {
+            0% { transform: translateX(-160%) skewX(-20deg); }
+            40%, 100% { transform: translateX(350%) skewX(-20deg); }
+        }
+    </style>
+</head>
+<body class="text-palorosa-900 font-sans antialiased min-h-screen overflow-x-hidden selection:bg-palorosa-300 selection:text-white">
+
+    <!-- ==========================================
+         DEFINICIÓN SVG: BOLA DE DISCO CON MOÑO COQUETTE
+         ========================================== -->
+    <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+        <defs>
+            <radialGradient id="discoSphereBase" cx="36%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="38%" stop-color="#f5eef2"/>
+                <stop offset="74%" stop-color="#d7c4ce"/>
+                <stop offset="100%" stop-color="#b495a4"/>
+            </radialGradient>
+            <linearGradient id="bowSatinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fce4ec"/>
+                <stop offset="45%" stop-color="#e3a4b4"/>
+                <stop offset="100%" stop-color="#b56576"/>
+            </linearGradient>
+            <clipPath id="discoClip">
+                <circle cx="110" cy="142" r="64"/>
+            </clipPath>
+
+            <g id="emily-disco-bow">
+                <line x1="110" y1="4" x2="110" y2="58" stroke="#b56576" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>
+                <circle cx="110" cy="64" r="5" fill="none" stroke="#9a4e5f" stroke-width="1.6"/>
+                <circle cx="110" cy="142" r="64" fill="url(#discoSphereBase)" stroke="#ffffff" stroke-width="2"/>
+                <g clip-path="url(#discoClip)">
+                    <rect x="84" y="96" width="12" height="10" fill="#ffffff" class="animate-glint-1"/>
+                    <rect x="110" y="96" width="13" height="10" fill="#fff8e7" class="animate-glint-2"/>
+                    <rect x="97" y="118" width="13" height="11" fill="#ffffff" class="animate-glint-2"/>
+                    <rect x="60" y="131" width="12" height="11" fill="#ffffff" class="animate-glint-1"/>
+                    <rect x="110" y="131" width="13" height="11" fill="#ffffff" class="animate-glint-1"/>
+                    <rect x="72" y="144" width="12" height="11" fill="#ffffff" class="animate-glint-2"/>
+                    <rect x="123" y="144" width="12" height="11" fill="#ffffff" class="animate-glint-1"/>
+                    <rect x="110" y="157" width="13" height="11" fill="#fce4ec" class="animate-glint-2"/>
+                    <path d="M44 96 Q110 104 176 96" fill="none" stroke="#ffffff" stroke-width="1.1"/>
+                    <path d="M40 120 Q110 127 180 120" fill="none" stroke="#ffffff" stroke-width="1.1"/>
+                    <line x1="42" y1="143" x2="178" y2="143" stroke="#ffffff" stroke-width="1.1"/>
+                    <path d="M42 167 Q110 161 178 167" fill="none" stroke="#ffffff" stroke-width="1.1"/>
+                    <line x1="110" y1="76" x2="110" y2="208" stroke="#ffffff" stroke-width="1.1"/>
+                    <ellipse cx="110" cy="142" rx="26" ry="65" fill="none" stroke="#ffffff" stroke-width="1"/>
+                    <ellipse cx="110" cy="142" rx="50" ry="65" fill="none" stroke="#ffffff" stroke-width="1"/>
+                </g>
+                <circle cx="110" cy="142" r="64" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+                <path d="M104 74 C94 92, 82 108, 68 124 L79 123 L84 132 C95 114, 103 96, 109 78 Z" fill="url(#bowSatinGrad)" stroke="#ffffff" stroke-width="1"/>
+                <path d="M116 74 C126 92, 138 108, 152 124 L141 123 L136 132 C125 114, 117 96, 111 78 Z" fill="url(#bowSatinGrad)" stroke="#ffffff" stroke-width="1"/>
+                <path d="M106 71 C90 48, 52 46, 52 69 C52 90, 86 88, 106 75 Z" fill="url(#bowSatinGrad)" stroke="#ffffff" stroke-width="1.3"/>
+                <path d="M114 71 C130 48, 168 46, 168 69 C168 90, 134 88, 114 75 Z" fill="url(#bowSatinGrad)" stroke="#ffffff" stroke-width="1.3"/>
+                <rect x="101" y="63" width="18" height="17" rx="6" fill="url(#bowSatinGrad)" stroke="#ffffff" stroke-width="1.3"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Lienzo de Glitter y Estrellas de Fondo -->
+    <canvas id="glitter-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+    <!-- Marco Fino -->
+    <div class="fixed inset-3.5 sm:inset-5 border border-white/80 rounded-[28px] pointer-events-none z-[2]"></div>
+
+    <!-- Notificación Flotante (Sin usar alert) -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+        <div class="bg-white/95 border border-palorosa-400 text-palorosa-900 px-5 py-3 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm font-semibold backdrop-blur-md">
+            <span class="text-palorosa-500">🎀</span>
+            <span id="toast-msg">Listo</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         CONTENEDOR PRINCIPAL
+         ========================================== -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 py-7 pb-20">
+
+        <!-- Cabecera Bola de Disco con Moño — Emily XV -->
+        <header class="text-center mb-6">
+            <div class="w-24 h-28 mx-auto origin-top animate-sway-ball">
+                <svg viewBox="0 0 220 225" class="w-full h-full drop-shadow-[0_8px_16px_rgba(154,78,95,0.18)]">
+                    <use href="#emily-disco-bow"/>
+                </svg>
+            </div>
+            <p class="text-[10px] tracking-[0.38em] uppercase text-palorosa-600 font-semibold mt-1">
+                ✦ Mis Quince Años ✦
+            </p>
+            <h1 class="font-script text-6xl sm:text-7xl text-palorosa-700 leading-none py-1">
+                Emily
+            </h1>
+        </header>
+
+        <!-- ==========================================
+             VISTA A: REVELACIÓN DEL PASE QR OFICIAL (CON EL DISEÑO DE EMILY XV)
+             Se muestra automáticamente al escanear un QR o abrir con ?invitado=...
+             ========================================== -->
+        <section id="qr-reveal-view" class="hidden animate-reveal-pop">
+            
+            <!-- Botón superior si vienen desde el Creador o Escáner -->
+            <div id="back-to-studio-wrap" class="hidden mb-4 text-center">
+                <button type="button" onclick="switchToHostStudio()"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-palorosa-600 hover:bg-palorosa-700 text-white text-xs font-semibold tracking-wider uppercase shadow-md">
+                    ← Volver al Creador / Escáner de Boletos
+                </button>
+            </div>
+
+            <!-- BOLETO OFICIAL REVELADO -->
+            <div class="minimal-glitter-card rounded-3xl p-6 sm:p-10 relative overflow-hidden text-center">
+                <!-- Muescas laterales estilo boleto VIP -->
+                <div class="absolute top-1/2 -left-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-pastel-200 border-r border-white"></div>
+                <div class="absolute top-1/2 -right-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-pastel-200 border-l border-white"></div>
+
+                <div class="relative z-10">
+                    <!-- Insignia de Verificación -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-700 text-white text-[11px] font-bold tracking-[0.2em] uppercase shadow-sm mb-4">
+                        <span>✓</span>
+                        <span>Pase Familiar Verificado</span>
+                    </div>
+
+                    <p class="text-[11px] uppercase tracking-[0.28em] text-palorosa-500 font-semibold">
+                        Pase Asignado A
+                    </p>
+                    <h2 id="rev-guest-name" class="font-serif text-3xl sm:text-4xl text-palorosa-900 font-bold mt-1 mb-5">
+                        Familia Invitada
+                    </h2>
+
+                    <!-- Recuadro Palo de Rosa de Boletos Válidos -->
+                    <div class="max-w-xs mx-auto rounded-2xl bg-gradient-to-r from-palorosa-600 via-palorosa-500 to-palorosa-600 text-white py-4 px-6 border border-white shadow-md mb-6">
+                        <span class="block text-[10px] uppercase tracking-[0.28em] text-pastel-100 mb-1">Acceso Autorizado Por</span>
+                        <div class="flex items-center justify-center gap-2.5">
+                            <span class="text-pastel-100 text-lg">✦</span>
+                            <span id="rev-tickets-count" class="font-serif text-3xl sm:text-4xl font-bold text-white">2 Boletos</span>
+                            <span class="text-pastel-100 text-lg">✦</span>
+                        </div>
+                    </div>
+
+                    <!-- Código QR Escaneable y Folio -->
+                    <div class="inline-flex flex-col items-center">
+                        <div class="relative p-3.5 bg-white rounded-2xl border-2 border-palorosa-300/80 shadow-sm">
+                            <span class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-palorosa-600 rounded-tl-md"></span>
+                            <span class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-palorosa-600 rounded-tr-md"></span>
+                            <span class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-palorosa-600 rounded-bl-md"></span>
+                            <span class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-palorosa-600 rounded-br-md"></span>
+                            <div id="rev-qr-box" class="w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center"></div>
+                        </div>
+
+                        <p id="rev-folio" class="mt-3 font-mono text-xs font-bold tracking-[0.25em] text-palorosa-700 bg-pastel-100 border border-palorosa-300/50 px-4 py-1 rounded-full">
+                            FOLIO: EMI-0000
+                        </p>
+                    </div>
+
+                    <div class="border-t border-dashed border-palorosa-300 my-6"></div>
+
+                    <!-- Resumen Elegante del Evento de Emily -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-lg mx-auto mb-5">
+                        <div class="bg-pastel-50/90 rounded-2xl p-4 border border-pastel-200">
+                            <p class="text-[10px] uppercase tracking-widest text-palorosa-500 font-bold">✦ Fecha del Evento</p>
+                            <p class="font-serif text-lg font-bold text-palorosa-900 mt-0.5">Sábado 13 de Marzo 2027</p>
+                            <p class="text-[11px] text-palorosa-600 mt-0.5">Mis XV Años • Emily</p>
+                        </div>
+                        <div class="bg-pastel-50/90 rounded-2xl p-4 border border-pastel-200">
+                            <p class="text-[10px] uppercase tracking-widest text-palorosa-500 font-bold">🎀 Recepción</p>
+                            <p class="font-serif text-lg font-bold text-palorosa-900 mt-0.5">Salón Florencia</p>
+                            <p class="text-[11px] text-palorosa-600 mt-0.5">Leyes de Reforma 3ra Secc, Iztapalapa</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-palorosa-700 mb-6">
+                        <strong>Dress Code: Formal</strong> • <span class="italic text-palorosa-600">Paleta Palo de Rosa exclusiva para la quinceañera.</span>
+                    </p>
+
+                    <!-- Botones para Ir a la Invitación Musical o Guardar Imagen -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <a id="rev-open-full-inv" href="index.html"
+                            class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-palorosa-500 hover:bg-palorosa-600 text-white font-semibold text-xs tracking-[0.2em] uppercase shadow-md flex items-center justify-center gap-2 transition-transform hover:-translate-y-0.5 active:scale-95 glitter-sheen">
+                            <span>✨</span> Ver Invitación Musical Completa
+                        </a>
+                        <button type="button" onclick="downloadCurrentPassPNG()"
+                            class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white hover:bg-pastel-100 text-palorosa-700 font-semibold text-xs tracking-[0.18em] uppercase border border-palorosa-300 flex items-center justify-center gap-2 transition-transform active:scale-95">
+                            <span>🎫</span> Guardar Pase en Imagen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VISTA B: ESTUDIO DE ANFITRIONES (CREAR BOLETOS + ESCANEAR QR)
+             Se muestra cuando Itzel, Israel o Emily abren este archivo directamente
+             ========================================== -->
+        <section id="host-studio-view" class="hidden">
+            
+            <!-- Selector de Pestañas: Crear Boletos vs Escanear QR -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-full bg-white/80 border border-palorosa-300/50 backdrop-blur-md mb-6 max-w-md mx-auto shadow-sm">
+                <button type="button" id="tab-btn-create" onclick="selectStudioTab('create')"
+                    class="py-2.5 px-4 rounded-full bg-palorosa-500 text-white font-semibold text-xs tracking-wider uppercase shadow transition-all">
+                    ✨ Crear Boletos
+                </button>
+                <button type="button" id="tab-btn-scan" onclick="selectStudioTab('scan')"
+                    class="py-2.5 px-4 rounded-full text-palorosa-700 hover:text-palorosa-900 font-semibold text-xs tracking-wider uppercase transition-all">
+                    📷 Escanear QR
+                </button>
+            </div>
+
+            <!-- SUB-PESTAÑA 1: CREADOR DE BOLETOS POR FAMILIA -->
+            <div id="studio-panel-create" class="minimal-glitter-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="relative z-10 text-left space-y-5">
+                    <div class="text-center sm:text-left">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-200 text-palorosa-700 text-[10px] font-bold uppercase tracking-widest mb-2">
+                            🎀 Panel Exclusivo Anfitriones • Emily XV
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-palorosa-900">
+                            Generador de Boletos y QR por Familia
+                        </h2>
+                        <p class="text-xs sm:text-sm text-palorosa-700/90 mt-1">
+                            Escribe el nombre de la familia o invitado y asigna sus boletos para enviarle su invitación musical personalizada por WhatsApp.
+                        </p>
+                    </div>
+
+                    <!-- 1. Nombre de la Familia -->
+                    <div>
+                        <label for="host-guest-input" class="block text-xs uppercase tracking-widest text-palorosa-700 font-bold mb-1.5">
+                            1. Nombre de la Familia o Invitado
+                        </label>
+                        <input type="text" id="host-guest-input" placeholder="Ej. Familia Ramírez / Familia Pérez"
+                            oninput="refreshLiveCreatorPreview()"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-white border border-palorosa-300/80 text-palorosa-900 placeholder-palorosa-400 text-sm sm:text-base focus:outline-none focus:border-palorosa-500">
+                    </div>
+
+                    <!-- 2. Selector de Boletos -->
+                    <div>
+                        <label for="host-tickets-input" class="block text-xs uppercase tracking-widest text-palorosa-700 font-bold mb-2">
+                            2. Número de Boletos Asignados
+                        </label>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <button type="button" onclick="setHostTickets(1)" class="px-3.5 py-1.5 rounded-full bg-pastel-100 hover:bg-palorosa-500 hover:text-white text-palorosa-800 text-xs font-bold border border-palorosa-300/60 transition-colors">1</button>
+                            <button type="button" onclick="setHostTickets(2)" class="px-3.5 py-1.5 rounded-full bg-pastel-100 hover:bg-palorosa-500 hover:text-white text-palorosa-800 text-xs font-bold border border-palorosa-300/60 transition-colors">2</button>
+                            <button type="button" onclick="setHostTickets(3)" class="px-3.5 py-1.5 rounded-full bg-pastel-100 hover:bg-palorosa-500 hover:text-white text-palorosa-800 text-xs font-bold border border-palorosa-300/60 transition-colors">3</button>
+                            <button type="button" onclick="setHostTickets(4)" class="px-3.5 py-1.5 rounded-full bg-pastel-100 hover:bg-palorosa-500 hover:text-white text-palorosa-800 text-xs font-bold border border-palorosa-300/60 transition-colors">4</button>
+                            <button type="button" onclick="setHostTickets(5)" class="px-3.5 py-1.5 rounded-full bg-pastel-100 hover:bg-palorosa-500 hover:text-white text-palorosa-800 text-xs font-bold border border-palorosa-300/60 transition-colors">5</button>
+                            <button type="button" onclick="setHostTickets(6)" class="px-3.5 py-1.5 rounded-full bg-pastel-100 hover:bg-palorosa-500 hover:text-white text-palorosa-800 text-xs font-bold border border-palorosa-300/60 transition-colors">6</button>
+                            <button type="button" onclick="setHostTickets(8)" class="px-3.5 py-1.5 rounded-full bg-pastel-100 hover:bg-palorosa-500 hover:text-white text-palorosa-800 text-xs font-bold border border-palorosa-300/60 transition-colors">8</button>
+                            <button type="button" onclick="setHostTickets(10)" class="px-3.5 py-1.5 rounded-full bg-pastel-100 hover:bg-palorosa-500 hover:text-white text-palorosa-800 text-xs font-bold border border-palorosa-300/60 transition-colors">10</button>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="deltaHostTickets(-1)" class="w-12 h-12 rounded-2xl bg-white border border-palorosa-300 text-palorosa-800 font-bold text-xl hover:bg-pastel-100">−</button>
+                            <input type="number" id="host-tickets-input" min="1" max="99" value="2" oninput="refreshLiveCreatorPreview()"
+                                class="w-24 text-center px-3 py-3 rounded-2xl bg-white border border-palorosa-300 text-palorosa-900 font-serif font-bold text-2xl focus:outline-none focus:border-palorosa-500">
+                            <button type="button" onclick="deltaHostTickets(1)" class="w-12 h-12 rounded-2xl bg-white border border-palorosa-300 text-palorosa-800 font-bold text-xl hover:bg-pastel-100">+</button>
+                            <span class="text-xs font-semibold text-palorosa-700 uppercase tracking-wider">Boletos</span>
+                        </div>
+                    </div>
+
+                    <!-- Vista Previa Instantánea del QR -->
+                    <div class="rounded-2xl bg-gradient-to-r from-palorosa-600 via-palorosa-500 to-palorosa-600 text-white p-4 sm:p-5 border border-white shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-center sm:text-left">
+                            <p class="text-[10px] uppercase tracking-[0.26em] text-pastel-100">Vista Previa de Pase + QR</p>
+                            <p id="live-guest-label" class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">Escribe la familia arriba</p>
+                            <p id="live-tickets-label" class="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-white text-palorosa-700 text-xs font-bold uppercase tracking-wider">
+                                ✦ 2 Boletos Asignados
+                            </p>
+                            <p id="live-folio-label" class="text-[10px] font-mono tracking-widest text-pastel-100 mt-1.5">
+                                FOLIO: EMI-0000
+                            </p>
+                        </div>
+                        <div class="bg-white p-2 rounded-xl border-2 border-pastel-200 shrink-0 shadow-sm">
+                            <div id="live-qr-preview" class="w-24 h-24 flex items-center justify-center"></div>
+                        </div>
+                    </div>
+
+                    <!-- Botones Principales de Envío -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="sendCreatedInvitationWhatsApp()"
+                            class="w-full py-3.5 px-5 rounded-full bg-[#1f8b4c] hover:bg-[#19733e] text-white font-bold text-xs uppercase tracking-widest shadow-md flex items-center justify-center gap-2 transition-transform active:scale-95">
+                            <span>📲</span> Enviar por WhatsApp
+                        </button>
+                        <button type="button" onclick="copyCreatedInvitationLink()"
+                            class="w-full py-3.5 px-5 rounded-full bg-palorosa-500 hover:bg-palorosa-600 text-white font-bold text-xs uppercase tracking-widest shadow-md flex items-center justify-center gap-2 transition-transform active:scale-95 glitter-sheen">
+                            <span>📋</span> Copiar Link Invitación
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="revealPassPreviewCard()"
+                            class="w-full py-3 px-4 rounded-full bg-pastel-100 hover:bg-pastel-200 text-palorosa-800 font-bold text-xs uppercase tracking-wider border border-palorosa-300/70 flex items-center justify-center gap-2">
+                            <span>👁️</span> Revelar Pase QR Aquí
+                        </button>
+                        <a id="open-inv-tab-btn" href="index.html" target="_blank" rel="noopener noreferrer"
+                            onclick="return handleOpenInvTab(event)"
+                            class="w-full py-3 px-4 rounded-full bg-white hover:bg-pastel-50 text-palorosa-800 font-bold text-xs uppercase tracking-wider border border-palorosa-300/70 flex items-center justify-center gap-2 text-center">
+                            <span>↗</span> Abrir Invitación Completa
+                        </a>
+                    </div>
+
+                    <!-- Lista e Historial de Boletos Asignados -->
+                    <div class="pt-4 border-t border-palorosa-300/50">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-palorosa-900">Familias y Boletos Creados</h3>
+                                <p class="text-[11px] text-palorosa-600">Conteo automático guardado en este dispositivo</p>
+                            </div>
+                            <span class="px-3.5 py-1 rounded-full bg-pastel-200 text-palorosa-900 text-xs font-bold">
+                                Total: <span id="studio-total-count">0</span> boletos
+                            </span>
+                        </div>
+                        <div id="studio-history-container" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-PESTAÑA 2: ESCÁNER DE CÁMARA PARA REVELAR QR EN SALÓN FLORENCIA -->
+            <div id="studio-panel-scan" class="hidden minimal-glitter-card rounded-3xl p-6 sm:p-8 relative overflow-hidden text-center">
+                <div class="relative z-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-200 text-palorosa-700 text-[10px] font-bold uppercase tracking-widest mb-2">
+                        Recepción • Salón Florencia
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-palorosa-900 mb-2">
+                        Lector y Verificador de QR
+                    </h2>
+                    <p class="text-xs sm:text-sm text-palorosa-700/90 max-w-md mx-auto mb-5">
+                        Apunta la cámara al código QR de la familia invitada para revelar al instante su pase oficial y el número de boletos asignados.
+                    </p>
+
+                    <!-- Visor de Cámara -->
+                    <div id="scanner-video-wrap" class="hidden relative max-w-xs mx-auto mb-5 rounded-2xl overflow-hidden border-4 border-palorosa-500 shadow-xl bg-black aspect-square">
+                        <video id="qr-video" class="w-full h-full object-cover" playsinline muted></video>
+                        <div class="absolute inset-8 border-2 border-pastel-200 rounded-2xl pointer-events-none shadow-[0_0_0_9999px_rgba(73,31,42,0.38)]"></div>
+                    </div>
+                    <canvas id="qr-scan-canvas" class="hidden"></canvas>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button type="button" id="btn-start-cam" onclick="startCameraScanner()"
+                            class="px-7 py-3.5 rounded-full bg-palorosa-500 hover:bg-palorosa-600 text-white font-semibold text-xs tracking-[0.2em] uppercase shadow-md glitter-sheen">
+                            📷 Activar Cámara Escáner
+                        </button>
+                        <button type="button" id="btn-stop-cam" onclick="stopCameraScanner()"
+                            class="hidden px-6 py-3.5 rounded-full bg-pastel-200 text-palorosa-900 font-semibold text-xs tracking-[0.2em] uppercase border border-palorosa-300">
+                            Detener Cámara
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         JAVASCRIPT: REVELACIÓN QR, CREADOR Y ESCÁNER
+         ========================================== -->
+    <script>
+        const STORAGE_KEY = 'emily_xv_pases_familias_v1';
+        let activePassData = {
+            guest: 'Apreciable Familia',
+            tickets: 2,
+            ticketsLabel: '2 Boletos Asignados',
+            folio: 'EMI-1303',
+            passRevealUrl: '',
+            fullInvitationUrl: ''
+        };
+
+        // 1. Notificación Toast segura (sin alert)
+        let toastTimer = null;
+        function notify(text) {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-msg');
+            if (!box || !msg) return;
+            msg.textContent = text;
+            box.classList.remove('opacity-0', '-translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        function copySafe(str, okMsg) {
+            try {
+                const el = document.createElement('textarea');
+                el.value = str;
+                el.setAttribute('readonly', '');
+                el.style.position = 'fixed';
+                el.style.opacity = '0';
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                notify(okMsg || 'Copiado al portapapeles ✨');
+            } catch (e) {
+                notify('Mantén presionado el enlace para copiarlo');
+            }
+        }
+
+        // 2. Folio único determinista idéntico al de la invitación de Emily
+        function computePassFolio(guestName, ticketsCount) {
+            const seed = `${(guestName || 'Familia').toLowerCase().trim()}|${ticketsCount || 1}`;
+            let hash = 2166136261;
+            for (let i = 0; i < seed.length; i++) {
+                hash ^= seed.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            const code = Math.abs(hash % 9000) + 1000;
+            return `EMI-${code}`;
+        }
+
+        // Construye las URLs hacia index.html (Invitación de Emily) y hacia este documento (Revelación QR)
+        function buildInvitationUrl(guest, tickets) {
+            try {
+                const proto = window.location.protocol;
+                if (proto === 'http:' || proto === 'https:') {
+                    const u = new URL('./', window.location.href);
+                    u.searchParams.set('invitado', guest);
+                    u.searchParams.set('boletos', String(tickets));
+                    return u.toString();
+                }
+                if (proto === 'file:') {
+                    const u = new URL('index.html', window.location.href);
+                    u.searchParams.set('invitado', guest);
+                    u.searchParams.set('boletos', String(tickets));
+                    return u.toString();
+                }
+            } catch (e) {}
+            return `index.html?invitado=${encodeURIComponent(guest)}&boletos=${encodeURIComponent(tickets)}`;
+        }
+
+        function buildRevealQrUrl(guest, tickets, folio) {
+            try {
+                const proto = window.location.protocol;
+                if (proto === 'http:' || proto === 'https:' || proto === 'file:') {
+                    const u = new URL(window.location.href);
+                    u.search = '';
+                    u.hash = '';
+                    u.searchParams.set('invitado', guest);
+                    u.searchParams.set('boletos', String(tickets));
+                    u.searchParams.set('folio', folio);
+                    return u.toString();
+                }
+            } catch (e) {}
+            return [
+                'PASE OFICIAL - XV EMILY',
+                `Familia: ${guest}`,
+                `Boletos: ${tickets}`,
+                'Salon: Salon Florencia',
+                `Folio: ${folio}`
+            ].join('\n');
+        }
+
+        function createQrObj(payload) {
+            if (typeof qrcode === 'undefined') return null;
+            try {
+                const level = payload.length > 115 ? 'L' : 'M';
+                const qr = qrcode(0, level);
+                const utf8 = unescape(encodeURIComponent(payload));
+                qr.addData(utf8);
+                qr.make();
+                return qr;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function drawQrSvg(boxEl, payload) {
+            if (!boxEl) return;
+            const qr = createQrObj(payload);
+            if (!qr) {
+                boxEl.innerHTML = `<span class="text-[11px] text-palorosa-700 px-2 text-center">QR listo</span>`;
+                return;
+            }
+            const n = qr.getModuleCount();
+            const pad = 2;
+            const total = n + pad * 2;
+            let d = '';
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    if (qr.isDark(r, c)) d += `M${c + pad},${r + pad}h1v1h-1z`;
+                }
+            }
+            boxEl.innerHTML = `
+                <svg viewBox="0 0 ${total} ${total}" class="w-full h-full block" shape-rendering="crispEdges">
+                    <rect width="${total}" height="${total}" fill="#ffffff"/>
+                    <path d="${d}" fill="#491f2a"/>
+                </svg>
+            `;
+        }
+
+        // 3. Mostrar Tarjeta de Revelación QR
+        function showPassRevealCard(guest, rawTickets, customFolio, fromStudio) {
+            stopCameraScanner();
+            const cleanGuest = (guest || 'Apreciable Familia').trim();
+            const count = Math.max(1, parseInt(rawTickets, 10) || 1);
+            const ticketsLabel = count === 1 ? '1 Boleto Válido' : `${count} Boletos Válidos`;
+            const folio = customFolio || computePassFolio(cleanGuest, count);
+            const invUrl = buildInvitationUrl(cleanGuest, count);
+            const qrPayload = buildRevealQrUrl(cleanGuest, count, folio);
+
+            activePassData = {
+                guest: cleanGuest,
+                tickets: count,
+                ticketsLabel,
+                folio,
+                passRevealUrl: qrPayload,
+                fullInvitationUrl: invUrl
+            };
+
+            document.getElementById('rev-guest-name').textContent = cleanGuest;
+            document.getElementById('rev-tickets-count').textContent = ticketsLabel;
+            document.getElementById('rev-folio').textContent = `FOLIO: ${folio}`;
+            document.getElementById('rev-open-full-inv').href = invUrl;
+            drawQrSvg(document.getElementById('rev-qr-box'), qrPayload);
+
+            document.getElementById('host-studio-view').classList.add('hidden');
+            document.getElementById('qr-reveal-view').classList.remove('hidden');
+
+            const backWrap = document.getElementById('back-to-studio-wrap');
+            if (fromStudio) backWrap.classList.remove('hidden');
+            else backWrap.classList.add('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchToHostStudio() {
+            document.getElementById('qr-reveal-view').classList.add('hidden');
+            document.getElementById('host-studio-view').classList.remove('hidden');
+            refreshLiveCreatorPreview();
+            renderStudioHistory();
+        }
+
+        function selectStudioTab(tab) {
+            const btnCreate = document.getElementById('tab-btn-create');
+            const btnScan = document.getElementById('tab-btn-scan');
+            const panelCreate = document.getElementById('studio-panel-create');
+            const panelScan = document.getElementById('studio-panel-scan');
+
+            if (tab === 'scan') {
+                panelCreate.classList.add('hidden');
+                panelScan.classList.remove('hidden');
+                btnScan.className = 'py-2.5 px-4 rounded-full bg-palorosa-500 text-white font-semibold text-xs tracking-wider uppercase shadow transition-all';
+                btnCreate.className = 'py-2.5 px-4 rounded-full text-palorosa-700 hover:text-palorosa-900 font-semibold text-xs tracking-wider uppercase transition-all';
+            } else {
+                stopCameraScanner();
+                panelScan.classList.add('hidden');
+                panelCreate.classList.remove('hidden');
+                btnCreate.className = 'py-2.5 px-4 rounded-full bg-palorosa-500 text-white font-semibold text-xs tracking-wider uppercase shadow transition-all';
+                btnScan.className = 'py-2.5 px-4 rounded-full text-palorosa-700 hover:text-palorosa-900 font-semibold text-xs tracking-wider uppercase transition-all';
+            }
+        }
+
+        // 4. Lógica del Creador de Boletos por Familia
+        function getHostTickets() {
+            const val = parseInt(document.getElementById('host-tickets-input').value, 10);
+            return (!isNaN(val) && val > 0) ? val : 1;
+        }
+
+        function setHostTickets(n) {
+            document.getElementById('host-tickets-input').value = n;
+            refreshLiveCreatorPreview();
+        }
+
+        function deltaHostTickets(d) {
+            document.getElementById('host-tickets-input').value = Math.max(1, getHostTickets() + d);
+            refreshLiveCreatorPreview();
+        }
+
+        function refreshLiveCreatorPreview() {
+            const guestRaw = document.getElementById('host-guest-input').value.trim();
+            const display = guestRaw || 'Familia Invitada';
+            const count = getHostTickets();
+            const label = count === 1 ? '1 Boleto Asignado' : `${count} Boletos Asignados`;
+            const folio = computePassFolio(display, count);
+
+            document.getElementById('live-guest-label').textContent = display;
+            document.getElementById('live-tickets-label').textContent = `✦ ${label}`;
+            document.getElementById('live-folio-label').textContent = `FOLIO: ${folio}`;
+
+            const qrPayload = buildRevealQrUrl(display, count, folio);
+            drawQrSvg(document.getElementById('live-qr-preview'), qrPayload);
+
+            const openBtn = document.getElementById('open-inv-tab-btn');
+            if (openBtn) {
+                openBtn.href = guestRaw ? buildInvitationUrl(guestRaw, count) : 'index.html';
+            }
+        }
+
+        function requireHostGuest() {
+            const input = document.getElementById('host-guest-input');
+            const val = input.value.trim();
+            if (!val) {
+                notify('Escribe el nombre de la familia o invitado primero ✨');
+                input.focus();
+                return null;
+            }
+            return val;
+        }
+
+        function storePassRecord(guest, tickets, link) {
+            try {
+                const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                const idx = list.findIndex(x => (x.guest || '').toLowerCase() === guest.toLowerCase());
+                const item = {
+                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+                    guest,
+                    tickets: Number(tickets),
+                    link
+                };
+                if (idx >= 0) list[idx] = item;
+                else list.unshift(item);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                renderStudioHistory();
+            } catch (e) {}
+        }
+
+        function removePassRecord(id) {
+            try {
+                const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').filter(x => x.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                renderStudioHistory();
+                notify('Pase eliminado de la lista');
+            } catch (e) {}
+        }
+
+        function copyCreatedInvitationLink() {
+            const guest = requireHostGuest();
+            if (!guest) return;
+            const tickets = getHostTickets();
+            const link = buildInvitationUrl(guest, tickets);
+            storePassRecord(guest, tickets, link);
+            copySafe(link, '¡Enlace de invitación con QR copiado! 🎀');
+        }
+
+        function sendCreatedInvitationWhatsApp() {
+            const guest = requireHostGuest();
+            if (!guest) return;
+            const tickets = getHostTickets();
+            const link = buildInvitationUrl(guest, tickets);
+            storePassRecord(guest, tickets, link);
+            const tLabel = tickets === 1 ? '1 boleto con QR reservado' : `${tickets} boletos con QR reservados`;
+            const msg = `✨🎀 ¡Hola *${guest}*! Con mucha ilusión les compartimos su invitación digital y pase oficial a los XV Años de *Emily* (${tLabel}):\n\n${link}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function resendRecordWhatsApp(encName, tickets, encLink) {
+            const guest = decodeURIComponent(encName);
+            const link = decodeURIComponent(encLink);
+            const tLabel = tickets === 1 ? '1 boleto con QR reservado' : `${tickets} boletos con QR reservados`;
+            const msg = `✨🎀 ¡Hola *${guest}*! Con mucha ilusión les compartimos su invitación digital y pase oficial a los XV Años de *Emily* (${tLabel}):\n\n${link}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function revealPassPreviewCard() {
+            const guest = requireHostGuest();
+            if (!guest) return;
+            const tickets = getHostTickets();
+            const link = buildInvitationUrl(guest, tickets);
+            storePassRecord(guest, tickets, link);
+            showPassRevealCard(guest, tickets, null, true);
+        }
+
+        function handleOpenInvTab(e) {
+            const proto = window.location.protocol;
+            if (proto !== 'http:' && proto !== 'https:' && proto !== 'file:') {
+                e.preventDefault();
+                revealPassPreviewCard();
+                return false;
+            }
+            return true;
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function renderStudioHistory() {
+            const box = document.getElementById('studio-history-container');
+            const totalSpan = document.getElementById('studio-total-count');
+            if (!box || !totalSpan) return;
+
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+
+            const sum = list.reduce((a, b) => a + (Number(b.tickets) || 0), 0);
+            totalSpan.textContent = String(sum);
+
+            if (!list.length) {
+                box.innerHTML = `<p class="text-xs italic text-palorosa-500 text-center py-3">Aún no hay familias registradas.</p>`;
+                return;
+            }
+
+            box.innerHTML = list.map(item => {
+                const encName = encodeURIComponent(item.guest);
+                const encLink = encodeURIComponent(item.link);
+                const badge = item.tickets === 1 ? '1 boleto' : `${item.tickets} boletos`;
+                return `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-pastel-200 shadow-sm">
+                        <div class="min-w-0">
+                            <p class="font-serif font-bold text-base text-palorosa-900 truncate">${escapeHtml(item.guest)}</p>
+                            <span class="text-[11px] font-semibold text-palorosa-500">${badge}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="showPassRevealCard(decodeURIComponent('${encName}'), ${item.tickets}, null, true)"
+                                class="px-2.5 py-1.5 rounded-xl bg-palorosa-600 text-white text-[11px] font-bold">
+                                QR
+                            </button>
+                            <button type="button" onclick="resendRecordWhatsApp('${encName}', ${item.tickets}, '${encLink}')"
+                                class="px-2.5 py-1.5 rounded-xl bg-[#1f8b4c] text-white text-[11px] font-bold">
+                                WhatsApp
+                            </button>
+                            <button type="button" onclick="copySafe(decodeURIComponent('${encLink}'), 'Link copiado ✨')"
+                                class="px-2.5 py-1.5 rounded-xl bg-pastel-200 text-palorosa-900 text-[11px] font-bold">
+                                Copiar
+                            </button>
+                            <button type="button" onclick="removePassRecord('${item.id}')"
+                                class="w-7 h-7 rounded-xl bg-pastel-100 hover:bg-pastel-300 text-palorosa-700 text-xs font-bold">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 5. Descargar Boleto PNG en Alta Resolución con Diseño Rosa Pastel & Palo de Rosa
+        function downloadCurrentPassPNG() {
+            try {
+                const cnv = document.createElement('canvas');
+                cnv.width = 900;
+                cnv.height = 1260;
+                const c = cnv.getContext('2d');
+
+                const bg = c.createLinearGradient(0, 0, 0, cnv.height);
+                bg.addColorStop(0, '#fce6ee');
+                bg.addColorStop(0.5, '#fdf5f8');
+                bg.addColorStop(1, '#f7d5e2');
+                c.fillStyle = bg;
+                c.fillRect(0, 0, cnv.width, cnv.height);
+
+                c.fillStyle = '#ffffff';
+                c.strokeStyle = '#d8a1ad';
+                c.lineWidth = 5;
+                const rx = 70, ry = 75, rw = 760, rh = 1110, rad = 42;
+                c.beginPath();
+                c.moveTo(rx + rad, ry);
+                c.arcTo(rx + rw, ry, rx + rw, ry + rh, rad);
+                c.arcTo(rx + rw, ry + rh, rx, ry + rh, rad);
+                c.arcTo(rx, ry + rh, rx, ry, rad);
+                c.arcTo(rx, ry, rx + rw, ry, rad);
+                c.closePath();
+                c.fill();
+                c.stroke();
+
+                c.textAlign = 'center';
+                c.fillStyle = '#b56576';
+                c.font = 'bold 23px Inter, sans-serif';
+                c.fillText('✦ PASE OFICIAL VERIFICADO • MIS XV AÑOS ✦', 450, 165);
+
+                c.fillStyle = '#783847';
+                c.font = 'italic 112px "Cormorant Garamond", Georgia, serif';
+                c.fillText('Emily', 450, 280);
+
+                c.fillStyle = '#9a4e5f';
+                c.font = 'bold 20px Inter, sans-serif';
+                c.fillText('FAMILIA / INVITADO:', 450, 365);
+
+                c.fillStyle = '#491f2a';
+                c.font = 'bold 44px "Cormorant Garamond", Georgia, serif';
+                const safeName = activePassData.guest.length > 30
+                    ? activePassData.guest.slice(0, 29) + '…'
+                    : activePassData.guest;
+                c.fillText(safeName, 450, 425);
+
+                c.fillStyle = '#b56576';
+                c.fillRect(240, 462, 420, 64);
+                c.fillStyle = '#ffffff';
+                c.font = 'bold 25px Inter, sans-serif';
+                c.fillText(`✦ ${activePassData.ticketsLabel.toUpperCase()} ✦`, 450, 503);
+
+                const qr = createQrObj(activePassData.passRevealUrl);
+                if (qr) {
+                    const count = qr.getModuleCount();
+                    const cell = Math.floor(355 / count);
+                    const size = cell * count;
+                    const sx = Math.floor((cnv.width - size) / 2);
+                    const sy = 572;
+
+                    c.fillStyle = '#ffffff';
+                    c.strokeStyle = '#d8a1ad';
+                    c.lineWidth = 4;
+                    c.fillRect(sx - 22, sy - 22, size + 44, size + 44);
+                    c.strokeRect(sx - 22, sy - 22, size + 44, size + 44);
+
+                    c.fillStyle = '#491f2a';
+                    for (let r = 0; r < count; r++) {
+                        for (let col = 0; col < count; col++) {
+                            if (qr.isDark(r, col)) {
+                                c.fillRect(sx + col * cell, sy + r * cell, cell, cell);
+                            }
+                        }
+                    }
+                }
+
+                c.fillStyle = '#9a4e5f';
+                c.font = 'bold 25px monospace';
+                c.fillText(`FOLIO: ${activePassData.folio}`, 450, 1025);
+
+                c.fillStyle = '#491f2a';
+                c.font = 'bold 25px Inter, sans-serif';
+                c.fillText('Sábado 13 de Marzo de 2027', 450, 1085);
+                c.fillStyle = '#783847';
+                c.font = '23px Inter, sans-serif';
+                c.fillText('Salón Florencia • Iztapalapa, CDMX', 450, 1125);
+
+                const a = document.createElement('a');
+                a.download = `Pase_QR_Emily_${activePassData.guest.replace(/[^a-z0-9áéíóúñ]+/gi, '_')}.png`;
+                a.href = cnv.toDataURL('image/png');
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                notify('¡Boleto con QR guardado! 🎫');
+            } catch (e) {
+                notify('Puedes tomar captura de pantalla a tu pase ✨');
+            }
+        }
+
+        // 6. Escáner de Cámara en Vivo
+        let mediaStream = null;
+        let scanAnimId = null;
+
+        function parseScannedContent(rawText) {
+            try {
+                if (rawText.startsWith('http://') || rawText.startsWith('https://')) {
+                    const u = new URL(rawText);
+                    const inv = u.searchParams.get('invitado');
+                    const bol = u.searchParams.get('boletos') || u.searchParams.get('pases') || '1';
+                    const fol = u.searchParams.get('folio');
+                    if (inv) {
+                        showPassRevealCard(inv, bol, fol, true);
+                        notify('¡Código QR verificado con éxito! ✓');
+                        return true;
+                    }
+                }
+                if (rawText.includes('XV EMILY')) {
+                    const gMatch = rawText.match(/(?:Familia|Invitado):\s*(.+)/i);
+                    const bMatch = rawText.match(/(\d+)/);
+                    const fMatch = rawText.match(/Folio:\s*([A-Z0-9-]+)/i);
+                    const guest = gMatch ? gMatch[1].trim() : 'Familia Verificada';
+                    const bol = bMatch ? bMatch[1] : '1';
+                    const fol = fMatch ? fMatch[1].trim() : null;
+                    showPassRevealCard(guest, bol, fol, true);
+                    notify('¡Código QR verificado con éxito! ✓');
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        async function startCameraScanner() {
+            const wrap = document.getElementById('scanner-video-wrap');
+            const video = document.getElementById('qr-video');
+            const btnStart = document.getElementById('btn-start-cam');
+            const btnStop = document.getElementById('btn-stop-cam');
+
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'environment' }
+                });
+                video.srcObject = mediaStream;
+                await video.play();
+
+                wrap.classList.remove('hidden');
+                btnStart.classList.add('hidden');
+                btnStop.classList.remove('hidden');
+                scanFrameLoop();
+            } catch (err) {
+                notify('Permite el acceso a la cámara o usa la cámara de tu celular');
+            }
+        }
+
+        function stopCameraScanner() {
+            if (scanAnimId) {
+                cancelAnimationFrame(scanAnimId);
+                scanAnimId = null;
+            }
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(t => t.stop());
+                mediaStream = null;
+            }
+            const wrap = document.getElementById('scanner-video-wrap');
+            const btnStart = document.getElementById('btn-start-cam');
+            const btnStop = document.getElementById('btn-stop-cam');
+            if (wrap) wrap.classList.add('hidden');
+            if (btnStart) btnStart.classList.remove('hidden');
+            if (btnStop) btnStop.classList.add('hidden');
+        }
+
+        function scanFrameLoop() {
+            const video = document.getElementById('qr-video');
+            const cnv = document.getElementById('qr-scan-canvas');
+            if (!mediaStream || !video) return;
+
+            if (video.readyState === video.HAVE_ENOUGH_DATA && typeof jsQR !== 'undefined') {
+                cnv.width = video.videoWidth;
+                cnv.height = video.videoHeight;
+                const c = cnv.getContext('2d');
+                c.drawImage(video, 0, 0, cnv.width, cnv.height);
+                const img = c.getImageData(0, 0, cnv.width, cnv.height);
+                const code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+                if (code && code.data) {
+                    if (parseScannedContent(code.data)) return;
+                }
+            }
+            scanAnimId = requestAnimationFrame(scanFrameLoop);
+        }
+
+        // 7. Inicialización inteligente según parámetros de URL
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const invitado = params.get('invitado');
+            const boletos = params.get('boletos') || params.get('pases') || '1';
+            const folio = params.get('folio');
+
+            if (invitado && invitado.trim() !== '') {
+                showPassRevealCard(invitado, boletos, folio, false);
+            } else {
+                switchToHostStudio();
+            }
+        });
+
+        // 8. Fondo ligero de glitter y estrellitas
+        const gCanvas = document.getElementById('glitter-bg-canvas');
+        const gCtx = gCanvas.getContext('2d');
+        let sparks = [];
+
+        function resizeBg() {
+            gCanvas.width = window.innerWidth;
+            gCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBg, { passive: true });
+        resizeBg();
+
+        for (let i = 0; i < 42; i++) {
+            sparks.push({
+                x: Math.random() * gCanvas.width,
+                y: Math.random() * gCanvas.height,
+                r: Math.random() * 2 + 0.8,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.035 + 0.015,
+                vy: -(Math.random() * 0.2 + 0.05),
+                rose: i % 3 === 0
+            });
+        }
+
+        function animateBg() {
+            gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+            for (let i = 0; i < sparks.length; i++) {
+                const s = sparks[i];
+                s.y += s.vy;
+                s.phase += s.speed;
+                if (s.y < -10) s.y = gCanvas.height + 10;
+                gCtx.globalAlpha = 0.3 + ((Math.sin(s.phase) + 1) * 0.35);
+                gCtx.fillStyle = s.rose ? '#b56576' : '#ffffff';
+                gCtx.beginPath();
+                gCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                gCtx.fill();
+            }
+            gCtx.globalAlpha = 1;
+            requestAnimationFrame(animateBg);
+        }
+        requestAnimationFrame(animateBg);
+    </script>
+</body>
+</html>
