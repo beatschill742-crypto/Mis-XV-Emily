@@ -3,34 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis XV Años • Emily ✨</title>
+    <title>✦ Mis XV Años • Emily ✦</title>
     <meta name="description" content="Acompáñanos a celebrar una noche mágica bajo las estrellas • Sábado 13 de Marzo de 2027 • Salón Florencia.">
 
     <!-- =========================================================================
-         1. METADATOS OPEN GRAPH, WHATSAPP & TWITTER CARD (emily3.jpeg?v=7)
+         1. METADATOS Y MINIATURA DE WHATSAPP / OPEN GRAPH (emily3.jpeg?v=8)
          ========================================================================= -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Mis XV Años • Emily ✨">
+    <meta property="og:site_name" content="✦ Mis XV Años • Emily ✦">
     <meta property="og:url" content="https://beatschill742-crypto.github.io/Mis-XV-Emily/">
-    <meta property="og:title" content="Mis XV Años • Emily ✨">
+    <meta property="og:title" content="✦ Mis XV Años • Emily ✦">
     <meta property="og:description" content="Acompáñanos a celebrar una noche mágica bajo las estrellas • Sábado 13 de Marzo de 2027 • Salón Florencia.">
-    <meta property="og:image" content="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=7">
-    <meta property="og:image:secure_url" content="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=7">
+    <meta property="og:image" content="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=8">
+    <meta property="og:image:secure_url" content="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=8">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mis XV Años • Emily ✨">
+    <meta name="twitter:title" content="✦ Mis XV Años • Emily ✦">
     <meta name="twitter:description" content="Acompáñanos a celebrar una noche mágica bajo las estrellas • Sábado 13 de Marzo de 2027 • Salón Florencia.">
-    <meta name="twitter:image" content="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=7">
+    <meta name="twitter:image" content="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=8">
 
-    <meta itemprop="name" content="Mis XV Años • Emily ✨">
+    <meta itemprop="name" content="✦ Mis XV Años • Emily ✦">
     <meta itemprop="description" content="Acompáñanos a celebrar una noche mágica bajo las estrellas • Sábado 13 de Marzo de 2027 • Salón Florencia.">
-    <meta itemprop="image" content="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=7">
-    <link rel="image_src" href="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=7">
+    <meta itemprop="image" content="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=8">
+    <link rel="image_src" href="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=8">
 
-    <!-- Google Fonts: Alex Brush, Great Vibes, Cormorant Garamond, Montserrat & Inter -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Generador ligero de Códigos QR escaneables -->
+    <!-- Generador ligero de Códigos QR -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 
     <script>
@@ -53,7 +53,7 @@
                     },
                     colors: {
                         pastel: {
-                            50: '#FFF9FA',
+                            50: '#FFF7F9',
                             100: '#FDF1F3',
                             200: '#FCE6EC',
                             300: '#F6D4DF',
@@ -110,58 +110,42 @@
         };
 
         // =========================================================================
-        // SISTEMA HÍBRIDO 1:1 PARA EL MONOGRAMA "E" CON GLITTER ROSA-FRAMBUESA
-        // 1. Extracción directa de la foto oficial de la clienta + fallback e.jpeg -> e.png
-        // 2. Respaldo SVG Vectorial Hiper-Fiel createIdenticalRoseBerryESvg(uid)
+        // 2. EXTRACCIÓN TRANSPARENTE 1:1 DE LA INICIAL "E" (CERO FONDO BLANCO)
+        // Elimina al 100% el círculo blanco del JPEG original con feColorMatrix
+        // y respalda con geometría vectorial Copperplate solo si dispara onerror.
         // =========================================================================
         window.OFFICIAL_CLIENT_SEAL_URL = 'https://i.postimg.cc/TYygxr4P/Whats-App-Image-2026-12-10-at-9-22-27-PM.jpg';
-        window.SEAL_IMAGE_FALLBACKS = ['e.jpeg', 'e.png', 'e.jpg'];
+        window.SEAL_LOCAL_FALLBACKS = ['e.jpeg', 'e.png', 'e.jpg'];
 
-        window.onClientMonogramLoad = function(imgEl, fallbackWrapId) {
-            if (!imgEl) return;
-            imgEl.style.opacity = '1';
-            const fb = document.getElementById(fallbackWrapId);
-            if (fb) fb.style.opacity = '0';
-        };
-
-        window.onClientMonogramError = function(imgEl, fallbackWrapId) {
-            if (!imgEl) return;
-            const idx = parseInt(imgEl.dataset.fallbackIdx || '0', 10);
+        window.handleMonogramSvgImgError = function(svgImgEl, uid) {
+            if (!svgImgEl) return;
+            const idx = parseInt(svgImgEl.getAttribute('data-fb-idx') || '0', 10);
             const proto = window.location.protocol;
-            if (idx < window.SEAL_IMAGE_FALLBACKS.length && proto !== 'about:' && proto !== 'blob:' && proto !== 'data:') {
-                imgEl.dataset.fallbackIdx = String(idx + 1);
-                imgEl.src = window.SEAL_IMAGE_FALLBACKS[idx];
+            if (idx < window.SEAL_LOCAL_FALLBACKS.length && proto !== 'about:' && proto !== 'blob:' && proto !== 'data:') {
+                const nextSrc = window.SEAL_LOCAL_FALLBACKS[idx];
+                svgImgEl.setAttribute('data-fb-idx', String(idx + 1));
+                svgImgEl.setAttribute('href', nextSrc);
+                svgImgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', nextSrc);
             } else {
-                imgEl.onerror = null;
-                imgEl.style.display = 'none';
-                const fb = document.getElementById(fallbackWrapId);
-                if (fb) fb.style.opacity = '1';
+                svgImgEl.style.display = 'none';
+                const fbGroup = document.getElementById('e-vec-fb-' + uid);
+                if (fbGroup) fbGroup.style.opacity = '1';
             }
         };
 
-        // Coordenadas vectoriales hiper-fieles (viewBox="0 0 360 230") con inclinación 18°,
-        // rizo superior en C con gota, bucle ovalado derecho amplio, ojal central, panza inferior de 16px,
-        // doble lazo interno en 8, arabescos horizontales al 89% de ancho, gotas y 5 estrellas ✦ alargadas
+        // Geometría Copperplate 1:1 (para fallback offline y para dibujar el boleto PNG sin fondo blanco)
         window.ROSE_BERRY_VECTOR_DATA = {
-            // Panza creciente superior rellena con inclinación 18°
             upperBellyFill: 'M 218,32 C 188,24 160,48 156,82 C 155,92 159,101 167,104 C 173,105 175,101 171,96 C 166,87 169,66 181,50 C 192,36 207,30 218,32 Z',
-            // Bucle ovalado superior derecho amplio con espiral interior
             upperRightLoop: 'M 167,103 C 204,99 233,73 229,48 C 226,33 211,28 196,35',
             upperInnerCurl: 'M 183,68 C 193,59 203,62 201,72 C 199,79 189,80 186,74',
-            // Rizo superior izquierdo en "C" con gota interna
             upperLeftCScroll: 'M 164,102 C 136,99 118,81 122,59 C 126,40 148,33 161,43 C 168,49 163,59 154,56',
             upperLeftDrop: 'M 152,55 C 147,53 145,58 148,61 C 151,64 156,60 155,56 Z',
-            // Cintura central con ojal horizontal
             waistEyelet: 'M 165,104 C 176,97 198,97 200,104.5 C 201,111 178,112 165,105.5',
-            // Panza inferior izquierda ancha (~16px de grosor) con glitter
             lowerBellyFill: 'M 166,105 C 135,116 116,144 121,173 C 126,196 150,206 176,203 C 154,199 138,183 137,161 C 136,136 149,116 170,107 Z',
-            // Bucle inferior derecho con doble lazo interno fino en 8 y colita curva inferior
             lowerRightBowlAnd8: 'M 172,202.5 C 202,201 224,178 220,151 C 216,127 192,117 171,128 C 154,137 150,160 163,172 C 175,183 195,176 195,161 C 195,149 181,145 174,154 C 167,163 170,179 182,184',
             lowerTailFlourish: 'M 162,199 C 174,213 196,217 210,206 C 215,202 214,196 209,197',
-            // Brillos especulares 3D blancos (#FFFFFF al 90%, 1.3px) en el borde interior izquierdo
             upperWhiteHighlight: 'M 203,35 C 182,42 165,63 163,87',
             lowerWhiteHighlight: 'M 160,113 C 137,127 126,154 131,178 C 134,190 144,198 158,201',
-            // Arabescos horizontales anchos (ocupan el 89% del ancho: x=20 hasta x=340)
             leftScrolls: [
                 { d: 'M 138,113 C 110,109 80,126 48,125 C 26,124 17,108 26,95 C 34,84 49,89 47,100 C 45,107 37,106 37,100', w: 2.35 },
                 { d: 'M 118,108 C 96,102 82,81 91,68 C 98,58 113,63 111,75 C 109,83 99,82 99,75', w: 1.8 },
@@ -176,7 +160,6 @@
                 { d: 'M 252,111 C 272,115 285,130 278,141 C 273,149 262,145 264,137', w: 1.45 },
                 { d: 'M 266,101 C 283,90 296,75 289,65', w: 1.35 }
             ],
-            // Gotas y comas caligráficas
             teardrops: [
                 'M 134,125 C 127,133 121,143 124,148 C 127,152 133,146 134,135 Z',
                 'M 127,100 C 117,97 109,97 108,100 C 107,103 115,105 127,100 Z',
@@ -184,11 +167,9 @@
                 'M 223,101 C 228,91 232,81 229,77 C 226,74 221,81 223,101 Z',
                 'M 275,109 C 286,106 295,108 296,111.5 C 296,115 286,115 275,109 Z'
             ],
-            // Micro-perlas metálicas
             pearls: [
                 [64, 134, 2.5], [116, 184, 1.8], [286, 82, 2.4], [297, 75, 1.4], [148, 165, 1.7]
             ],
-            // 5 estrellas de 4 puntas alargadas (✦)
             elongatedStars: [
                 [105, 58, 7.5],
                 [67, 150, 6.2],
@@ -205,43 +186,47 @@
             return `M ${cx} ${cy - ry} L ${cx + k} ${cy - k} L ${cx + rx} ${cy} L ${cx + k} ${cy + k} L ${cx} ${cy + ry} L ${cx - k} ${cy + k} L ${cx - rx} ${cy} L ${cx - k} ${cy - k} Z`;
         };
 
-        window.createIdenticalRoseBerryESvg = function(uid, svgClass) {
+        // Construye el <svg viewBox="0 0 240 240"> con recorte circular r="111",
+        // filtro feColorMatrix knockout de blancos (100% transparente real) y grupo de respaldo oculto
+        window.createTransparentKnockoutESvg = function(uid, svgClass) {
+            const clipId = 'e-clip-' + uid;
+            const filterId = 'e-knockout-' + uid;
             const gradId = 'rbGrad_' + uid;
-            const patId = 'rbGlitterPat_' + uid;
-            const shId = 'rbDrop_' + uid;
+            const patId = 'rbPat_' + uid;
             const d = window.ROSE_BERRY_VECTOR_DATA;
 
-            let strokesMarkup = '';
+            let strokes = '';
             for (let i = 0; i < d.leftScrolls.length; i++) {
-                const s = d.leftScrolls[i];
-                strokesMarkup += `<path d="${s.d}" fill="none" stroke="url(#${gradId})" stroke-width="${s.w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+                strokes += `<path d="${d.leftScrolls[i].d}" fill="none" stroke="url(#${gradId})" stroke-width="${d.leftScrolls[i].w}" stroke-linecap="round" stroke-linejoin="round"/>`;
             }
             for (let i = 0; i < d.rightScrolls.length; i++) {
-                const s = d.rightScrolls[i];
-                strokesMarkup += `<path d="${s.d}" fill="none" stroke="url(#${gradId})" stroke-width="${s.w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+                strokes += `<path d="${d.rightScrolls[i].d}" fill="none" stroke="url(#${gradId})" stroke-width="${d.rightScrolls[i].w}" stroke-linecap="round" stroke-linejoin="round"/>`;
             }
-
-            let dropsMarkup = '';
+            let drops = '';
             for (let i = 0; i < d.teardrops.length; i++) {
-                dropsMarkup += `<path d="${d.teardrops[i]}" fill="url(#${gradId})" stroke="#7A1F3D" stroke-width="0.65"/>`;
+                drops += `<path d="${d.teardrops[i]}" fill="url(#${gradId})" stroke="#7A1F3D" stroke-width="0.65"/>`;
             }
-
-            let pearlsMarkup = '';
+            let pearls = '';
             for (let i = 0; i < d.pearls.length; i++) {
                 const [px, py, pr] = d.pearls[i];
-                pearlsMarkup += `<circle cx="${px}" cy="${py}" r="${pr}" fill="url(#${gradId})" stroke="#7A1F3D" stroke-width="0.55"/>`;
+                pearls += `<circle cx="${px}" cy="${py}" r="${pr}" fill="url(#${gradId})" stroke="#7A1F3D" stroke-width="0.55"/>`;
             }
-
-            let starsMarkup = '';
+            let stars = '';
             for (let i = 0; i < d.elongatedStars.length; i++) {
                 const [sx, sy, sr] = d.elongatedStars[i];
-                starsMarkup += `<path d="${window.buildElongatedStarPath(sx, sy, sr)}" fill="url(#${gradId})" stroke="#7A1F3D" stroke-width="0.45"/>`;
-                starsMarkup += `<circle cx="${sx}" cy="${sy}" r="${+(sr * 0.14).toFixed(2)}" fill="#FFFFFF" opacity="0.9"/>`;
+                stars += `<path d="${window.buildElongatedStarPath(sx, sy, sr)}" fill="url(#${gradId})" stroke="#7A1F3D" stroke-width="0.45"/>`;
+                stars += `<circle cx="${sx}" cy="${sy}" r="${+(sr * 0.14).toFixed(2)}" fill="#FFFFFF" opacity="0.9"/>`;
             }
 
             return (
-                `<svg viewBox="0 0 360 230" class="${svgClass || 'w-full h-full block'}" role="img" aria-label="Monograma caligráfico E con arabescos y glitter rosa-frambuesa">` +
+                `<svg viewBox="0 0 240 240" class="${svgClass || 'w-full h-full block'}" style="mix-blend-mode: multiply;" role="img" aria-label="Monograma E en oro rosa y frambuesa">` +
                 `<defs>` +
+                `<clipPath id="${clipId}">` +
+                `<circle cx="120" cy="120" r="111" />` +
+                `</clipPath>` +
+                `<filter id="${filterId}" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">` +
+                `<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3.0 -8.5 -1.5 0 6.52" />` +
+                `</filter>` +
                 `<linearGradient id="${gradId}" x1="10%" y1="8%" x2="90%" y2="92%">` +
                 `<stop offset="0%" stop-color="#5D1F32"/>` +
                 `<stop offset="36%" stop-color="#A94058"/>` +
@@ -255,21 +240,15 @@
                 `<circle cx="14.6" cy="7.4" r="1.05" fill="#FFFFFF" opacity="0.78"/>` +
                 `<circle cx="6.1" cy="10.8" r="1.1" fill="#F49CB5" opacity="0.85"/>` +
                 `<circle cx="12.2" cy="14.2" r="0.9" fill="#FFFFFF" opacity="0.9"/>` +
-                `<circle cx="2.5" cy="15.4" r="0.75" fill="#FFE8EF" opacity="0.75"/>` +
                 `</pattern>` +
-                `<filter id="${shId}" x="-12%" y="-12%" width="124%" height="124%">` +
-                `<feDropShadow dx="0.8" dy="1.8" stdDeviation="1.2" flood-color="#7A1F3D" flood-opacity="0.22"/>` +
-                `</filter>` +
                 `</defs>` +
-                `<g filter="url(#${shId})">` +
-                `${strokesMarkup}` +
-                `${dropsMarkup}` +
-                `${pearlsMarkup}` +
-                `${starsMarkup}` +
+
+                /* Grupo de respaldo vectorial (opacity: 0, SOLO pasa a opacity: 1 si falla la imagen) */
+                `<g id="e-vec-fb-${uid}" class="e-vector-fallback" style="opacity:0; transition:opacity 0.2s" transform="translate(8, 48) scale(0.622)">` +
+                `${strokes}${drops}${pearls}${stars}` +
                 `<path d="${d.upperBellyFill}" fill="url(#${patId})" stroke="#7A1F3D" stroke-width="1.2" stroke-linejoin="round"/>` +
                 `<path d="${d.lowerBellyFill}" fill="url(#${patId})" stroke="#7A1F3D" stroke-width="1.2" stroke-linejoin="round"/>` +
                 `<path d="${d.upperRightLoop}" fill="none" stroke="url(#${gradId})" stroke-width="2.9" stroke-linecap="round"/>` +
-                `<path d="${d.upperRightLoop}" fill="none" stroke="#7A1F3D" stroke-width="0.75" stroke-linecap="round" opacity="0.55"/>` +
                 `<path d="${d.upperInnerCurl}" fill="none" stroke="url(#${gradId})" stroke-width="1.9" stroke-linecap="round"/>` +
                 `<path d="${d.upperLeftCScroll}" fill="none" stroke="url(#${gradId})" stroke-width="3.0" stroke-linecap="round"/>` +
                 `<path d="${d.upperLeftDrop}" fill="url(#${gradId})" stroke="#7A1F3D" stroke-width="0.8"/>` +
@@ -279,11 +258,17 @@
                 `<path d="${d.upperWhiteHighlight}" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.3" stroke-linecap="round"/>` +
                 `<path d="${d.lowerWhiteHighlight}" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.3" stroke-linecap="round"/>` +
                 `</g>` +
+
+                /* Imagen oficial 1:1 con fondo blanco eliminado al 100% (alpha = 0) */
+                `<image href="${window.OFFICIAL_CLIENT_SEAL_URL}" ` +
+                `x="-91" y="-95" width="481" height="481" preserveAspectRatio="none" ` +
+                `clip-path="url(#${clipId})" filter="url(#${filterId})" ` +
+                `onerror="handleMonogramSvgImgError(this, '${uid}')" />` +
                 `</svg>`
             );
         };
 
-        // Cargador inteligente multi-extensión para emily2 (collage sin recorte) y salon.png (interior)
+        // Cargador inteligente multi-extensión para emily2.jpeg y salon.jpeg (con fallbacks automáticos)
         (function setupPhotoAssetFallbacks() {
             function buildArtisticFallback(w, h, titleText, subText) {
                 const cx = w / 2;
@@ -295,7 +280,7 @@
                     `<linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8F2445"/><stop offset="50%" stop-color="#D86586"/><stop offset="100%" stop-color="#7A1F3D"/></linearGradient>` +
                     `</defs>` +
                     `<rect width="${w}" height="${h}" fill="url(#bg)"/>` +
-                    `<rect x="24" y="24" width="${w - 48}" height="${h - 48}" rx="22" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>` +
+                    `<rect x="24" y="24" width="${w - 48}" height="${h - 48}" rx="22" fill="none" stroke="#E5B3C0" stroke-width="2"/>` +
                     `<text x="${cx}" y="${cy - 22}" text-anchor="middle" font-family="'Alex Brush', Georgia, serif" font-size="76" fill="url(#eg)">Emily</text>` +
                     `<text x="${cx}" y="${cy + 34}" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#5D2536">${titleText}</text>` +
                     `<text x="${cx}" y="${cy + 66}" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" letter-spacing="4" fill="#9F5467">${subText}</text>` +
@@ -304,13 +289,13 @@
             }
 
             const placeholders = {
-                emily2: buildArtisticFallback(900, 950, 'Mis Momentos • Collage', 'ARCHIVO: emily2'),
-                salon: buildArtisticFallback(800, 500, 'Salón Florencia', '✨ INTERIOR DEL SALÓN • salon.png')
+                emily2: buildArtisticFallback(900, 950, 'Mis Momentos • Collage', 'ARCHIVO: emily2.jpeg'),
+                salon: buildArtisticFallback(800, 500, 'Salón Florencia', '✨ INTERIOR DEL SALÓN • salon.jpeg')
             };
 
             const fallbacksMap = {
-                emily2: ['emily2.jpg', 'emily2.jpeg', 'emily2.png', 'emily2.webp', 'emily2.JPG', 'emily2.PNG', 'Emily2.jpeg', 'Emily2.jpg'],
-                salon: ['salon.PNG', 'Salon.png', 'salon.jpg', 'salon.jpeg', 'salon.webp', 'salon.JPG']
+                emily2: ['emily2.jpg', 'emily2.png', 'emily2.webp', 'emily2.JPEG', 'emily2.JPG', 'emily2.PNG', 'Emily2.jpeg', 'Emily2.jpg'],
+                salon: ['salon.png', 'salon.jpg', 'salon.webp', 'salon.PNG', 'Salon.png', 'salon.JPEG', 'salon.JPG']
             };
 
             window.handleAssetFallback = function(imgEl, key) {
@@ -335,18 +320,15 @@
     </script>
 
     <style>
-        /* Fondo general rosa pastel luminoso (#FDF1F3 con degradados radiales suaves) */
+        /* Fondo general rosa pastel unificado de toda la invitación: #FDF1F3 */
         body {
             background-color: #FDF1F3;
-            background-image:
-                radial-gradient(circle at 18% 12%, #FFF9FA 0%, transparent 46%),
-                radial-gradient(circle at 84% 22%, #FCE6EC 0%, transparent 50%),
-                linear-gradient(180deg, #FDF1F3 0%, #FCE6EC 52%, #FDF1F3 100%);
-            background-attachment: fixed;
+            color: #5D2536;
         }
 
         /* =====================================================================
-           2. PORTADA DE BIENVENIDA TIPO SOBRE 100% IDÉNTICA (#welcome-portal)
+           3. PORTADA DE SOBRE ANTES DE ABRIR (#welcome-portal)
+           Tono sobre tono #FDF1F3 exacto — CERO círculo blanco detrás de la "E"
            ===================================================================== */
         #welcome-portal {
             display: flex;
@@ -357,26 +339,25 @@
             background-color: #FDF1F3;
         }
 
-        /* Hoja izquierda (#FCEEF2) y Hoja derecha (#FAE8ED) que se abren a los lados */
-        .envelope-half {
+        /* Dos hojas deslizables del sobre exactamente en el mismo #FDF1F3 */
+        .envelope-door {
             position: absolute;
             top: 0;
             bottom: 0;
             width: 50%;
+            background-color: #FDF1F3;
             will-change: transform;
             transition: transform 0.96s cubic-bezier(0.65, 0, 0.35, 1);
             z-index: 1;
         }
-        .envelope-half-left {
+        #door-left {
             left: 0;
-            background-color: #FCEEF2;
         }
-        .envelope-half-right {
+        #door-right {
             right: 0;
-            background-color: #FAE8ED;
         }
 
-        /* Línea vertical central de cierre de 1px en #EAD3D9 de arriba a abajo detrás del medallón */
+        /* Línea vertical central de cierre de sobre de 1px en #EAD3D9 */
         .envelope-center-seam {
             position: absolute;
             top: 0;
@@ -390,7 +371,7 @@
             transition: opacity 0.32s ease;
         }
 
-        /* Wrapper alrededor del Medallón Circular con los 2 destellos exteriores ✦ */
+        /* Escenario del sello con los dos destellos exteriores ✦ */
         .seal-stage-wrapper {
             position: relative;
             display: inline-flex;
@@ -399,105 +380,68 @@
             z-index: 3;
         }
 
-        /* Medallón Circular (.emily-seal-medallion): 264px móvil / 304px escritorio */
+        /* Medallón / Sello circular (.emily-seal-medallion): 256px móvil / 296px escritorio
+           MISMO COLOR ROSA PASTEL #FDF1F3 DE LA INVITACIÓN (PROHIBIDO #FFFFFF) */
         .emily-seal-medallion {
-            width: 264px;
-            height: 264px;
+            width: 256px;
+            height: 256px;
             border-radius: 50%;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle at 48% 45%, #FFFFFF 0%, #FFFDFE 76%, #FCF7F8 100%);
-            border: 1.5px solid #E5B3C0;
-            box-shadow: 0 12px 28px rgba(175, 115, 130, 0.18);
+            background: #FDF1F3;
+            border: 1.5px solid rgba(214, 158, 172, 0.62);
+            box-shadow:
+                0 10px 26px rgba(168, 96, 115, 0.11),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
             transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
         }
         @media (min-width: 768px) {
             .emily-seal-medallion {
-                width: 304px;
-                height: 304px;
+                width: 296px;
+                height: 296px;
             }
         }
-        /* Anillo interior en relieve (::after) */
+        /* Anillo interior grabado en relieve tono sobre tono */
         .emily-seal-medallion::after {
             content: '';
             position: absolute;
-            inset: 8px;
+            inset: 9px;
             border-radius: 50%;
-            border: 1px solid #ECCAD3;
+            border: 1px solid rgba(214, 158, 172, 0.36);
             pointer-events: none;
             z-index: 4;
         }
 
-        /* Disco interno de extracción directa 1:1 del monograma "E" oficial de la clienta */
-        .monogram-crop-disc {
-            width: 91%;
-            height: 91%;
+        /* Sello circular miniatura en el Pase Oficial (mismo tono rosa #FDF1F3, cero blanco) */
+        .pass-pink-seal {
+            width: 118px;
+            height: 118px;
             border-radius: 50%;
-            overflow: hidden;
             position: relative;
-            z-index: 2;
-            -webkit-mask-image: radial-gradient(circle, #000 90%, transparent 100%);
-            mask-image: radial-gradient(circle, #000 90%, transparent 100%);
-            mix-blend-mode: multiply;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: #FDF1F3;
+            border: 1.3px solid rgba(214, 158, 172, 0.58);
+            box-shadow:
+                0 6px 18px rgba(168, 96, 115, 0.10),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
         }
-        .monogram-crop-img {
+        .pass-pink-seal::after {
+            content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 208%;
-            max-width: none;
-            height: auto;
-            transform: translate(-44.4%, -44.9%);
-            filter: brightness(1.04) contrast(1.08);
-            mix-blend-mode: multiply;
-            user-select: none;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1px solid rgba(214, 158, 172, 0.34);
             pointer-events: none;
-            transition: opacity 0.25s ease;
         }
 
-        /* Contenedor apaisado 1:1 para el Monograma "E" en el Hero Interior sobre #FDF1F3 */
-        .hero-monogram-ellipse {
-            width: 260px;
-            height: 175px;
-            position: relative;
-            overflow: hidden;
-            -webkit-mask-image: radial-gradient(ellipse 48% 45% at 50% 50%, #000 76%, transparent 100%);
-            mask-image: radial-gradient(ellipse 48% 45% at 50% 50%, #000 76%, transparent 100%);
-            mix-blend-mode: multiply;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        @media (min-width: 768px) {
-            .hero-monogram-ellipse {
-                width: 300px;
-                height: 200px;
-            }
-        }
-        .hero-monogram-crop-img {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 222%;
-            max-width: none;
-            height: auto;
-            transform: translate(-44.4%, -44.9%);
-            filter: brightness(1.045) contrast(1.09);
-            mix-blend-mode: multiply;
-            user-select: none;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-        }
-
-        /* Destellos exteriores fuera del círculo del medallón (~2 en punto y ~7:30 en punto) */
+        /* Destellos exteriores ✦ fuera del sello */
         .medallion-star-tr {
             position: absolute;
-            top: 12.5%;
+            top: 12%;
             right: 2.5%;
             width: 11px;
             height: 11px;
@@ -514,14 +458,14 @@
             z-index: 5;
         }
 
-        /* Botón exacto ✦ ABRIR INVITACIÓN ✦ (cápsula 286px / 310px x 54px con borde blanco puro 2px) */
+        /* Botón inferior cápsula ✦ ABRIR INVITACIÓN ✦ (#9A4C5E a #8A3E50) */
         .open-invitation-pill-btn {
             width: 286px;
             height: 54px;
             border-radius: 9999px;
             background: linear-gradient(180deg, #9A4C5E 0%, #8A3E50 100%);
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 10px 22px rgba(138, 62, 80, 0.24);
+            border: 1.5px solid rgba(255, 245, 247, 0.92);
+            box-shadow: 0 10px 22px rgba(138, 62, 80, 0.22);
         }
         @media (min-width: 768px) {
             .open-invitation-pill-btn {
@@ -529,20 +473,20 @@
             }
         }
 
-        /* Tarjetas interiores perladas minimalistas */
+        /* Tarjetas interiores suaves armónicas con el fondo rosa pastel */
         .pearl-luxury-card {
             position: relative;
-            background: rgba(255, 255, 255, 0.91);
+            background: rgba(255, 250, 251, 0.86);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.92);
             box-shadow:
-                0 18px 42px rgba(145, 75, 95, 0.09),
-                0 1px 0 rgba(255, 255, 255, 1) inset,
-                0 0 0 1px rgba(229, 179, 192, 0.34);
+                0 18px 42px rgba(145, 75, 95, 0.08),
+                0 1px 0 rgba(255, 255, 255, 0.95) inset,
+                0 0 0 1px rgba(214, 158, 172, 0.30);
         }
 
-        /* Efecto de brillo sedoso en botones interactivos */
+        /* Efecto sheen sutil */
         .rose-sheen {
             position: relative;
             overflow: hidden;
@@ -554,7 +498,7 @@
             bottom: 0;
             left: 0;
             width: 42%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
             transform: translateX(-160%) skewX(-22deg);
             animation: sheenSweep 4.4s ease-in-out infinite;
             pointer-events: none;
@@ -566,7 +510,7 @@
 
         .rosegold-divider {
             height: 1px;
-            background: linear-gradient(90deg, transparent 0%, rgba(159, 84, 103, 0.44) 28%, rgba(255, 255, 255, 1) 50%, rgba(159, 84, 103, 0.44) 72%, transparent 100%);
+            background: linear-gradient(90deg, transparent 0%, rgba(159, 84, 103, 0.42) 28%, rgba(255, 255, 255, 0.95) 50%, rgba(159, 84, 103, 0.42) 72%, transparent 100%);
         }
     </style>
 </head>
@@ -574,36 +518,38 @@
 
     <!-- Marco interior delicado -->
     <div class="fixed inset-0 pointer-events-none z-[1] overflow-hidden">
-        <div class="fixed inset-3.5 sm:inset-6 border border-white/85 rounded-[28px] pointer-events-none"></div>
+        <div class="fixed inset-3.5 sm:inset-6 border border-palorosa-200/60 rounded-[28px] pointer-events-none"></div>
     </div>
 
-    <!-- Lienzo Canvas GPU 60fps: Estrellas plateadas/rosa y polvo de micro-glitter (Cero globos, cero moños) -->
+    <!-- Lienzo Canvas GPU 60fps: Polvo de estrellas rosa/plata/champaña, constelaciones finas, estrella fugaz y destellos al tocar -->
     <canvas id="glitter-stars-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[2]"></canvas>
 
-    <!-- Destello suave al abrir las hojas del sobre -->
-    <div id="portal-flash" class="fixed inset-0 z-[49] pointer-events-none opacity-0 transition-opacity duration-700 bg-[radial-gradient(circle,_rgba(255,255,255,0.96)_0%,_rgba(252,230,236,0.68)_48%,_transparent_84%)]"></div>
+    <!-- Destello fino al abrir las hojas del sobre -->
+    <div id="portal-flash" class="fixed inset-0 z-[49] pointer-events-none opacity-0 transition-opacity duration-700 bg-[radial-gradient(circle,_rgba(255,248,250,0.92)_0%,_rgba(253,241,243,0.65)_48%,_transparent_84%)]"></div>
 
     <!-- Notificación Toast Elegante (Cero alert()) -->
     <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
-        <div class="bg-white/96 border border-pastel-400 text-palorosa-800 px-5 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm font-semibold backdrop-blur-md">
+        <div class="bg-[#FFF9FA]/96 border border-pastel-400 text-palorosa-800 px-5 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm font-semibold backdrop-blur-md">
             <span class="text-palorosa-500">✦</span>
             <span id="toast-text">Listo</span>
         </div>
     </div>
 
-    <!-- Reproductor de Música (cancionemily.mp3) -->
-    <audio id="bg-music" src="cancionemily.mp3" loop preload="auto"></audio>
+    <!-- Reproductor de Audio (cancionemily.mp3) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="cancionemily.mp3" type="audio/mpeg">
+    </audio>
 
-    <!-- Controles Flotantes Superiores Derechos (Música + ✨ Brillo) -->
+    <!-- Botones Flotantes Discretos de Música y ✨ Brillo -->
     <div class="fixed top-4 right-4 sm:top-6 sm:right-7 z-40 flex items-center gap-2">
         <button type="button" onclick="triggerInteractiveSparkleBurst()" aria-label="Lanzar lluvia suave de destellos"
-            class="px-3.5 h-10 rounded-full bg-white/90 hover:bg-white text-palorosa-700 border border-pastel-400/80 shadow-[0_6px_18px_rgba(145,75,95,0.14)] backdrop-blur-md flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase transition-transform duration-300 hover:scale-105 active:scale-95">
+            class="px-3.5 h-10 rounded-full bg-[#FFF7F9]/92 hover:bg-[#FFF7F9] text-palorosa-700 border border-pastel-400/80 shadow-[0_6px_18px_rgba(145,75,95,0.12)] backdrop-blur-md flex items-center gap-1.5 text-[11px] font-semibold tracking-wider uppercase transition-transform duration-300 hover:scale-105 active:scale-95">
             <span>✨</span>
             <span>Brillo</span>
         </button>
 
         <button id="music-btn" type="button" onclick="toggleMusic()" aria-label="Pausar o reanudar música"
-            class="w-10 h-10 rounded-full bg-white/92 hover:bg-white text-palorosa-700 border border-pastel-400/85 shadow-[0_6px_18px_rgba(145,75,95,0.16)] backdrop-blur-md flex items-center justify-center transition-transform duration-300 hover:scale-105 active:scale-95">
+            class="w-10 h-10 rounded-full bg-[#FFF7F9]/92 hover:bg-[#FFF7F9] text-palorosa-700 border border-pastel-400/85 shadow-[0_6px_18px_rgba(145,75,95,0.14)] backdrop-blur-md flex items-center justify-center transition-transform duration-300 hover:scale-105 active:scale-95">
             <svg id="music-icon-paused" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
             </svg>
@@ -616,60 +562,64 @@
     </div>
 
     <!-- =========================================================================
-         2. PORTADA DE BIENVENIDA TIPO SOBRE 100% IDÉNTICA A LA FOTO (#welcome-portal)
+         3. PORTADA DE SOBRE ANTES DE ABRIR (#welcome-portal)
+         Sello exactamente del mismo color rosa pastel #FDF1F3 (CERO fondo blanco)
          ========================================================================= -->
     <div id="welcome-portal" class="fixed inset-0 z-50 overflow-hidden">
 
-        <!-- Hoja izquierda (#FCEEF2) y Hoja derecha (#FAE8ED) -->
-        <div id="envelope-half-left" class="envelope-half envelope-half-left"></div>
-        <div id="envelope-half-right" class="envelope-half envelope-half-right"></div>
+        <!-- Dos hojas deslizables del sobre en el mismo rosa pastel #FDF1F3 -->
+        <div id="door-left" class="envelope-door"></div>
+        <div id="door-right" class="envelope-door"></div>
 
-        <!-- Línea vertical central de cierre 1px #EAD3D9 detrás del medallón -->
+        <!-- Línea vertical central sutil de cierre de sobre de 1px en #EAD3D9 -->
         <div id="envelope-center-seam" class="envelope-center-seam"></div>
 
-        <!-- Pila central centrada milimétricamente (Sin mostrar el nombre Emily antes de abrir) -->
+        <!-- Contenido central -->
         <div id="portal-content-stack" class="relative z-10 w-full max-w-md px-5 text-center flex flex-col items-center justify-center transition-all duration-700 ease-out will-change-transform">
 
-            <!-- Encabezado superior exacto en 2 líneas centradas -->
+            <!-- Encabezado superior en dos líneas centradas -->
             <p class="font-sans font-medium uppercase text-[13px] md:text-[14px] tracking-[0.28em] text-[#5D2536] leading-[1.75] mb-7 sm:mb-8 select-none">
                 <span class="block">✦ NOCHE ESTRELLADA • MIS XV</span>
                 <span class="block">AÑOS ✦</span>
             </p>
 
-            <!-- Escenario del Medallón Circular (264px móvil / 304px escritorio) + 2 destellos exteriores ✦ -->
+            <!-- Escenario del Sello Circular Rosa (#FDF1F3) + 2 destellos exteriores ✦ -->
             <div class="seal-stage-wrapper mb-7 sm:mb-8">
 
-                <!-- Destello exterior pequeño arriba a la derecha (~2 en punto, #DFB1BE, 11px) -->
+                <!-- Destello exterior arriba a la derecha (#DFB1BE) -->
                 <svg class="medallion-star-tr animate-sparkle-1" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 0.8 L14.1 9.9 L23.2 12 L14.1 14.1 L12 23.2 L9.9 14.1 L0.8 12 L9.9 9.9 Z" fill="#DFB1BE"/>
                 </svg>
 
-                <!-- Destello exterior mediano abajo a la izquierda tocando el borde (~7:30 en punto, #C37D90, 15px) -->
+                <!-- Destello exterior abajo a la izquierda (#C37D90) -->
                 <svg class="medallion-star-bl animate-sparkle-3" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 0.8 L14.2 9.8 L23.2 12 L14.2 14.2 L12 23.2 L9.8 14.2 L0.8 12 L9.8 9.8 Z" fill="#C37D90"/>
                 </svg>
 
-                <!-- Medallón Circular Blanco Porcelana (.emily-seal-medallion) -->
+                <!-- Medallón / Sello circular en el mismo rosa pastel #FDF1F3 -->
                 <button type="button" onclick="openInvitationPortal()" aria-label="Abrir invitación"
                     class="emily-seal-medallion focus:outline-none cursor-pointer select-none hover:scale-[1.018] active:scale-[0.985]">
 
-                    <!-- Disco interno centrado (.monogram-crop-disc) con extracción 1:1 + respaldo SVG -->
-                    <div class="monogram-crop-disc">
-                        <!-- Respaldo SVG Vectorial Hiper-Fiel (oculto automáticamente mientras carga la imagen 1:1) -->
-                        <div id="portal-svg-fallback" class="w-[89%] h-auto flex items-center justify-center transition-opacity duration-200" style="opacity: 0;"></div>
-
-                        <!-- Extracción matemática 1:1 del emblema oficial de la clienta -->
-                        <img id="portal-official-monogram-img"
-                             src="https://i.postimg.cc/TYygxr4P/Whats-App-Image-2026-12-10-at-9-22-27-PM.jpg"
-                             alt="Monograma E con arabescos y glitter"
-                             class="monogram-crop-img"
-                             onload="onClientMonogramLoad(this, 'portal-svg-fallback')"
-                             onerror="onClientMonogramError(this, 'portal-svg-fallback')">
+                    <!-- Monograma "E" con fondo 100% transparente (e-knockout-portal) flotando sobre #FDF1F3 -->
+                    <div id="monogram-slot-portal" class="w-[88%] h-[88%] flex items-center justify-center relative z-[2]">
+                        <svg viewBox="0 0 240 240" class="w-full h-full block" style="mix-blend-mode: multiply;" role="img" aria-label="Monograma E">
+                            <defs>
+                                <clipPath id="e-clip-portal">
+                                    <circle cx="120" cy="120" r="111" />
+                                </clipPath>
+                                <filter id="e-knockout-portal" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+                                    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3.0 -8.5 -1.5 0 6.52" />
+                                </filter>
+                            </defs>
+                            <image href="https://i.postimg.cc/TYygxr4P/Whats-App-Image-2026-12-10-at-9-22-27-PM.jpg"
+                                   x="-91" y="-95" width="481" height="481" preserveAspectRatio="none"
+                                   clip-path="url(#e-clip-portal)" filter="url(#e-knockout-portal)" />
+                        </svg>
                     </div>
                 </button>
             </div>
 
-            <!-- Botón Cápsula Exacto: ✦ ABRIR INVITACIÓN ✦ (borde blanco 2px, degradado #9A4C5E -> #8A3E50) -->
+            <!-- Botón cápsula ✦ ABRIR INVITACIÓN ✦ -->
             <button type="button" onclick="openInvitationPortal()"
                 class="open-invitation-pill-btn text-white font-sans font-semibold text-[13px] tracking-[0.22em] uppercase flex items-center justify-center gap-3 transition-transform duration-300 hover:-translate-y-0.5 active:scale-95 rose-sheen">
                 <svg class="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -681,8 +631,8 @@
                 </svg>
             </button>
 
-            <!-- Etiqueta discreta DEBAJO del botón con el nombre de la familia (solo si ?invitado=... viene en la URL) -->
-            <div id="portal-guest-pill" class="hidden mt-5 px-5 py-1.5 rounded-full bg-white/86 border border-[#E5B3C0]/80 shadow-sm backdrop-blur-md max-w-xs">
+            <!-- Etiqueta discreta debajo del botón si la URL trae ?invitado=... -->
+            <div id="portal-guest-pill" class="hidden mt-5 px-5 py-1.5 rounded-full bg-[#FFF7F9]/90 border border-[#E5B3C0]/75 shadow-sm backdrop-blur-md max-w-xs">
                 <p class="text-xs text-[#5D2536] truncate">
                     <span class="text-[10px] uppercase tracking-[0.15em] text-[#9A4C5E] font-semibold mr-1">Pase reservado para:</span>
                     <strong id="portal-guest-name" class="font-serif text-base font-bold text-[#5D2536]"></strong>
@@ -692,26 +642,34 @@
     </div>
 
     <!-- =========================================================================
-         4. CONTENIDO COMPLETO INTERIOR DE LA INVITACIÓN DE EMILY
+         4. CONTENIDO PRINCIPAL INTERIOR DE LA INVITACIÓN
          ========================================================================= -->
     <main class="relative z-10 max-w-xl mx-auto px-5 sm:px-8 pb-16">
 
-        <!-- 4.1 HERO PRINCIPAL INTERIOR -->
+        <!-- 4.1 HERO PRINCIPAL INTERIOR (E flotando limpia sobre #FDF1F3 + Escultura 3D "Emily") -->
         <section class="min-h-[88vh] flex flex-col items-center justify-center text-center pt-14 pb-10">
 
-            <!-- Monograma "E" con arabescos arriba (recorte elíptico transparente 1:1 sobre #FDF1F3) -->
+            <!-- Inicial "E" 100% transparente (e-knockout-hero) flotando directo sobre el rosa #FDF1F3 (CERO círculo blanco) -->
             <div onclick="triggerInteractiveSparkleBurst()" title="Toca para destellar"
-                class="hero-monogram-ellipse mx-auto mb-1 cursor-pointer select-none animate-float">
-                <div id="hero-svg-fallback" class="w-[92%] h-auto flex items-center justify-center transition-opacity duration-200" style="opacity: 0;"></div>
-                <img id="hero-official-monogram-img"
-                     src="https://i.postimg.cc/TYygxr4P/Whats-App-Image-2026-12-10-at-9-22-27-PM.jpg"
-                     alt="Monograma E"
-                     class="hero-monogram-crop-img"
-                     onload="onClientMonogramLoad(this, 'hero-svg-fallback')"
-                     onerror="onClientMonogramError(this, 'hero-svg-fallback')">
+                class="w-56 h-44 sm:w-64 sm:h-52 mx-auto mb-1 flex items-center justify-center cursor-pointer select-none animate-float">
+                <div id="monogram-slot-hero" class="w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center">
+                    <svg viewBox="0 0 240 240" class="w-full h-full block" style="mix-blend-mode: multiply;" role="img" aria-label="Monograma E">
+                        <defs>
+                            <clipPath id="e-clip-hero">
+                                <circle cx="120" cy="120" r="111" />
+                            </clipPath>
+                            <filter id="e-knockout-hero" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+                                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3.0 -8.5 -1.5 0 6.52" />
+                            </filter>
+                        </defs>
+                        <image href="https://i.postimg.cc/TYygxr4P/Whats-App-Image-2026-12-10-at-9-22-27-PM.jpg"
+                               x="-91" y="-95" width="481" height="481" preserveAspectRatio="none"
+                               clip-path="url(#e-clip-hero)" filter="url(#e-knockout-hero)" />
+                    </svg>
+                </div>
             </div>
 
-            <!-- Subtítulo ✦ MIS QUINCE AÑOS ✦ con destello sutil rosado encima de la letra M -->
+            <!-- Destello rosado de 4 puntas encima de ✦ MIS QUINCE AÑOS ✦ -->
             <div class="relative inline-flex items-center justify-center mt-1 mb-0.5 select-none">
                 <svg class="absolute -top-3.5 left-5 sm:left-6 w-3.5 h-3.5 pointer-events-none animate-sparkle-2" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 0.5 L13.4 10.6 L23.5 12 L13.4 13.4 L12 23.5 L10.6 13.4 L0.5 12 L10.6 10.6 Z" fill="#DF9FB0"/>
@@ -722,7 +680,7 @@
                 </p>
             </div>
 
-            <!-- Escultura Tipográfica Caligráfica 3D 1:1 "Emily" en Oro Rosa-Frambuesa Metálico -->
+            <!-- Escultura Tipográfica Caligráfica Copperplate 3D 1:1 "Emily" (22.6° de inclinación) -->
             <div class="w-full mx-auto my-0.5 select-none">
                 <svg viewBox="145 58 695 396" class="w-full max-w-[350px] sm:max-w-[440px] mx-auto block overflow-visible" role="heading" aria-level="1" aria-label="Emily">
                     <title>Emily</title>
@@ -736,18 +694,15 @@
                         </linearGradient>
 
                         <filter id="emily3DFoil" x="-12%" y="-12%" width="124%" height="128%" color-interpolation-filters="sRGB">
-                            <!-- 1. Sombra exterior suave sobre el fondo rosa pastel -->
                             <feGaussianBlur in="SourceAlpha" stdDeviation="3.8" result="dsBlur"/>
                             <feOffset in="dsBlur" dx="2" dy="5" result="dsOffset"/>
                             <feFlood flood-color="#5A1A2C" flood-opacity="0.20" result="dsFlood"/>
                             <feComposite in="dsFlood" in2="dsOffset" operator="in" result="dropShadow"/>
 
-                            <!-- 2. Contorno exterior unificado vino-frambuesa oscuro (#5A1A2C) sin costuras internas -->
                             <feMorphology in="SourceAlpha" operator="dilate" radius="2.1" result="dilatedAlpha"/>
                             <feFlood flood-color="#5A1A2C" result="rimFlood"/>
                             <feComposite in="rimFlood" in2="dilatedAlpha" operator="in" result="outerRim"/>
 
-                            <!-- 3. Sombra cilíndrica interna 3D en el borde inferior-derecho -->
                             <feOffset in="SourceAlpha" dx="-2.2" dy="-2.2" result="shiftedAlpha"/>
                             <feComposite in="SourceAlpha" in2="shiftedAlpha" operator="out" result="innerEdge"/>
                             <feGaussianBlur in="innerEdge" stdDeviation="1.4" result="innerBlur"/>
@@ -755,7 +710,6 @@
                             <feComposite in="innerFlood" in2="innerBlur" operator="in" result="innerShadowPre"/>
                             <feComposite in="innerShadowPre" in2="SourceAlpha" operator="in" result="innerBevelShadow"/>
 
-                            <!-- 4. Brillo especular tubular 3D blanco-rosado (#FFF0F4) -->
                             <feGaussianBlur in="SourceAlpha" stdDeviation="3.0" result="bumpMap"/>
                             <feSpecularLighting in="bumpMap" surfaceScale="5.4" specularConstant="1.22" specularExponent="25" lighting-color="#FFF0F4" result="specRaw">
                                 <feDistantLight azimuth="228" elevation="46"/>
@@ -763,7 +717,6 @@
                             <feMorphology in="SourceAlpha" operator="erode" radius="0.8" result="specMask"/>
                             <feComposite in="specRaw" in2="specMask" operator="in" result="specHighlight"/>
 
-                            <!-- 5. Fusión limpia 100% compatible con Safari iOS y Chrome -->
                             <feMerge>
                                 <feMergeNode in="dropShadow"/>
                                 <feMergeNode in="outerRim"/>
@@ -774,9 +727,8 @@
                         </filter>
                     </defs>
 
-                    <!-- Grupo unificado Copperplate 22.6° (SourceAlpha continuo sin costuras internas) -->
                     <g filter="url(#emily3DFoil)" fill="url(#emilyRoseBerryMetal)" stroke="url(#emilyRoseBerryMetal)">
-                        <!-- Mayúscula E + rúbrica inferior en onda S bajo m-i-l -->
+                        <!-- Mayúscula E + ojillo de gota + rúbrica continua en onda S bajo m-i-l -->
                         <path d="M 250 96 C 232 76, 182 80, 178 114 C 175 144, 218 162, 272 162 C 335 162, 412 146, 429 108 C 440 82, 405 68, 370 73" fill="none" stroke-width="8.6" stroke-linecap="round"/>
                         <path d="M 352 153 C 372 150, 380 128, 362 121 C 345 115, 338 136, 355 149" fill="none" stroke-width="7.4" stroke-linecap="round"/>
                         <path d="M 370 69 C 304 74, 242 114, 244 156 C 245 184, 282 201, 326 202 C 336 202, 338 191, 326 190 C 292 188, 267 173, 267 151 C 267 118, 316 84, 372 77 Z" stroke="none"/>
@@ -807,7 +759,7 @@
                         <path d="M 657 400 C 674 368, 756 312, 808 248" fill="none" stroke-width="8.2" stroke-linecap="round"/>
                     </g>
 
-                    <!-- Vetas finas de reflejo especular extra sobre lomos y rúbrica -->
+                    <!-- Vetas finas de reflejo especular -->
                     <g stroke="#FFF7FA" opacity="0.62" fill="none" stroke-linecap="round" pointer-events="none">
                         <path d="M 358 75 C 302 84, 256 118, 255 154 C 254 176, 281 192, 315 195" stroke-width="2.2"/>
                         <path d="M 310 198 C 242 202, 190 240, 190 291 C 190 326, 217 348, 260 353" stroke-width="2.5"/>
@@ -823,24 +775,23 @@
                         <path d="M 792 226 L 722 396" stroke-width="2.2"/>
                     </g>
 
-                    <!-- Destello blanco-rosado sobre el gancho superior izquierdo (180, 106) y crucecita tenue rosada (162, 130) -->
+                    <!-- Destello brillante en el gancho izquierdo y crucecita tenue secundaria -->
                     <g pointer-events="none">
                         <circle cx="180" cy="106" r="9.5" fill="#FFFFFF" opacity="0.45"/>
                         <path d="M 180 88 L 182.1 103.9 L 198 106 L 182.1 108.1 L 180 124 L 177.9 108.1 L 162 106 L 177.9 103.9 Z" fill="#FFFFFF" opacity="0.96"/>
                         <circle cx="180" cy="106" r="2.8" fill="#FFF5F8"/>
-
                         <path d="M 162 117 L 163.4 128.6 L 175 130 L 163.4 131.4 L 162 143 L 160.6 131.4 L 149 130 L 160.6 128.6 Z" fill="#E39BAE" opacity="0.68"/>
                     </g>
                 </svg>
             </div>
 
-            <!-- Frase Oficial -->
+            <!-- Frase Emotiva -->
             <p class="font-serif italic text-lg sm:text-xl text-[#6E2B3E] max-w-md mx-auto leading-relaxed px-2 mb-6">
                 “Hay sueños que iluminan el alma como una noche llena de estrellas, y mi mayor alegría es compartir el inicio de este capítulo contigo.”
             </p>
 
             <!-- Fecha Destacada -->
-            <div class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white/90 border border-[#E5B3C0] shadow-sm">
+            <div class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#FFF7F9]/90 border border-[#E5B3C0] shadow-sm">
                 <span class="text-[#9F5467] text-xs">✦</span>
                 <span class="font-serif text-lg sm:text-xl font-bold tracking-[0.12em] uppercase text-[#5D2536]">
                     Sábado • 13 de Marzo de 2027
@@ -857,41 +808,7 @@
             </div>
         </section>
 
-        <!-- 4.2 CUENTA REGRESIVA (2027-03-13T19:00:00) -->
-        <section class="reveal-section opacity-0 translate-y-6 transition-all duration-700 py-7 text-center">
-            <div class="pearl-luxury-card rounded-3xl p-7 sm:p-10">
-                <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
-                    ✦ Cada Segundo Cuenta ✦
-                </p>
-                <h2 class="font-alex text-5xl sm:text-6xl text-palorosa-700 py-1 mb-1">
-                    Cuenta Regresiva
-                </h2>
-                <p class="text-xs uppercase tracking-[0.24em] text-palorosa-500 font-semibold mb-6">
-                    13 de Marzo de 2027 • 19:00 Hrs
-                </p>
-
-                <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 max-w-md mx-auto">
-                    <div class="bg-pastel-50 border border-pastel-400/70 rounded-2xl py-3.5 px-2 shadow-sm">
-                        <span id="cd-days" class="block font-serif text-3xl sm:text-4xl font-semibold text-palorosa-800">00</span>
-                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-palorosa-500 font-semibold mt-1 block">Días</span>
-                    </div>
-                    <div class="bg-pastel-50 border border-pastel-400/70 rounded-2xl py-3.5 px-2 shadow-sm">
-                        <span id="cd-hours" class="block font-serif text-3xl sm:text-4xl font-semibold text-palorosa-800">00</span>
-                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-palorosa-500 font-semibold mt-1 block">Horas</span>
-                    </div>
-                    <div class="bg-pastel-50 border border-pastel-400/70 rounded-2xl py-3.5 px-2 shadow-sm">
-                        <span id="cd-mins" class="block font-serif text-3xl sm:text-4xl font-semibold text-palorosa-800">00</span>
-                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-palorosa-500 font-semibold mt-1 block">Minutos</span>
-                    </div>
-                    <div class="bg-pastel-50 border border-pastel-400/70 rounded-2xl py-3.5 px-2 shadow-sm">
-                        <span id="cd-secs" class="block font-serif text-3xl sm:text-4xl font-semibold text-palorosa-500">00</span>
-                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-palorosa-600 font-semibold mt-1 block">Segundos</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4.3 BENDICIÓN DE PADRES Y MADRINA -->
+        <!-- 4.2 PADRES Y MADRINA -->
         <section class="reveal-section opacity-0 translate-y-6 transition-all duration-700 py-7">
             <div class="pearl-luxury-card rounded-3xl p-8 sm:p-10 text-center">
                 <p class="text-[11px] tracking-[0.34em] uppercase text-palorosa-500 font-semibold mb-2">
@@ -932,7 +849,54 @@
             </div>
         </section>
 
-        <!-- 4.4 SECCIÓN FOTOGRÁFICA "MIS MOMENTOS" (Collage emily2 con object-contain) -->
+        <!-- 4.3 FECHA Y CUENTA REGRESIVA (Sábado 13 de Marzo de 2027 - 19:00 Hrs) + CALENDARIOS -->
+        <section class="reveal-section opacity-0 translate-y-6 transition-all duration-700 py-7 text-center">
+            <div class="pearl-luxury-card rounded-3xl p-7 sm:p-10">
+                <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
+                    ✦ Cada Segundo Cuenta ✦
+                </p>
+                <h2 class="font-alex text-5xl sm:text-6xl text-palorosa-700 py-1 mb-1">
+                    Cuenta Regresiva
+                </h2>
+                <p class="text-xs uppercase tracking-[0.24em] text-palorosa-500 font-semibold mb-6">
+                    Sábado 13 de Marzo de 2027 • 19:00 Hrs
+                </p>
+
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 max-w-md mx-auto mb-6">
+                    <div class="bg-pastel-50 border border-pastel-400/70 rounded-2xl py-3.5 px-2 shadow-sm">
+                        <span id="cd-days" class="block font-serif text-3xl sm:text-4xl font-semibold text-palorosa-800">00</span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-palorosa-500 font-semibold mt-1 block">Días</span>
+                    </div>
+                    <div class="bg-pastel-50 border border-pastel-400/70 rounded-2xl py-3.5 px-2 shadow-sm">
+                        <span id="cd-hours" class="block font-serif text-3xl sm:text-4xl font-semibold text-palorosa-800">00</span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-palorosa-500 font-semibold mt-1 block">Horas</span>
+                    </div>
+                    <div class="bg-pastel-50 border border-pastel-400/70 rounded-2xl py-3.5 px-2 shadow-sm">
+                        <span id="cd-mins" class="block font-serif text-3xl sm:text-4xl font-semibold text-palorosa-800">00</span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-palorosa-500 font-semibold mt-1 block">Min</span>
+                    </div>
+                    <div class="bg-pastel-50 border border-pastel-400/70 rounded-2xl py-3.5 px-2 shadow-sm">
+                        <span id="cd-secs" class="block font-serif text-3xl sm:text-4xl font-semibold text-palorosa-500">00</span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-palorosa-600 font-semibold mt-1 block">Seg</span>
+                    </div>
+                </div>
+
+                <!-- Botones para agendar en Google Calendar y Apple Calendar (.ics) -->
+                <div class="pt-5 border-t border-palorosa-200/60 flex flex-wrap items-center justify-center gap-2.5">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E2%9C%A6+Mis+XV+A%C3%B1os+%E2%80%A2+Emily+%E2%9C%A6&dates=20270313T190000/20270314T020000&details=Celebraci%C3%B3n+de+los+XV+A%C3%B1os+de+Emily+en+Sal%C3%B3n+Florencia.+Dress+Code:+Formal+(Color+Palo+de+Rosa+exclusivo+para+la+Quincea%C3%B1era).&location=Sal%C3%B3n+Florencia,+31+de+Julio+de+1859+no.+6,+Leyes+de+Reforma+3ra+Secc,+Iztapalapa,+09310+Ciudad+de+M%C3%A9xico,+CDMX"
+                        target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-pastel-100 hover:bg-palorosa-600 hover:text-white text-palorosa-700 border border-pastel-400 text-[11px] font-semibold tracking-[0.14em] uppercase shadow-sm transition-all active:scale-95">
+                        <span>📅</span> Google Calendar
+                    </a>
+                    <button type="button" onclick="downloadCalendarICS()"
+                        class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-pastel-50 hover:bg-pastel-100 text-palorosa-700 border border-pastel-400 text-[11px] font-semibold tracking-[0.14em] uppercase shadow-sm transition-transform active:scale-95">
+                        <span>🍎</span> Apple Calendar (.ics)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4.4 COLLAGE FOTOGRÁFICO "MIS MOMENTOS" (emily2.jpeg principal, object-contain, sin emily1) -->
         <section class="reveal-section opacity-0 translate-y-6 transition-all duration-700 py-7 text-center">
             <div class="pearl-luxury-card rounded-[32px] p-5 sm:p-7">
                 <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
@@ -942,11 +906,11 @@
                     Mis Momentos
                 </h2>
 
-                <div class="p-2 rounded-[26px] border border-pastel-400/75 bg-white shadow-[0_14px_34px_rgba(145,75,95,0.09)]">
+                <div class="p-2 rounded-[26px] border border-pastel-400/75 bg-pastel-50 shadow-[0_14px_34px_rgba(145,75,95,0.09)]">
                     <div onclick="openLightboxModal('emily-collage-photo', 'Mis Momentos • Emily', 'Sábado 13 de Marzo de 2027')"
-                        class="group relative overflow-hidden rounded-[20px] bg-pastel-50 cursor-pointer">
+                        class="group relative overflow-hidden rounded-[20px] bg-pastel-100 cursor-pointer">
                         <img id="emily-collage-photo"
-                            src="emily2.jpg"
+                            src="emily2.jpeg"
                             alt="Collage Mis XV Años - Emily"
                             onerror="handleAssetFallback(this, 'emily2')"
                             class="w-full h-auto object-contain mx-auto block transition-transform duration-700 group-hover:scale-[1.015]">
@@ -965,7 +929,7 @@
             </div>
         </section>
 
-        <!-- 4.5 RECEPCIÓN Y UBICACIÓN (Salón Florencia + salon.png + dirección "no. 6" + Google Maps + Calendarios) -->
+        <!-- 4.5 RECEPCIÓN Y UBICACIÓN (Salón Florencia + salon.jpeg principal + dirección "no. 6") -->
         <section class="reveal-section opacity-0 translate-y-6 transition-all duration-700 py-7 text-center">
             <div class="pearl-luxury-card rounded-3xl p-7 sm:p-10">
                 <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
@@ -978,16 +942,16 @@
                     Sábado 13 de Marzo de 2027 • 19:00 Hrs
                 </p>
 
-                <!-- Postal Fotográfica ✨ Interior del Salón (salon.png) -->
+                <!-- Postal Fotográfica ✨ Interior del Salón (salon.jpeg principal con fallbacks) -->
                 <div onclick="openLightboxModal('salon-interior-photo', 'Salón Florencia • ✨ Interior del Salón', '31 de Julio de 1859 no. 6, Leyes de Reforma 3ra Secc, Iztapalapa, 09310 Ciudad de México, CDMX')"
-                    class="group relative max-w-md mx-auto mb-6 rounded-2xl p-2 bg-white border border-pastel-400/75 shadow-[0_12px_28px_rgba(145,75,95,0.1)] cursor-pointer overflow-hidden">
-                    <span class="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-palorosa-700 text-[10px] font-bold tracking-[0.15em] uppercase shadow-sm border border-pastel-400/75">
+                    class="group relative max-w-md mx-auto mb-6 rounded-2xl p-2 bg-pastel-50 border border-pastel-400/75 shadow-[0_12px_28px_rgba(145,75,95,0.1)] cursor-pointer overflow-hidden">
+                    <span class="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-[#FFF7F9]/95 backdrop-blur-md text-palorosa-700 text-[10px] font-bold tracking-[0.15em] uppercase shadow-sm border border-pastel-400/75">
                         ✨ Interior del Salón
                     </span>
 
                     <div class="relative overflow-hidden rounded-xl aspect-[16/10] bg-pastel-100">
                         <img id="salon-interior-photo"
-                            src="salon.png"
+                            src="salon.jpeg"
                             alt="Interior de Salón Florencia"
                             onerror="handleAssetFallback(this, 'salon')"
                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
@@ -999,13 +963,13 @@
                     </div>
                 </div>
 
-                <!-- Dirección Exacta -->
+                <!-- Dirección Exacta con "no. 6" -->
                 <p class="text-sm text-palorosa-800 leading-relaxed max-w-sm mx-auto mb-6 font-medium">
                     31 de Julio de 1859 no. 6, Leyes de Reforma 3ra Secc, Iztapalapa, 09310 Ciudad de México, CDMX
                 </p>
 
-                <!-- Botón Google Maps y Copiar Dirección -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                <!-- Botones Google Maps y Copiar Dirección -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                     <a href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Florencia+31+de+Julio+de+1859+no.+6+Leyes+de+Reforma+3ra+Secc+Iztapalapa+09310+Ciudad+de+M%C3%A9xico+CDMX"
                         target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-full bg-palorosa-600 hover:bg-palorosa-700 text-white font-semibold text-xs tracking-[0.18em] uppercase shadow-md transition-all duration-300 hover:-translate-y-0.5 active:scale-95 rose-sheen">
@@ -1013,27 +977,14 @@
                     </a>
                     <button type="button"
                         onclick="copyToClipboard('31 de Julio de 1859 no. 6, Leyes de Reforma 3ra Secc, Iztapalapa, 09310 Ciudad de México, CDMX', '¡Dirección copiada al portapapeles! 📍')"
-                        class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full bg-white hover:bg-pastel-100 text-palorosa-700 border border-pastel-400 font-semibold text-xs tracking-[0.16em] uppercase shadow-sm transition-all active:scale-95">
+                        class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full bg-pastel-50 hover:bg-pastel-100 text-palorosa-700 border border-pastel-400 font-semibold text-xs tracking-[0.16em] uppercase shadow-sm transition-all active:scale-95">
                         <span>📋</span> Copiar Dirección
-                    </button>
-                </div>
-
-                <!-- Botones para Agendar en Google Calendar y Calendario iPhone (.ics) -->
-                <div class="pt-5 border-t border-palorosa-200/60 flex flex-wrap items-center justify-center gap-2.5">
-                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mis+XV+A%C3%B1os+%E2%80%A2+Emily+%E2%9C%A8&dates=20270313T190000/20270314T020000&details=Celebraci%C3%B3n+de+los+XV+A%C3%B1os+de+Emily+en+Sal%C3%B3n+Florencia.+Dress+Code:+Formal+(Color+Palo+de+Rosa+exclusivo+para+la+Quincea%C3%B1era).&location=Sal%C3%B3n+Florencia,+31+de+Julio+de+1859+no.+6,+Leyes+de+Reforma+3ra+Secc,+Iztapalapa,+09310+Ciudad+de+M%C3%A9xico,+CDMX"
-                        target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-pastel-100 hover:bg-palorosa-600 hover:text-white text-palorosa-700 border border-pastel-400 text-[11px] font-semibold tracking-[0.14em] uppercase shadow-sm transition-all active:scale-95">
-                        <span>📅</span> Agendar en Google Calendar
-                    </a>
-                    <button type="button" onclick="downloadCalendarICS()"
-                        class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white hover:bg-pastel-100 text-palorosa-700 border border-pastel-400 text-[11px] font-semibold tracking-[0.14em] uppercase shadow-sm transition-transform active:scale-95">
-                        <span>🍎</span> Calendario iPhone (.ics)
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- 4.6 DRESS CODE (CÓDIGO DE VESTIMENTA: FORMAL — PALO DE ROSA EXCLUSIVO) -->
+        <!-- 4.6 DRESS CODE (FORMAL • PALETA PALO DE ROSA EXCLUSIVA) -->
         <section class="reveal-section opacity-0 translate-y-6 transition-all duration-700 py-7 text-center">
             <div class="pearl-luxury-card rounded-3xl p-8 sm:p-10">
                 <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
@@ -1057,9 +1008,9 @@
                     Formal
                 </p>
 
-                <!-- Muestra Visual del Tono Palo de Rosa Reservado -->
+                <!-- Muestra del Color Exclusivo Palo de Rosa -->
                 <div class="bg-pastel-100 border border-pastel-400/80 rounded-2xl p-5 max-w-md mx-auto">
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-pastel-400 text-[10px] font-bold tracking-[0.2em] uppercase text-palorosa-600 mb-3 shadow-sm">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pastel-50 border border-pastel-400 text-[10px] font-bold tracking-[0.2em] uppercase text-palorosa-600 mb-3 shadow-sm">
                         <svg class="w-3 h-3 text-palorosa-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <rect x="5" y="11" width="14" height="10" rx="2"/>
                             <path stroke-linecap="round" d="M8 11V7a4 4 0 118 0v4"/>
@@ -1068,20 +1019,20 @@
                     </div>
 
                     <div class="flex items-center justify-center gap-3.5 my-2.5">
-                        <span class="w-9 h-9 rounded-full border-2 border-white shadow-sm" style="background: linear-gradient(135deg, #F2C4CE, #D896A7);" title="Palo de Rosa Claro"></span>
-                        <span class="w-11 h-11 rounded-full border-2 border-white shadow-md ring-2 ring-pastel-400" style="background: linear-gradient(135deg, #C37D90, #9F5467);" title="Palo de Rosa"></span>
-                        <span class="w-9 h-9 rounded-full border-2 border-white shadow-sm" style="background: linear-gradient(135deg, #9F5467, #7A1F3D);" title="Palo de Rosa Intenso"></span>
+                        <span class="w-9 h-9 rounded-full border-2 border-pastel-50 shadow-sm" style="background: linear-gradient(135deg, #F2C4CE, #D896A7);" title="Palo de Rosa Claro"></span>
+                        <span class="w-11 h-11 rounded-full border-2 border-pastel-50 shadow-md ring-2 ring-pastel-400" style="background: linear-gradient(135deg, #C37D90, #9F5467);" title="Palo de Rosa"></span>
+                        <span class="w-9 h-9 rounded-full border-2 border-pastel-50 shadow-sm" style="background: linear-gradient(135deg, #9F5467, #7A1F3D);" title="Palo de Rosa Intenso"></span>
                     </div>
 
                     <p class="text-xs sm:text-sm text-palorosa-800 leading-relaxed mt-2">
-                        Color <strong class="font-bold text-palorosa-700">Palo de Rosa</strong> exclusivo reservado para la Quinceañera.
+                        Paleta de color exclusiva reservada para la Quinceañera: <strong class="font-bold text-palorosa-700">Palo de Rosa</strong>.
                     </p>
                 </div>
 
-                <!-- Guía desplegable opcional de tonos sugeridos para invitados -->
+                <!-- Guía Desplegable de Tonos Sugeridos para Invitados -->
                 <div class="mt-5 max-w-md mx-auto">
                     <button type="button" onclick="toggleGuestColorGuide()"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-pastel-50 border border-pastel-400 text-[11px] font-semibold tracking-[0.16em] uppercase text-palorosa-700 shadow-sm transition-all active:scale-95">
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pastel-50 hover:bg-pastel-100 border border-pastel-400 text-[11px] font-semibold tracking-[0.16em] uppercase text-palorosa-700 shadow-sm transition-all active:scale-95">
                         <span>✨</span>
                         <span id="color-guide-btn-label">Ver Tonos Sugeridos para Invitados</span>
                         <svg id="color-guide-chevron" class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1089,9 +1040,9 @@
                         </svg>
                     </button>
 
-                    <div id="guest-color-guide-panel" class="hidden mt-4 p-4 rounded-2xl bg-white/95 border border-palorosa-200 shadow-sm text-center">
+                    <div id="guest-color-guide-panel" class="hidden mt-4 p-4 rounded-2xl bg-pastel-50/95 border border-palorosa-200 shadow-sm text-center">
                         <p class="text-[11px] text-palorosa-700 mb-3 leading-relaxed">
-                            Para armonizar con nuestra <strong>Noche Estrellada</strong> respetando el color de Emily, lucirán hermosos estos tonos:
+                            Para armonizar con nuestra <strong>Noche Estrellada</strong> respetando el tono de Emily, lucirán hermosos estos colores:
                         </p>
                         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
                             <div class="flex flex-col items-center gap-1">
@@ -1124,7 +1075,7 @@
             </div>
         </section>
 
-        <!-- 4.7 MESA DE REGALOS LIVERPOOL (60095393) Y LLUVIA DE SOBRES 100% ROSA CON DESTELLOS -->
+        <!-- 4.7 MESA DE REGALOS LIVERPOOL (60095393) & LLUVIA DE SOBRES 100% ROSA CON DESTELLOS -->
         <section class="reveal-section opacity-0 translate-y-6 transition-all duration-700 py-7 text-center">
             <div class="pearl-luxury-card rounded-3xl p-7 sm:p-10">
                 <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
@@ -1140,12 +1091,11 @@
 
                 <div class="space-y-6 max-w-md mx-auto">
                     <!-- TARJETA LIVERPOOL (#E10098) -->
-                    <div class="bg-white/96 border border-palorosa-200 rounded-2xl p-6 shadow-sm">
+                    <div class="bg-pastel-50/95 border border-palorosa-200 rounded-2xl p-6 shadow-sm">
                         <p class="text-[10px] uppercase tracking-[0.28em] text-palorosa-500 font-bold mb-3">
                             Tienda Departamental
                         </p>
 
-                        <!-- Cápsula blanca limpia con Logotipo Vectorial Oficial en Magenta Liverpool #E10098 -->
                         <div class="bg-white px-7 py-3.5 rounded-2xl shadow-sm border border-[#F3D1E4] inline-flex items-center justify-center mb-4">
                             <svg class="h-10 sm:h-11 w-auto block select-none" viewBox="0 0 256 54" fill="none" role="img" aria-label="Liverpool">
                                 <g transform="translate(3, 3)">
@@ -1180,8 +1130,8 @@
                         </a>
                     </div>
 
-                    <!-- TARJETA LLUVIA DE SOBRES (100% ROSA PASTEL, BLUSH Y ORO ROSA CON DESTELLOS ✦) -->
-                    <div class="bg-gradient-to-b from-white via-pastel-50 to-pastel-100 border border-palorosa-200 rounded-2xl p-6 shadow-sm">
+                    <!-- TARJETA LLUVIA DE SOBRES (100% ROSA PASTEL, PALO DE ROSA Y ORO ROSADO CON DESTELLOS ✦) -->
+                    <div class="bg-gradient-to-b from-pastel-50 via-pastel-100 to-pastel-200/60 border border-palorosa-200 rounded-2xl p-6 shadow-sm">
                         <div class="w-40 h-32 mx-auto mb-2 animate-float">
                             <svg viewBox="0 0 200 160" class="w-full h-full overflow-visible" fill="none" aria-label="Sobre rosa animado con destellos">
                                 <defs>
@@ -1205,7 +1155,7 @@
                                         <stop offset="100%" stop-color="#8F2445"/>
                                     </linearGradient>
                                     <radialGradient id="pinkPearlSeal" cx="35%" cy="30%" r="70%">
-                                        <stop offset="0%" stop-color="#FFFFFF"/>
+                                        <stop offset="0%" stop-color="#FFF5F7"/>
                                         <stop offset="55%" stop-color="#FDE8EF"/>
                                         <stop offset="100%" stop-color="#E5B3C0"/>
                                     </radialGradient>
@@ -1215,12 +1165,11 @@
                                 <path d="M 38 72 L 93 26 C 97.2 22.6 102.8 22.6 107 26 L 162 72 Z" fill="url(#pinkFlapOpen)" stroke="#C37D90" stroke-width="1.3"/>
                                 <rect x="38" y="72" width="124" height="66" rx="10" fill="#D68296"/>
 
-                                <!-- Tarjeta perlada con corazón rosa emergiendo suavemente -->
                                 <g class="animate-card-slip">
-                                    <rect x="53" y="38" width="94" height="62" rx="8" fill="#FFF8FA" stroke="#C37D90" stroke-width="1.3"/>
+                                    <rect x="53" y="38" width="94" height="62" rx="8" fill="#FDF1F3" stroke="#C37D90" stroke-width="1.3"/>
                                     <rect x="59" y="44" width="82" height="50" rx="5" fill="none" stroke="#EFA3B8" stroke-width="0.9" stroke-dasharray="3 3"/>
                                     <path d="M 100 74 C 100 74 88 66.2 88 58.6 C 88 54.6 91.2 51.8 95 51.8 C 97.5 51.8 99.2 53.1 100 54.8 C 100.8 53.1 102.5 51.8 105 51.8 C 108.8 51.8 112 54.6 112 58.6 C 112 66.2 100 74 100 74 Z" fill="url(#roseSatinHeart)"/>
-                                    <circle cx="94.5" cy="56.5" r="1.6" fill="#FFFFFF" opacity="0.82"/>
+                                    <circle cx="94.5" cy="56.5" r="1.6" fill="#FFF7F9" opacity="0.82"/>
                                 </g>
 
                                 <path d="M 38 72 L 100 110 L 38 138 Z" fill="url(#pinkSideFolds)" stroke="#C37D90" stroke-width="1"/>
@@ -1231,17 +1180,15 @@
                                 <circle cx="100" cy="105" r="12.5" fill="url(#pinkPearlSeal)" stroke="#C37D90" stroke-width="1.2"/>
                                 <path d="M 100 110.2 C 100 110.2 94 106.2 94 102.4 C 94 100.4 95.6 99 97.5 99 C 98.7 99 99.6 99.6 100 100.5 C 100.4 99.6 101.3 99 102.5 99 C 104.4 99 106 100.4 106 102.4 C 106 106.2 100 110.2 100 110.2 Z" fill="#9F5467"/>
 
-                                <!-- Destellos ✦ alrededor del sobre rosa -->
+                                <!-- Destellos ✦ -->
                                 <g style="transform-origin: 24px 52px" class="animate-sparkle-1">
                                     <path d="M 24 41 L 26.6 49.4 L 35 52 L 26.6 54.6 L 24 63 L 21.4 54.6 L 13 52 L 21.4 49.4 Z" fill="#C37D90"/>
-                                    <circle cx="24" cy="52" r="2" fill="#FFFFFF"/>
                                 </g>
                                 <g style="transform-origin: 176px 46px" class="animate-sparkle-2">
                                     <path d="M 176 35 L 178.5 43.5 L 187 46 L 178.5 48.5 L 176 57 L 173.5 48.5 L 165 46 L 173.5 43.5 Z" fill="#D86586"/>
-                                    <circle cx="176" cy="46" r="2" fill="#FFFFFF"/>
                                 </g>
                                 <g style="transform-origin: 48px 22px" class="animate-sparkle-3">
-                                    <path d="M 48 14 L 50 20 L 56 22 L 50 24 L 48 30 L 46 24 L 40 22 L 46 20 Z" fill="#FFFFFF" stroke="#C37D90" stroke-width="0.6"/>
+                                    <path d="M 48 14 L 50 20 L 56 22 L 50 24 L 48 30 L 46 24 L 40 22 L 46 20 Z" fill="#EFA3B8" stroke="#C37D90" stroke-width="0.6"/>
                                 </g>
                                 <g style="transform-origin: 152px 20px" class="animate-sparkle-4">
                                     <path d="M 152 12 L 154 18 L 160 20 L 154 22 L 152 28 L 150 22 L 144 20 L 150 18 Z" fill="#C37D90"/>
@@ -1250,7 +1197,7 @@
                                     <path d="M 22 98 L 24 104 L 30 106 L 24 108 L 22 114 L 20 108 L 14 106 L 20 104 Z" fill="#DFB1BE"/>
                                 </g>
                                 <g style="transform-origin: 178px 104px" class="animate-sparkle-6">
-                                    <path d="M 178 95 L 180.2 101.8 L 187 104 L 180.2 106.2 L 178 113 L 175.8 106.2 L 169 104 L 175.8 101.8 Z" fill="#FFFFFF" stroke="#C37D90" stroke-width="0.7"/>
+                                    <path d="M 178 95 L 180.2 101.8 L 187 104 L 180.2 106.2 L 178 113 L 175.8 106.2 L 169 104 L 175.8 101.8 Z" fill="#F2C4CE" stroke="#C37D90" stroke-width="0.7"/>
                                 </g>
                             </svg>
                         </div>
@@ -1266,7 +1213,7 @@
             </div>
         </section>
 
-        <!-- 4.8 DETALLES INTERACTIVOS: "RASCA EL GLITTER SECRETO" + HASHTAG #MisXVEmily2027 -->
+        <!-- 4.8 SORPRESA INTERACTIVA: "RASCA EL GLITTER SECRETO" & HASHTAG #MisXVEmily2027 -->
         <section class="reveal-section opacity-0 translate-y-6 transition-all duration-700 py-7 text-center">
             <div class="pearl-luxury-card rounded-3xl p-7 sm:p-9">
                 <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-500 font-semibold mb-1">
@@ -1279,7 +1226,7 @@
                     Desliza tu dedo sobre el glitter rosa y plata para descubrir un mensaje especial de Emily ✨
                 </p>
 
-                <div id="scratch-wrapper" class="relative max-w-sm mx-auto h-44 rounded-2xl overflow-hidden border border-pastel-400 shadow-inner bg-gradient-to-br from-white via-pastel-50 to-pastel-100 select-none">
+                <div id="scratch-wrapper" class="relative max-w-sm mx-auto h-44 rounded-2xl overflow-hidden border border-pastel-400 shadow-inner bg-gradient-to-br from-pastel-50 via-pastel-100 to-pastel-200/70 select-none">
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center">
                         <span class="text-palorosa-500 text-sm mb-1">✦ ✦ ✦</span>
                         <p class="font-serif italic text-lg sm:text-xl text-palorosa-800 font-semibold leading-snug">
@@ -1292,7 +1239,7 @@
                     <canvas id="scratch-glitter-canvas" class="absolute inset-0 w-full h-full cursor-pointer touch-none transition-opacity duration-700"></canvas>
                 </div>
 
-                <!-- Tarjeta de Hashtag #MisXVEmily2027 -->
+                <!-- Hashtag Oficial #MisXVEmily2027 -->
                 <div class="mt-7 pt-6 border-t border-palorosa-200/70">
                     <p class="text-[10px] uppercase tracking-[0.3em] text-palorosa-500 font-semibold mb-2">
                         Comparte tus fotos y videos de la noche usando
@@ -1308,8 +1255,8 @@
             </div>
         </section>
 
-        <!-- 4.9 PASE OFICIAL PERSONALIZADO CON CÓDIGO QR (creadorpases.html) -->
-        <section class="reveal-section opacity-0 translate-y-6 transition-all duration-700 py-7 text-center">
+        <!-- 4.9 PASE OFICIAL FAMILIAR CON QR (#pase-oficial — Sello rosa #FDF1F3, cero blanco) -->
+        <section id="pase-oficial" class="reveal-section opacity-0 translate-y-6 transition-all duration-700 py-7 text-center">
             <p class="text-[10px] tracking-[0.35em] uppercase text-palorosa-600 font-semibold mb-1">
                 Boletos Asignados por Familia
             </p>
@@ -1317,13 +1264,16 @@
                 Pase Oficial
             </h2>
 
-            <div class="relative max-w-md mx-auto pearl-luxury-card rounded-3xl p-7 sm:p-8 overflow-hidden">
-                <div class="absolute top-1/2 -left-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-pastel-200 border-r border-white"></div>
-                <div class="absolute top-1/2 -right-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-pastel-200 border-l border-white"></div>
+            <div class="relative max-w-md mx-auto rounded-3xl p-7 sm:p-8 overflow-hidden bg-[#FDF1F3] border border-[#E5B3C0] shadow-[0_18px_42px_rgba(145,75,95,0.10)]">
+                <!-- Muescas laterales estilo boleto -->
+                <div class="absolute top-1/2 -left-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-pastel-200 border-r border-[#E5B3C0]"></div>
+                <div class="absolute top-1/2 -right-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-pastel-200 border-l border-[#E5B3C0]"></div>
 
-                <!-- Monograma Vectorial Hiper-Fiel "E" -->
-                <div class="flex justify-center mb-1">
-                    <div id="monogram-slot-pass" class="w-44 flex items-center justify-center"></div>
+                <!-- Emblema superior pequeño con la "E" sobre sello rosa #FDF1F3 (cero blanco) -->
+                <div class="flex justify-center mb-3">
+                    <div class="pass-pink-seal">
+                        <div id="monogram-slot-pass" class="w-[88%] h-[88%] flex items-center justify-center"></div>
+                    </div>
                 </div>
 
                 <p class="text-[10px] uppercase tracking-[0.32em] text-palorosa-500 font-semibold">
@@ -1350,9 +1300,9 @@
                     <span class="text-xs">✦</span>
                 </div>
 
-                <!-- Código QR Nítido en Vino #5D2536 + Folio EMI-XXXX -->
+                <!-- Código QR Nítido en Vino #5D2536 sobre base rosa muy clara #FFF7F9 + Folio EMI-XXXX -->
                 <div class="mt-6 flex flex-col items-center">
-                    <div class="relative p-3 bg-white rounded-2xl border border-pastel-400 shadow-sm">
+                    <div class="relative p-3 bg-[#FFF7F9] rounded-2xl border border-pastel-400 shadow-sm">
                         <span class="absolute -top-1 -left-1 w-3.5 h-3.5 border-t-2 border-l-2 border-palorosa-600 rounded-tl"></span>
                         <span class="absolute -top-1 -right-1 w-3.5 h-3.5 border-t-2 border-r-2 border-palorosa-600 rounded-tr"></span>
                         <span class="absolute -bottom-1 -left-1 w-3.5 h-3.5 border-b-2 border-l-2 border-palorosa-600 rounded-bl"></span>
@@ -1360,7 +1310,7 @@
                         <div id="ticket-qr-box" class="w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center"></div>
                     </div>
 
-                    <p id="ticket-folio-badge" class="mt-3 font-mono text-[11px] font-bold tracking-[0.22em] text-palorosa-800 bg-pastel-100 px-4 py-1 rounded-full border border-pastel-400">
+                    <p id="ticket-folio-badge" class="mt-3 font-mono text-[11px] font-bold tracking-[0.22em] text-palorosa-800 bg-pastel-200/70 px-4 py-1 rounded-full border border-pastel-400">
                         FOLIO: EMI-1303
                     </p>
 
@@ -1369,17 +1319,17 @@
                     </p>
 
                     <button type="button" onclick="downloadHighResTicketPNG()"
-                        class="mt-5 w-full py-3.5 px-6 rounded-full bg-gradient-to-b from-[#9A4C5E] to-[#8A3E50] hover:from-[#8A3E50] hover:to-[#763242] text-white border border-white font-semibold text-xs tracking-[0.18em] uppercase shadow-md flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 rose-sheen">
+                        class="mt-5 w-full py-3.5 px-6 rounded-full bg-gradient-to-b from-[#9A4C5E] to-[#8A3E50] hover:from-[#8A3E50] hover:to-[#763242] text-white border border-pastel-100 font-semibold text-xs tracking-[0.18em] uppercase shadow-md flex items-center justify-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 rose-sheen">
                         <span>🎫</span> Guardar Pase en Imagen (PNG)
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- CIERRE MINIMALISTA CON MONOGRAMA "E" (SIN CONFIRMACIÓN DE ASISTENCIA NI VALS FINAL) -->
+        <!-- CIERRE MINIMALISTA CON MONOGRAMA "E" TRANSPARENTE (SIN RSVP NI VALS FINAL) -->
         <footer class="reveal-section opacity-0 translate-y-6 transition-all duration-700 pt-8 pb-6 text-center">
-            <div class="w-44 mx-auto mb-2 opacity-95">
-                <div id="monogram-slot-footer" class="w-full flex items-center justify-center"></div>
+            <div class="w-36 h-32 mx-auto mb-1 flex items-center justify-center opacity-95">
+                <div id="monogram-slot-footer" class="w-36 h-36 flex items-center justify-center"></div>
             </div>
             <p class="font-serif italic text-lg sm:text-xl text-palorosa-700 mt-1 mb-2">
                 “Gracias por ser parte de esta noche mágica bajo las estrellas”
@@ -1393,11 +1343,11 @@
     </main>
 
     <!-- =========================================================================
-         MODAL LIGHTBOX DE PANTALLA COMPLETA (emily2 y salon.png)
+         MODAL LIGHTBOX DE PANTALLA COMPLETA (emily2.jpeg y salon.jpeg)
          ========================================================================= -->
     <div id="fullscreen-lightbox" onclick="closeLightboxModal()"
         class="fixed inset-0 z-[90] hidden items-center justify-center bg-palorosa-900/80 backdrop-blur-md p-4 opacity-0 transition-opacity duration-300">
-        <div class="relative max-w-2xl w-full bg-white p-3 sm:p-4 rounded-3xl shadow-2xl border border-pastel-200" onclick="event.stopPropagation()">
+        <div class="relative max-w-2xl w-full bg-[#FDF1F3] p-3 sm:p-4 rounded-3xl shadow-2xl border border-pastel-400" onclick="event.stopPropagation()">
             <button type="button" onclick="closeLightboxModal()" aria-label="Cerrar vista ampliada"
                 class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-palorosa-600 hover:bg-palorosa-700 text-white font-bold text-sm shadow-lg flex items-center justify-center">
                 ✕
@@ -1411,33 +1361,25 @@
     </div>
 
     <!-- =========================================================================
-         JAVASCRIPT PRINCIPAL (60FPS, QR FNV-1a, PNG PASS & AUDIO)
+         JAVASCRIPT PRINCIPAL (60FPS, MONOGRAMA TRANSPARENTE, QR FNV-1a & PNG ROSA)
          ========================================================================= -->
     <script>
         const QR_VERIFIER_FILE = 'creadorpases.html';
 
-        // Hidrata los slots del respaldo SVG hiper-fiel createIdenticalRoseBerryESvg(uid)
+        // Hidrata las 4 instancias del Monograma "E" transparente (portal, hero, pass, footer) con IDs únicos
         document.addEventListener('DOMContentLoaded', () => {
-            if (!window.createIdenticalRoseBerryESvg) return;
-            const svgSlots = [
-                ['portal-svg-fallback', 'portal_rb', 'w-full h-auto block'],
-                ['hero-svg-fallback', 'hero_rb', 'w-full h-auto block'],
-                ['monogram-slot-pass', 'pass_rb', 'w-full h-auto block'],
-                ['monogram-slot-footer', 'footer_rb', 'w-full h-auto block']
+            if (!window.createTransparentKnockoutESvg) return;
+            const slots = [
+                ['monogram-slot-portal', 'portal', 'w-full h-full block'],
+                ['monogram-slot-hero', 'hero', 'w-full h-full block'],
+                ['monogram-slot-pass', 'pass', 'w-full h-full block'],
+                ['monogram-slot-footer', 'footer', 'w-full h-full block']
             ];
-            for (let i = 0; i < svgSlots.length; i++) {
-                const el = document.getElementById(svgSlots[i][0]);
-                if (el) el.innerHTML = window.createIdenticalRoseBerryESvg(svgSlots[i][1], svgSlots[i][2]);
-            }
-
-            // Sincroniza visibilidad en caso de que la imagen en caché haya terminado antes de DOMContentLoaded
-            const portalImg = document.getElementById('portal-official-monogram-img');
-            if (portalImg && portalImg.complete && portalImg.naturalWidth > 0) {
-                window.onClientMonogramLoad(portalImg, 'portal-svg-fallback');
-            }
-            const heroImg = document.getElementById('hero-official-monogram-img');
-            if (heroImg && heroImg.complete && heroImg.naturalWidth > 0) {
-                window.onClientMonogramLoad(heroImg, 'hero-svg-fallback');
+            for (let i = 0; i < slots.length; i++) {
+                const el = document.getElementById(slots[i][0]);
+                if (el) {
+                    el.innerHTML = window.createTransparentKnockoutESvg(slots[i][1], slots[i][2]);
+                }
             }
         });
 
@@ -1490,7 +1432,7 @@
         }
 
         // --------------------------------------------------
-        // 2. APERTURA DE LAS HOJAS DEL SOBRE (#welcome-portal) & AUDIO (cancionemily.mp3)
+        // 2. APERTURA DE LAS HOJAS DEL SOBRE (#door-left / #door-right) & AUDIO
         // --------------------------------------------------
         const bgAudio = document.getElementById('bg-music');
         const musicPausedIcon = document.getElementById('music-icon-paused');
@@ -1513,8 +1455,8 @@
         function openInvitationPortal() {
             const portal = document.getElementById('welcome-portal');
             const stack = document.getElementById('portal-content-stack');
-            const halfL = document.getElementById('envelope-half-left');
-            const halfR = document.getElementById('envelope-half-right');
+            const doorL = document.getElementById('door-left');
+            const doorR = document.getElementById('door-right');
             const seam = document.getElementById('envelope-center-seam');
             const flash = document.getElementById('portal-flash');
 
@@ -1527,8 +1469,8 @@
                 stack.style.transform = 'scale(0.95)';
                 stack.style.opacity = '0';
             }
-            if (halfL) halfL.style.transform = 'translate3d(-100%, 0, 0)';
-            if (halfR) halfR.style.transform = 'translate3d(100%, 0, 0)';
+            if (doorL) doorL.style.transform = 'translate3d(-100%, 0, 0)';
+            if (doorR) doorR.style.transform = 'translate3d(100%, 0, 0)';
 
             if (flash) {
                 flash.classList.remove('opacity-0');
@@ -1736,7 +1678,6 @@
             qrPayload: ''
         };
 
-        // Algoritmo determinista FNV-1a idéntico a creadorpases.html
         function computeDeterministicFolio(guestName, ticketsCount) {
             const seed = `${(guestName || 'Familia').toLowerCase().trim()}|${ticketsCount || 1}`;
             let hash = 2166136261;
@@ -1791,7 +1732,7 @@
             }
             container.innerHTML = `
                 <svg viewBox="0 0 ${total} ${total}" class="w-full h-full block" shape-rendering="crispEdges">
-                    <rect width="${total}" height="${total}" fill="#FFFFFF"/>
+                    <rect width="${total}" height="${total}" fill="#FFF7F9"/>
                     <path d="${path}" fill="#5D2536"/>
                 </svg>
             `;
@@ -1810,7 +1751,6 @@
             const validTickets = (!isNaN(parsedTickets) && parsedTickets > 0) ? parsedTickets : 2;
             const seatsText = validTickets === 1 ? '1 Boleto Asignado' : `${validTickets} Boletos Asignados`;
 
-            // Píldora discreta entre el medallón y el botón si la URL trae ?invitado=...
             const portalPill = document.getElementById('portal-guest-pill');
             const portalName = document.getElementById('portal-guest-name');
             if (hasUrlGuest && portalPill && portalName) {
@@ -1845,7 +1785,7 @@
         document.addEventListener('DOMContentLoaded', initPassFromUrlParams);
 
         // --------------------------------------------------
-        // 6. GUARDAR PASE EN IMAGEN (PNG) ALTA RESOLUCIÓN CON MONOGRAMA "E", QR Y "no. 6"
+        // 6. GUARDAR PASE EN IMAGEN (PNG) EN TONOS ROSA #FDF1F3 (CERO CÍRCULOS BLANCOS)
         // --------------------------------------------------
         function paintRoseBerryMonogramOnCanvas(c, centerX, topY, scale) {
             if (typeof Path2D === 'undefined') return;
@@ -1909,7 +1849,7 @@
             c.lineWidth = 2.1;
             c.stroke(new Path2D(d.lowerTailFlourish));
 
-            c.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            c.strokeStyle = 'rgba(255, 245, 248, 0.88)';
             c.lineWidth = 1.3;
             c.stroke(new Path2D(d.upperWhiteHighlight));
             c.stroke(new Path2D(d.lowerWhiteHighlight));
@@ -1921,20 +1861,22 @@
             try {
                 const cnv = document.createElement('canvas');
                 cnv.width = 900;
-                cnv.height = 1340;
+                cnv.height = 1360;
                 const c = cnv.getContext('2d');
 
+                // Fondo exterior degradado rosa pastel suave
                 const bg = c.createLinearGradient(0, 0, 0, cnv.height);
-                bg.addColorStop(0, '#FDF1F3');
-                bg.addColorStop(0.5, '#FCE6EC');
+                bg.addColorStop(0, '#FCE6EC');
+                bg.addColorStop(0.5, '#FDF1F3');
                 bg.addColorStop(1, '#F6D4DF');
                 c.fillStyle = bg;
                 c.fillRect(0, 0, cnv.width, cnv.height);
 
-                c.fillStyle = '#FFFFFF';
-                c.strokeStyle = '#E5B3C0';
+                // Tarjeta del pase en rosa pastel #FDF1F3 (cero fondo blanco)
+                c.fillStyle = '#FDF1F3';
+                c.strokeStyle = '#D69EAC';
                 c.lineWidth = 3.5;
-                const rx = 75, ry = 65, rw = 750, rh = 1210, rad = 40;
+                const rx = 75, ry = 65, rw = 750, rh = 1230, rad = 40;
                 c.beginPath();
                 c.moveTo(rx + rad, ry);
                 c.arcTo(rx + rw, ry, rx + rw, ry + rh, rad);
@@ -1945,33 +1887,48 @@
                 c.fill();
                 c.stroke();
 
-                paintRoseBerryMonogramOnCanvas(c, 450, 80, 0.88);
+                // Sello circular grabado en el mismo rosa #FDF1F3 alrededor de la "E"
+                c.fillStyle = '#FDF1F3';
+                c.strokeStyle = 'rgba(214, 158, 172, 0.72)';
+                c.lineWidth = 2.2;
+                c.beginPath();
+                c.arc(450, 198, 96, 0, Math.PI * 2);
+                c.fill();
+                c.stroke();
+
+                c.strokeStyle = 'rgba(214, 158, 172, 0.42)';
+                c.lineWidth = 1.4;
+                c.beginPath();
+                c.arc(450, 198, 86, 0, Math.PI * 2);
+                c.stroke();
+
+                paintRoseBerryMonogramOnCanvas(c, 450, 134, 0.54);
 
                 c.textAlign = 'center';
                 c.fillStyle = '#8E4356';
                 c.font = '600 20px "Inter", sans-serif';
-                c.fillText('✦ PASE OFICIAL • MIS XV AÑOS ✦', 450, 318);
+                c.fillText('✦ PASE OFICIAL • MIS XV AÑOS ✦', 450, 336);
 
                 c.fillStyle = '#8F2445';
                 c.font = '102px "Alex Brush", Georgia, serif';
-                c.fillText('Emily', 450, 412);
+                c.fillText('Emily', 450, 430);
 
                 c.fillStyle = '#9F5467';
                 c.font = '600 18px "Inter", sans-serif';
-                c.fillText('PASE RESERVADO PARA:', 450, 468);
+                c.fillText('PASE RESERVADO PARA:', 450, 486);
 
                 c.fillStyle = '#5D2536';
                 c.font = 'bold 44px "Cormorant Garamond", Georgia, serif';
                 const displayGuest = passState.guest.length > 30
                     ? passState.guest.slice(0, 29) + '…'
                     : passState.guest;
-                c.fillText(displayGuest, 450, 522);
+                c.fillText(displayGuest, 450, 540);
 
                 c.fillStyle = '#8E4356';
-                c.fillRect(235, 554, 430, 62);
-                c.fillStyle = '#FFFFFF';
+                c.fillRect(235, 572, 430, 62);
+                c.fillStyle = '#FFF7F9';
                 c.font = 'bold 24px "Inter", sans-serif';
-                c.fillText(`✦ ${passState.seatsText.toUpperCase()} ✦`, 450, 594);
+                c.fillText(`✦ ${passState.seatsText.toUpperCase()} ✦`, 450, 612);
 
                 const qr = createQrMatrix(passState.qrPayload);
                 if (qr) {
@@ -1979,9 +1936,9 @@
                     const cell = Math.floor(336 / count);
                     const qSize = cell * count;
                     const sx = Math.floor((cnv.width - qSize) / 2);
-                    const sy = 660;
+                    const sy = 678;
 
-                    c.fillStyle = '#FFFFFF';
+                    c.fillStyle = '#FFF7F9';
                     c.strokeStyle = '#E5B3C0';
                     c.lineWidth = 3;
                     c.fillRect(sx - 20, sy - 20, qSize + 40, qSize + 40);
@@ -1999,16 +1956,16 @@
 
                 c.fillStyle = '#5D2536';
                 c.font = 'bold 24px monospace';
-                c.fillText(`FOLIO: ${passState.folio}`, 450, 1082);
+                c.fillText(`FOLIO: ${passState.folio}`, 450, 1098);
 
                 c.fillStyle = '#5D2536';
                 c.font = 'bold 24px "Inter", sans-serif';
-                c.fillText('Sábado 13 de Marzo de 2027 • 19:00 Hrs', 450, 1138);
+                c.fillText('Sábado 13 de Marzo de 2027 • 19:00 Hrs', 450, 1154);
                 c.fillStyle = '#6E2B3E';
                 c.font = '21px "Inter", sans-serif';
-                c.fillText('Salón Florencia • 31 de Julio de 1859 no. 6', 450, 1178);
+                c.fillText('Salón Florencia • 31 de Julio de 1859 no. 6', 450, 1194);
                 c.font = '18px "Inter", sans-serif';
-                c.fillText('Leyes de Reforma 3ra Secc, Iztapalapa, CDMX', 450, 1212);
+                c.fillText('Leyes de Reforma 3ra Secc, Iztapalapa, CDMX', 450, 1228);
 
                 const link = document.createElement('a');
                 const safeSlug = passState.guest.replace(/[^a-z0-9áéíóúñ]+/gi, '_');
@@ -2024,7 +1981,7 @@
         }
 
         // --------------------------------------------------
-        // 8. CALENDARIO IPHONE (.ICS) CON DIRECCIÓN "no. 6"
+        // 7. CALENDARIO APPLE (.ICS) CON DIRECCIÓN "no. 6"
         // --------------------------------------------------
         function downloadCalendarICS() {
             const ics = [
@@ -2032,7 +1989,7 @@
                 'VERSION:2.0',
                 'PRODID:-//Mis XV Emily//ES',
                 'BEGIN:VEVENT',
-                'SUMMARY:Mis XV Años • Emily ✨',
+                'SUMMARY:✦ Mis XV Años • Emily ✦',
                 'DTSTART:20270313T190000',
                 'DTEND:20270314T020000',
                 'LOCATION:Salón Florencia\\, 31 de Julio de 1859 no. 6\\, Leyes de Reforma 3ra Secc\\, Iztapalapa\\, 09310 Ciudad de México\\, CDMX',
@@ -2058,7 +2015,7 @@
         }
 
         // --------------------------------------------------
-        // 9. LIGHTBOX DE PANTALLA COMPLETA
+        // 8. LIGHTBOX DE PANTALLA COMPLETA
         // --------------------------------------------------
         function openLightboxModal(imgId, title, subtitle) {
             const modal = document.getElementById('fullscreen-lightbox');
@@ -2092,7 +2049,7 @@
         }
 
         // --------------------------------------------------
-        // 10. MOTOR LIGERO 60FPS: ESTRELLAS PLATEADAS/ROSA & POLVO DE MICRO-GLITTER
+        // 9. MOTOR LIGERO 60FPS: POLVO DE ESTRELLAS ROSA/PLATA/CHAMPAÑA & CONSTELACIONES FINAS
         // --------------------------------------------------
         const starCanvas = document.getElementById('glitter-stars-canvas');
         const starCtx = starCanvas ? starCanvas.getContext('2d') : null;
@@ -2140,14 +2097,28 @@
         }
 
         const starSprites = {
-            silver: createStarSprite('#FFFFFF', 'rgba(255,255,255,0.92)'),
-            roseberry: createStarSprite('#C84B6E', 'rgba(200,75,110,0.46)'),
+            silver: createStarSprite('#FFFFFF', 'rgba(255,255,255,0.90)'),
+            champagne: createStarSprite('#F4E2C6', 'rgba(235,208,168,0.52)'),
+            roseberry: createStarSprite('#C84B6E', 'rgba(200,75,110,0.44)'),
             blush: createStarSprite('#C37D90', 'rgba(229,179,192,0.56)')
         };
 
+        const fineConstellations = [
+            {
+                ax: 0.14, ay: 0.18, sc: 62,
+                pts: [[-0.68, 0.18], [-0.32, -0.34], [0, 0.04], [0.40, -0.36], [0.72, 0.16]],
+                edges: [[0,1], [1,2], [2,3], [3,4]]
+            },
+            {
+                ax: 0.86, ay: 0.24, sc: 58,
+                pts: [[-0.58, -0.24], [-0.14, 0.20], [0.24, -0.18], [0.66, 0.22]],
+                edges: [[0,1], [1,2], [2,3]]
+            }
+        ];
+
         if (starCanvas) {
+            const tones = ['silver', 'champagne', 'roseberry', 'blush'];
             for (let i = 0; i < 38; i++) {
-                const r = Math.random();
                 ambientStars.push({
                     x: Math.random() * starCanvas.width,
                     y: Math.random() * starCanvas.height,
@@ -2157,7 +2128,7 @@
                     speed: Math.random() * 0.034 + 0.015,
                     fourPoint: i % 2 === 0,
                     size: i % 2 === 0 ? (Math.random() * 10.5 + 8.5) : (Math.random() * 1.7 + 0.7),
-                    tone: r < 0.5 ? 'silver' : (r < 0.78 ? 'roseberry' : 'blush')
+                    tone: tones[i % tones.length]
                 });
             }
         }
@@ -2176,12 +2147,13 @@
                 alpha: 1
             });
         }
-        setInterval(() => spawnShootingStar(), 5200);
+        setInterval(() => spawnShootingStar(), 5400);
 
         function triggerStarBurst(originX, originY, count = 20) {
             if (!starCanvas) return;
             const cx = originX !== undefined ? originX : starCanvas.width * 0.5;
             const cy = originY !== undefined ? originY : starCanvas.height * 0.32;
+            const tones = ['roseberry', 'silver', 'champagne', 'blush'];
 
             for (let i = 0; i < count; i++) {
                 const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
@@ -2193,7 +2165,7 @@
                     vy: Math.sin(angle) * spd,
                     size: Math.random() * 12.5 + 9.5,
                     alpha: 1,
-                    tone: i % 3 === 0 ? 'roseberry' : (i % 2 === 0 ? 'silver' : 'blush')
+                    tone: tones[i % tones.length]
                 });
             }
             if (burstParticles.length > 96) {
@@ -2219,7 +2191,7 @@
                 vy: -(Math.random() * 0.8 + 0.2),
                 size: Math.random() * 10 + 8,
                 alpha: 0.9,
-                tone: Math.random() > 0.45 ? 'roseberry' : 'silver'
+                tone: Math.random() > 0.5 ? 'roseberry' : 'champagne'
             });
         }
 
@@ -2228,10 +2200,40 @@
             if (e.touches && e.touches[0]) emitTrailSparkle(e.touches[0].clientX, e.touches[0].clientY);
         }, { passive: true });
 
-        function animateStarrySky() {
+        function animateStarrySky(ts = 0) {
             if (!starCanvas || !starCtx) return;
             starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+            const t = ts * 0.001;
+            const mobScale = starCanvas.width < 640 ? 0.68 : 1;
 
+            // Constelaciones finas
+            starCtx.lineWidth = 0.75;
+            for (let c = 0; c < fineConstellations.length; c++) {
+                const con = fineConstellations[c];
+                const ox = con.ax * starCanvas.width + Math.sin(t * 0.35 + c) * 7;
+                const oy = con.ay * starCanvas.height + Math.cos(t * 0.3 + c) * 5;
+                const sc = con.sc * mobScale;
+                const coords = con.pts.map(p => [ox + p[0] * sc, oy + p[1] * sc]);
+
+                starCtx.strokeStyle = 'rgba(195, 125, 144, 0.20)';
+                starCtx.globalAlpha = 1;
+                starCtx.beginPath();
+                for (let e = 0; e < con.edges.length; e++) {
+                    const [a, b] = con.edges[e];
+                    starCtx.moveTo(coords[a][0], coords[a][1]);
+                    starCtx.lineTo(coords[b][0], coords[b][1]);
+                }
+                starCtx.stroke();
+
+                for (let p = 0; p < coords.length; p++) {
+                    const pulse = (Math.sin(t * 2 + p + c) + 1) * 0.5;
+                    const s = 10 + pulse * 5;
+                    starCtx.globalAlpha = 0.45 + pulse * 0.45;
+                    starCtx.drawImage(starSprites.champagne, coords[p][0] - s / 2, coords[p][1] - s / 2, s, s);
+                }
+            }
+
+            // Polvo de estrellas ambiental
             for (let i = 0; i < ambientStars.length; i++) {
                 const d = ambientStars[i];
                 d.x += d.vx;
@@ -2249,13 +2251,14 @@
                     const sz = d.size * (0.82 + tw * 0.34);
                     starCtx.drawImage(starSprites[d.tone], d.x - sz / 2, d.y - sz / 2, sz, sz);
                 } else {
-                    starCtx.fillStyle = d.tone === 'silver' ? '#FFFFFF' : (d.tone === 'roseberry' ? '#C84B6E' : '#C37D90');
+                    starCtx.fillStyle = d.tone === 'silver' ? '#FFFFFF' : (d.tone === 'champagne' ? '#EBD0A8' : (d.tone === 'roseberry' ? '#C84B6E' : '#C37D90'));
                     starCtx.beginPath();
                     starCtx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
                     starCtx.fill();
                 }
             }
 
+            // Estrella fugaz ocasional
             for (let i = shootingStars.length - 1; i >= 0; i--) {
                 const s = shootingStars[i];
                 s.x += s.vx;
@@ -2284,6 +2287,7 @@
                 starCtx.drawImage(starSprites.silver, s.x - 10, s.y - 10, 20, 20);
             }
 
+            // Varita de destellos al tocar
             for (let i = burstParticles.length - 1; i >= 0; i--) {
                 const p = burstParticles[i];
                 p.x += p.vx;
@@ -2306,7 +2310,7 @@
         requestAnimationFrame(animateStarrySky);
 
         // --------------------------------------------------
-        // 11. REVELADO SUAVE AL DESLIZAR
+        // 10. REVELADO SUAVE AL DESLIZAR
         // --------------------------------------------------
         const revealObserver = new IntersectionObserver(entries => {
             entries.forEach(entry => {
