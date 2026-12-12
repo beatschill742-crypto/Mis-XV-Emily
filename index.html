@@ -584,70 +584,10 @@
                 ✦ MIS QUINCE AÑOS ✦
             </p>
 
-            <!-- Escultura SVG Caligráfica Copperplate 3D del Nombre "Emily" (Sin recortar trazos, relieve cromado sin costuras) -->
-            <div class="w-full max-w-[390px] sm:max-w-[465px] mx-auto my-1 select-none">
-                <svg viewBox="0 0 640 245" class="w-full h-auto block overflow-visible" role="heading" aria-level="1" aria-label="Emily">
-                    <defs>
-                        <linearGradient id="emilyCopperplateGrad" x1="10%" y1="8%" x2="88%" y2="92%">
-                            <stop offset="0%" stop-color="#5D1F32"/>
-                            <stop offset="26%" stop-color="#9E3F59"/>
-                            <stop offset="52%" stop-color="#D87A92"/>
-                            <stop offset="74%" stop-color="#F9DCE4"/>
-                            <stop offset="100%" stop-color="#8C3347"/>
-                        </linearGradient>
-
-                        <filter id="emily3DFoil" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
-                            <feGaussianBlur in="SourceAlpha" stdDeviation="2.0" result="blurAlpha"/>
-                            <feSpecularLighting in="blurAlpha" surfaceScale="4.2" specularConstant="1.12" specularExponent="25" lighting-color="#FFF7FA" result="specOut">
-                                <fePointLight x="200" y="-65" z="160"/>
-                            </feSpecularLighting>
-                            <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specClipped"/>
-                            <feDropShadow in="SourceGraphic" dx="1.8" dy="3.4" stdDeviation="2.3" flood-color="#5D1F32" flood-opacity="0.25" result="withShadow"/>
-                            <feMerge>
-                                <feMergeNode in="withShadow"/>
-                                <feMergeNode in="specClipped"/>
-                            </feMerge>
-                        </filter>
-
-                        <radialGradient id="hookGlintHalo" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
-                            <stop offset="40%" stop-color="#FCE2EA" stop-opacity="0.75"/>
-                            <stop offset="100%" stop-color="#D87A92" stop-opacity="0"/>
-                        </radialGradient>
-                    </defs>
-
-                    <!-- Crucecita tenue izquierda decorativa -->
-                    <path d="M98 92 L99.3 98.7 L106 100 L99.3 101.3 L98 108 L96.7 101.3 L90 100 L96.7 98.7 Z" fill="#DDA0B0" opacity="0.55"/>
-
-                    <!-- Nombre caligráfico unificado con bisel y relieve metálico 3D -->
-                    <g filter="url(#emily3DFoil)">
-                        <g transform="translate(320, 154) skewX(-5) translate(-320, -154)">
-                            <text x="320" y="160" text-anchor="middle"
-                                  font-family="'Great Vibes', cursive"
-                                  font-size="172"
-                                  fill="none"
-                                  stroke="#651D33"
-                                  stroke-width="5.5"
-                                  stroke-linejoin="round"
-                                  stroke-linecap="round">Emily</text>
-                            <text x="320" y="160" text-anchor="middle"
-                                  font-family="'Great Vibes', cursive"
-                                  font-size="172"
-                                  fill="url(#emilyCopperplateGrad)">Emily</text>
-                        </g>
-
-                        <!-- Rúbrica continua en onda S bajo m-i-l -->
-                        <path d="M 188 188 C 242 214, 326 182, 386 189 C 408 192, 420 201, 415 211"
-                              fill="none" stroke="url(#emilyCopperplateGrad)" stroke-width="5.2" stroke-linecap="round"/>
-                    </g>
-
-                    <!-- Destello brillante sobre el gancho superior izquierdo de la E -->
-                    <g transform="translate(124, 58)">
-                        <circle cx="0" cy="0" r="12" fill="url(#hookGlintHalo)"/>
-                        <path d="M0 -10 L1.8 -1.8 L10 0 L1.8 1.8 L0 10 L-1.8 1.8 L-10 0 L-1.8 -1.8 Z" fill="#FFFFFF"/>
-                    </g>
-                </svg>
-            </div>
+            <!-- Nombre "Emily" con la tipografía caligráfica limpia exacta de la referencia (Alex Brush) -->
+            <h1 class="font-alex font-normal text-[5.4rem] sm:text-8xl md:text-[7.5rem] text-[#7A2E43] drop-shadow-[0_4px_16px_rgba(122,46,67,0.18)] leading-[1.12] py-3 px-4 my-1 select-none">
+                Emily
+            </h1>
 
             <!-- Frase Emotiva Oficial -->
             <p class="font-serif italic text-lg sm:text-xl text-[#6E2B3E] max-w-md mx-auto leading-relaxed px-2 mb-7">
@@ -1869,9 +1809,9 @@
                 c.font = '600 20px "Montserrat", Inter, sans-serif';
                 c.fillText('✦ PASE OFICIAL • MIS XV AÑOS ✦', 450, 286);
 
-                c.fillStyle = '#8A3E50';
-                c.font = '96px "Great Vibes", Georgia, serif';
-                c.fillText('Emily', 450, 376);
+                c.fillStyle = '#7A2E43';
+                c.font = '104px "Alex Brush", Georgia, serif';
+                c.fillText('Emily', 450, 378);
 
                 c.fillStyle = '#9A4C5E';
                 c.font = '600 18px "Montserrat", Inter, sans-serif';
