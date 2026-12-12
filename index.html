@@ -1219,7 +1219,7 @@
                         <label for="rsvp-name" class="block text-[11px] uppercase tracking-[0.18em] text-palorosa-700 font-bold mb-2">
                             Nombre o Familia
                         </label>
-                        <input type="text" id="rsvp-name" name="nombre" required placeholder="Ej. Familia Ramírez Pérez"
+                        <input type="text" id="rsvp-name" name="Nombre" required placeholder="Ej. Familia Ramírez Pérez"
                             class="w-full px-4 py-3.5 rounded-2xl bg-[#FFF9FB] border border-palorosa-300 text-palorosa-900 placeholder-palorosa-400/60 text-sm focus:outline-none focus:border-palorosa-600 transition-colors">
                     </div>
 
@@ -1227,7 +1227,7 @@
                         <span class="block text-[11px] uppercase tracking-[0.18em] text-palorosa-700 font-bold mb-2">
                             ¿Podrás acompañarnos?
                         </span>
-                        <input type="hidden" id="rsvp-attendance" name="asistencia" value="Sí asistiré">
+                        <input type="hidden" id="rsvp-attendance" name="Asistencia" value="Sí asistiré">
 
                         <div class="grid grid-cols-2 gap-3">
                             <button type="button" id="btn-att-yes" onclick="selectRsvpAttendance('Sí asistiré')"
@@ -1308,8 +1308,8 @@
          ========================================================================= -->
     <script>
         const QR_VERIFIER_FILE = 'creadorpases.html';
-        const EMILY_RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwD0ncD4pWvOymOQorwBQ-t8t4WkDLGE9UmwIEZnGXPBG5t4WZ4N-XfOrR7mq72fpd2EA/exec';
-        const RSVP_STORAGE_KEY = 'emily_xv_rsvp_confirmacion_v1';
+        const EMILY_RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyi8odqimeAtIxgULw4vV07yWCdxYBwmt7WR_6csaohqG-79MXN16hSKMhJuPoYAwbMuA/exec';
+        const RSVP_STORAGE_KEY = 'emily_xv_rsvp_confirmacion_v2';
 
         // Asegura que el recorte circular SVG del monograma "E" no tenga conflicto con clip-path CSS
         (function patchMonogramRenderer() {
@@ -2017,20 +2017,25 @@
                 if (btn) btn.disabled = true;
                 if (btnText) btnText.textContent = 'Enviando confirmación...';
 
-                const formData = new FormData();
-                formData.append('Nombre', nombre);
-                formData.append('Asistencia', asistencia);
-                formData.append('nombre', nombre);
-                formData.append('asistencia', asistencia);
+                const formData = new FormData(form);
+                formData.set('Nombre', nombre);
+                formData.set('Asistencia', asistencia);
+
+                const targetUrl = `${EMILY_RSVP_SCRIPT_URL}?Nombre=${encodeURIComponent(nombre)}&Asistencia=${encodeURIComponent(asistencia)}`;
 
                 try {
-                    await fetch(EMILY_RSVP_SCRIPT_URL, {
+                    await fetch(targetUrl, {
                         method: 'POST',
                         body: formData,
                         mode: 'no-cors'
                     });
                 } catch (err) {
-                    // Respaldo silencioso en caso de restricción de red móvil
+                    try {
+                        await fetch(`${targetUrl}&_t=${Date.now()}`, {
+                            method: 'GET',
+                            mode: 'no-cors'
+                        });
+                    } catch (beaconErr) {}
                 }
 
                 try {
