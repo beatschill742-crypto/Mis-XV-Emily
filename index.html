@@ -30,6 +30,9 @@
     <meta itemprop="image" content="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=10">
     <link rel="image_src" href="https://beatschill742-crypto.github.io/Mis-XV-Emily/emily3.jpeg?v=10">
 
+    <!-- Precarga prioritaria del diseño oficial del sobre -->
+    <link rel="preload" as="image" href="https://i.postimg.cc/QtvKgk9z/Whats-App-Image-2026-12-29-at-1-10-30-PM.jpg">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,94 +337,127 @@
         }
 
         /* =====================================================================
-           2. PORTADA TIPO SOBRE (#welcome-portal) + SELLO ROSA SOBRE ROSA
-           Cero fondo blanco: todo en #FDF1F3 / #FAE8ED grabado tono sobre tono
+           2. PORTADA CON IMAGEN REAL "sobre.jpg" (100dvh, max-width 450px)
+              DOS CAPAS SUPERPUESTAS CON CLIP-PATH + PULSO SUTIL EN EL SELLO
            ===================================================================== */
         #welcome-portal {
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 100dvh;
-            background-color: #FDF1F3;
+            width: 100%;
+            height: 100dvh;
+            background: radial-gradient(circle at 50% 45%, #F7D6DA 0%, #EFC3C9 60%, #E5B2B9 100%);
+            transition: background 0.95s ease, opacity 0.95s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .envelope-door {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 50%;
-            will-change: transform;
-            transition: transform 0.95s cubic-bezier(0.65, 0, 0.35, 1);
-            z-index: 1;
-        }
-        #door-left {
-            left: 0;
-            background-color: #FCEEF2;
-        }
-        #door-right {
-            right: 0;
-            background-color: #FAE8ED;
-        }
-
-        /* Costura vertical central de 1px #EAD3D9 simulando cierre de sobre */
-        .envelope-center-seam {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 1px;
-            transform: translateX(-0.5px);
-            background-color: #EAD3D9;
-            z-index: 2;
-            pointer-events: none;
-            transition: opacity 0.32s ease;
-        }
-
-        /* Medallón circular (.emily-seal-medallion): 256px móvil / 300px escritorio
-           IMPORTANTE: CERO FONDO BLANCO, relleno rosa pastel idéntico a la invitación */
-        .emily-seal-medallion {
-            width: 256px;
-            height: 256px;
-            border-radius: 50%;
+        .envelope-cover-frame {
             position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle, #FDF1F3 0%, #FAE8ED 100%);
-            border: 1.5px solid #E5B3C0;
-            box-shadow: 0 10px 24px rgba(175, 115, 130, 0.14);
-            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+            width: 100%;
+            max-width: 450px;
+            height: 100dvh;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 22px 60px rgba(122, 52, 64, 0.24);
+            transition: box-shadow 0.6s ease;
         }
-        @media (min-width: 768px) {
-            .emily-seal-medallion {
-                width: 300px;
-                height: 300px;
-            }
+
+        .envelope-img-layer {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://i.postimg.cc/QtvKgk9z/Whats-App-Image-2026-12-29-at-1-10-30-PM.jpg'), url('sobre.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            will-change: transform, opacity;
+            transition:
+                transform 1.15s cubic-bezier(0.65, 0, 0.25, 1),
+                opacity 0.95s ease;
         }
-        .emily-seal-medallion::after {
+
+        /* Capa superior: solapa triangular que baja hasta el sello central (55.5% de altura) rodeando el lacre */
+        #envelope-flap-top {
+            z-index: 3;
+            background-color: #F6D2D6;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 35.5%, 61.5% 53.5%, 59.8% 59.5%, 55.2% 62.6%, 50% 63.3%, 44.8% 62.6%, 40.2% 59.5%, 38.5% 53.5%, 0% 35.5%);
+            -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 35.5%, 61.5% 53.5%, 59.8% 59.5%, 55.2% 62.6%, 50% 63.3%, 44.8% 62.6%, 40.2% 59.5%, 38.5% 53.5%, 0% 35.5%);
+        }
+
+        /* Capa inferior: resto del sobre con traslape sutil bajo la solapa para que cerrado luzca 100% continuo */
+        #envelope-flap-bottom {
+            z-index: 2;
+            background-color: #F1C5CA;
+            clip-path: polygon(0% 34.5%, 39% 53%, 50% 55.5%, 61% 53%, 100% 34.5%, 100% 100%, 0% 100%);
+            -webkit-clip-path: polygon(0% 34.5%, 39% 53%, 50% 55.5%, 61% 53%, 100% 34.5%, 100% 100%, 0% 100%);
+        }
+
+        /* Estados de apertura: solapa superior hacia arriba e inferior hacia abajo con desvanecimiento suave */
+        .envelope-open #envelope-flap-top {
+            transform: translate3d(0, -102%, 0);
+            opacity: 0;
+        }
+
+        .envelope-open #envelope-flap-bottom {
+            transform: translate3d(0, 102%, 0);
+            opacity: 0;
+        }
+
+        /* Botón transparente centrado sobre el sello de lacre (55.5% de altura) con pulso luminoso sutil */
+        .seal-pulse-btn {
+            position: absolute;
+            left: 50%;
+            top: 55.5%;
+            width: 128px;
+            height: 128px;
+            transform: translate(-50%, -50%);
+            border-radius: 9999px;
+            background: transparent;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 5;
+            -webkit-tap-highlight-color: transparent;
+            transition: opacity 0.35s ease, transform 0.45s ease;
+        }
+
+        .seal-pulse-btn::before,
+        .seal-pulse-btn::after {
             content: '';
             position: absolute;
-            inset: 8px;
-            border-radius: 50%;
-            border: 1px solid #ECCAD3;
+            border-radius: 9999px;
             pointer-events: none;
-            z-index: 4;
         }
 
-        /* Botón cápsula ✦ ABRIR INVITACIÓN ✦ (#9A4C5E a #8A3E50 con borde blanco de 2px) */
-        .open-invitation-pill-btn {
-            width: 284px;
-            height: 54px;
-            border-radius: 9999px;
-            background: linear-gradient(180deg, #9A4C5E 0%, #8A3E50 100%);
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 10px 22px rgba(138, 62, 80, 0.22);
+        .seal-pulse-btn::before {
+            inset: 12px;
+            background: radial-gradient(circle, rgba(255, 250, 240, 0.50) 0%, rgba(246, 212, 172, 0.22) 54%, transparent 76%);
+            animation: sealSoftGlow 2.4s ease-in-out infinite;
         }
-        @media (min-width: 768px) {
-            .open-invitation-pill-btn {
-                width: 308px;
-            }
+
+        .seal-pulse-btn::after {
+            inset: 18px;
+            border: 1.5px solid rgba(255, 248, 232, 0.78);
+            box-shadow:
+                0 0 18px rgba(255, 238, 208, 0.68),
+                inset 0 0 12px rgba(255, 255, 255, 0.42);
+            animation: sealRippleWave 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        .envelope-open .seal-pulse-btn {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.18);
+            pointer-events: none;
+        }
+
+        @keyframes sealSoftGlow {
+            0%, 100% { opacity: 0.32; transform: scale(0.92); }
+            50% { opacity: 0.88; transform: scale(1.06); }
+        }
+
+        @keyframes sealRippleWave {
+            0% { opacity: 0.82; transform: scale(0.88); }
+            78%, 100% { opacity: 0; transform: scale(1.34); }
         }
 
         /* Brillo sedoso en botones */
@@ -501,60 +537,32 @@
     </div>
 
     <!-- =========================================================================
-         2. PORTADA TIPO SOBRE (#welcome-portal) + SELLO ROSA SOBRE ROSA SIN FONDO BLANCO
+         2. PORTADA VERTICAL CENTRADA CON IMAGEN REAL "sobre.jpg" (100dvh, max-width 450px)
          ========================================================================= -->
     <div id="welcome-portal" class="fixed inset-0 z-[9999] overflow-hidden">
+        <div id="envelope-cover-frame" class="envelope-cover-frame">
 
-        <!-- Dos hojas del sobre aceleradas por GPU -->
-        <div id="door-left" class="envelope-door"></div>
-        <div id="door-right" class="envelope-door"></div>
+            <!-- Capa inferior: resto del sobre -->
+            <div id="envelope-flap-bottom" class="envelope-img-layer" aria-hidden="true"></div>
 
-        <!-- Costura vertical central de 1px #EAD3D9 -->
-        <div id="door-seam" class="envelope-center-seam"></div>
+            <!-- Capa superior: solapa triangular hasta el sello central (55% de altura) -->
+            <div id="envelope-flap-top" class="envelope-img-layer" aria-hidden="true"></div>
 
-        <!-- Contenido Central Minimalista (SIN mostrar el nombre "Emily" antes de abrir) -->
-        <div id="portal-center-stage" class="relative z-10 w-full max-w-sm px-6 text-center flex flex-col items-center justify-center transition-all duration-700 ease-out will-change-transform">
-
-            <!-- Encabezado superior en 2 líneas exactas en #5D2536 -->
-            <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#5D2536] font-semibold leading-[1.85] mb-7 select-none">
-                ✦ NOCHE ESTRELLADA • MIS XV<br>AÑOS ✦
-            </p>
-
-            <!-- Escenario del Sello Circular Rosa sobre Rosa + 2 destellos exteriores ✦ -->
-            <div class="relative inline-flex items-center justify-center mb-8">
-
-                <!-- Destello exterior arriba a la derecha (#DFB1BE) -->
-                <svg class="absolute top-3 right-3 sm:top-4 sm:right-4 w-4 h-4 pointer-events-none animate-sparkle-1 z-[5]" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 1 L14.3 9.7 L23 12 L14.3 14.3 L12 23 L9.7 14.3 L1 12 L9.7 9.7 Z" fill="#DFB1BE"/>
-                </svg>
-
-                <!-- Destello exterior abajo a la izquierda (#C37D90) -->
-                <svg class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 w-4 h-4 pointer-events-none animate-sparkle-3 z-[5]" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 1 L14.3 9.7 L23 12 L14.3 14.3 L12 23 L9.7 14.3 L1 12 L9.7 9.7 Z" fill="#C37D90"/>
-                </svg>
-
-                <!-- Medallón Circular Rosa Pastel (CERO círculo blanco) -->
-                <button type="button" onclick="openInvitationEnvelope()" aria-label="Abrir invitación"
-                    class="emily-seal-medallion group focus:outline-none cursor-pointer select-none hover:scale-[1.025] active:scale-95">
-                    <div id="monogram-slot-portal" class="w-[82%] h-[82%] flex items-center justify-center"></div>
-                </button>
-            </div>
-
-            <!-- Botón Cápsula ✦ ABRIR INVITACIÓN ✦ -->
-            <button type="button" onclick="openInvitationEnvelope()"
-                class="open-invitation-pill-btn text-white font-sans font-semibold text-xs tracking-[0.22em] uppercase flex items-center justify-center gap-3 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 rose-sheen">
-                <span>✦</span>
-                <span>ABRIR INVITACIÓN</span>
-                <span>✦</span>
+            <!-- Botón transparente con pulso luminoso sutil sobre el sello central -->
+            <button id="seal-trigger-btn" type="button" onclick="openInvitationEnvelope()"
+                class="seal-pulse-btn" aria-label="Tocar sello para abrir invitación">
             </button>
 
-            <!-- Etiqueta discreta debajo del botón SOLO si la URL trae ?invitado=... -->
-            <div id="portal-guest-badge" class="hidden mt-5 px-5 py-2 rounded-full bg-[#FDF1F3]/95 border border-[#E5B3C0] shadow-sm max-w-xs">
-                <p class="text-xs text-[#5D2536] truncate">
-                    <span class="text-[10px] uppercase tracking-[0.16em] text-[#9A4C5E] font-semibold mr-1">Pase reservado para:</span>
-                    <strong id="portal-guest-label" class="font-serif text-base font-bold text-[#5D2536]"></strong>
-                </p>
+            <!-- Etiqueta discreta de Pase Personalizado (visible SOLO si la URL trae ?invitado=...) -->
+            <div id="env-bottom-ui" class="absolute inset-x-0 top-3 z-[6] flex justify-center px-4 pointer-events-none transition-opacity duration-300">
+                <div id="portal-guest-badge" class="hidden px-4 py-1 rounded-full bg-[#FFF5F6]/90 border border-[#D4A86A]/70 shadow-sm backdrop-blur-sm max-w-[260px]">
+                    <p class="text-[10.5px] text-[#5D2536] truncate">
+                        <span class="text-[8.5px] uppercase tracking-[0.16em] text-[#8E5D34] font-semibold mr-1">Pase:</span>
+                        <strong id="portal-guest-label" class="font-serif text-xs font-bold text-[#5D2536]"></strong>
+                    </p>
+                </div>
             </div>
+
         </div>
     </div>
 
@@ -1209,7 +1217,7 @@
             </div>
         </section>
 
-        <!-- 5.10 CIERRE MINIMALISTA AL PIE (SIN ESCENA DE VALS) -->
+        <!-- 5.10 CIERRE MINIMALISTA AL PIE -->
         <footer class="reveal-section opacity-0 translate-y-6 transition-all duration-700 pt-8 pb-6 text-center">
             <div class="w-32 h-32 mx-auto -mb-3 opacity-95 flex items-center justify-center">
                 <div id="monogram-slot-footer" class="w-full h-full flex items-center justify-center"></div>
@@ -1244,14 +1252,15 @@
     </div>
 
     <!-- =========================================================================
-         JAVASCRIPT: SELLO E, PORTAL, AUDIO, QR, BOLETO PNG, RSVP SHEETS & GLITTER 60FPS
+         JAVASCRIPT: SOBRE REAL, MONOGRAMA E, AUDIO, QR, BOLETO PNG, RSVP & GLITTER
          ========================================================================= -->
     <script>
         const QR_VERIFIER_FILE = 'creadorpases.html';
         const EMILY_RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyi8odqimeAtIxgULw4vV07yWCdxYBwmt7WR_6csaohqG-79MXN16hSKMhJuPoYAwbMuA/exec';
         const RSVP_STORAGE_KEY = 'emily_xv_rsvp_confirmacion_v2';
+        const OFFICIAL_ENVELOPE_COVER_URL = 'https://i.postimg.cc/QtvKgk9z/Whats-App-Image-2026-12-29-at-1-10-30-PM.jpg';
 
-        // Asegura que el recorte circular SVG del monograma "E" no tenga conflicto con clip-path CSS
+        // Asegura que el recorte circular SVG del monograma "E" interior no tenga conflicto con clip-path CSS
         (function patchMonogramRenderer() {
             const origBuilder = window.createIdenticalRoseBerryESvg;
             if (typeof origBuilder === 'function') {
@@ -1264,21 +1273,29 @@
             }
         })();
 
-        // Hidrata los 4 sellos "E" (Portal, Hero, Pase QR y Footer) sin fondo blanco
+        // Hidrata los sellos "E" interiores (Hero, Pase QR y Footer) y verifica la portada oficial del sobre
         document.addEventListener('DOMContentLoaded', () => {
-            if (typeof window.createIdenticalRoseBerryESvg !== 'function') return;
-            const slots = [
-                ['monogram-slot-portal', 'portal'],
-                ['monogram-slot-hero', 'hero'],
-                ['monogram-slot-pass', 'pass'],
-                ['monogram-slot-footer', 'footer']
-            ];
-            for (let i = 0; i < slots.length; i++) {
-                const el = document.getElementById(slots[i][0]);
-                if (el) {
-                    el.innerHTML = window.createIdenticalRoseBerryESvg(slots[i][1], 'w-full h-full block');
+            if (typeof window.createIdenticalRoseBerryESvg === 'function') {
+                const slots = [
+                    ['monogram-slot-hero', 'hero'],
+                    ['monogram-slot-pass', 'pass'],
+                    ['monogram-slot-footer', 'footer']
+                ];
+                for (let i = 0; i < slots.length; i++) {
+                    const el = document.getElementById(slots[i][0]);
+                    if (el) {
+                        el.innerHTML = window.createIdenticalRoseBerryESvg(slots[i][1], 'w-full h-full block');
+                    }
                 }
             }
+
+            const coverCheck = new Image();
+            coverCheck.onerror = () => {
+                document.querySelectorAll('.envelope-img-layer').forEach(layer => {
+                    layer.style.backgroundImage = "url('sobre.jpg')";
+                });
+            };
+            coverCheck.src = OFFICIAL_ENVELOPE_COVER_URL;
         });
 
         // --------------------------------------------------
@@ -1344,7 +1361,7 @@
         }
 
         // --------------------------------------------------
-        // 2. APERTURA DEL SOBRE Y AUDIO (cancionemily.mp3)
+        // 2. APERTURA DEL SOBRE REAL (sobre.jpg) Y AUDIO (cancionemily.mp3)
         // --------------------------------------------------
         const bgAudio = document.getElementById('bg-music');
         const musicPausedSvg = document.getElementById('music-icon-paused');
@@ -1364,25 +1381,26 @@
             }
         }
 
+        let isEnvelopeOpening = false;
         function openInvitationEnvelope() {
+            if (isEnvelopeOpening) return;
+            isEnvelopeOpening = true;
+
             const portal = document.getElementById('welcome-portal');
-            const stage = document.getElementById('portal-center-stage');
-            const leftDoor = document.getElementById('door-left');
-            const rightDoor = document.getElementById('door-right');
-            const seam = document.getElementById('door-seam');
+            const frame = document.getElementById('envelope-cover-frame');
+            const bottomUi = document.getElementById('env-bottom-ui');
             const flash = document.getElementById('portal-flash');
 
             if (portal) {
                 portal.style.pointerEvents = 'none';
-                portal.style.backgroundColor = 'transparent';
+                portal.style.background = 'transparent';
             }
-            if (seam) seam.style.opacity = '0';
-            if (stage) {
-                stage.style.transform = 'scale(0.94)';
-                stage.style.opacity = '0';
+            if (bottomUi) bottomUi.style.opacity = '0';
+
+            if (frame) {
+                frame.style.boxShadow = 'none';
+                frame.classList.add('envelope-open');
             }
-            if (leftDoor) leftDoor.style.transform = 'translate3d(-102%, 0, 0)';
-            if (rightDoor) rightDoor.style.transform = 'translate3d(102%, 0, 0)';
 
             if (flash) {
                 flash.classList.remove('opacity-0');
@@ -1390,13 +1408,13 @@
                 setTimeout(() => {
                     flash.classList.remove('opacity-100');
                     flash.classList.add('opacity-0');
-                }, 420);
+                }, 460);
             }
 
             if (portal) {
                 setTimeout(() => {
                     portal.style.display = 'none';
-                }, 980);
+                }, 1200);
             }
 
             playBackgroundMusic();
