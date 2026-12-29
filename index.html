@@ -337,8 +337,8 @@
         }
 
         /* =====================================================================
-           2. PORTADA CON IMAGEN REAL "sobre.jpg" (100dvh, max-width 450px)
-              DOS CAPAS SUPERPUESTAS CON CLIP-PATH + PULSO SUTIL EN EL SELLO
+           2. PORTADA CON IMAGEN REAL "sobre.jpg" A PANTALLA COMPLETA
+              LATERALES RELLENOS CON EL MISMO DISEÑO PLANO 2D + SELLO ANIMADO
            ===================================================================== */
         #welcome-portal {
             display: flex;
@@ -346,7 +346,7 @@
             justify-content: center;
             width: 100%;
             height: 100dvh;
-            background: radial-gradient(circle at 50% 45%, #F7D6DA 0%, #EFC3C9 60%, #E5B2B9 100%);
+            background: #F3C8C7;
             transition: background 0.95s ease, opacity 0.95s ease;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
@@ -355,50 +355,91 @@
         .envelope-cover-frame {
             position: relative;
             width: 100%;
-            max-width: 450px;
             height: 100dvh;
             margin: 0 auto;
             overflow: hidden;
-            box-shadow: 0 22px 60px rgba(122, 52, 64, 0.24);
-            transition: box-shadow 0.6s ease;
         }
 
-        .envelope-img-layer {
+        .portal-half-sheet {
             position: absolute;
             inset: 0;
-            background-image: url('https://i.postimg.cc/QtvKgk9z/Whats-App-Image-2026-12-29-at-1-10-30-PM.jpg'), url('sobre.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
             will-change: transform, opacity;
             transition:
                 transform 1.15s cubic-bezier(0.65, 0, 0.25, 1),
                 opacity 0.95s ease;
         }
 
+        #portal-top-half {
+            z-index: 3;
+        }
+
+        #portal-bottom-half {
+            z-index: 2;
+        }
+
+        /* Diseño plano 2D del mismo papel rosa pastel, fileteado dorado y motivos florales para rellenar laterales en pantallas anchas */
+        .envelope-side-fill {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #side-fill-top {
+            background: linear-gradient(180deg, #F5CECD 0%, #F2C5C5 100%);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 35.6%, 0% 35.6%);
+            -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 35.6%, 0% 35.6%);
+        }
+
+        #side-fill-bottom {
+            background: linear-gradient(180deg, #F1C3C3 0%, #EEBABA 100%);
+            clip-path: polygon(0% 35%, 100% 35%, 100% 100%, 0% 100%);
+            -webkit-clip-path: polygon(0% 35%, 100% 35%, 100% 100%, 0% 100%);
+        }
+
+        .envelope-img-layer {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: min(100%, 69dvh);
+            height: 100dvh;
+            transform: translateX(-50%);
+            background-image: url('https://i.postimg.cc/QtvKgk9z/Whats-App-Image-2026-12-29-at-1-10-30-PM.jpg'), url('sobre.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        @media (min-aspect-ratio: 72/100) {
+            .envelope-img-layer {
+                -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.2%, #000 96.8%, transparent 100%);
+                mask-image: linear-gradient(90deg, transparent 0%, #000 3.2%, #000 96.8%, transparent 100%);
+            }
+        }
+
         /* Capa superior: solapa triangular que baja hasta el sello central (55.5% de altura) rodeando el lacre */
         #envelope-flap-top {
-            z-index: 3;
-            background-color: #F6D2D6;
+            background-color: #F4CACA;
             clip-path: polygon(0% 0%, 100% 0%, 100% 35.5%, 61.5% 53.5%, 59.8% 59.5%, 55.2% 62.6%, 50% 63.3%, 44.8% 62.6%, 40.2% 59.5%, 38.5% 53.5%, 0% 35.5%);
             -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 35.5%, 61.5% 53.5%, 59.8% 59.5%, 55.2% 62.6%, 50% 63.3%, 44.8% 62.6%, 40.2% 59.5%, 38.5% 53.5%, 0% 35.5%);
         }
 
         /* Capa inferior: resto del sobre con traslape sutil bajo la solapa para que cerrado luzca 100% continuo */
         #envelope-flap-bottom {
-            z-index: 2;
-            background-color: #F1C5CA;
+            background-color: #F0C2C3;
             clip-path: polygon(0% 34.5%, 39% 53%, 50% 55.5%, 61% 53%, 100% 34.5%, 100% 100%, 0% 100%);
             -webkit-clip-path: polygon(0% 34.5%, 39% 53%, 50% 55.5%, 61% 53%, 100% 34.5%, 100% 100%, 0% 100%);
         }
 
-        /* Estados de apertura: solapa superior hacia arriba e inferior hacia abajo con desvanecimiento suave */
-        .envelope-open #envelope-flap-top {
+        /* Estados de apertura: toda la pantalla superior sube y la inferior baja con desvanecimiento suave */
+        .envelope-open #portal-top-half {
             transform: translate3d(0, -102%, 0);
             opacity: 0;
         }
 
-        .envelope-open #envelope-flap-bottom {
+        .envelope-open #portal-bottom-half {
             transform: translate3d(0, 102%, 0);
             opacity: 0;
         }
@@ -537,16 +578,123 @@
     </div>
 
     <!-- =========================================================================
-         2. PORTADA VERTICAL CENTRADA CON IMAGEN REAL "sobre.jpg" (100dvh, max-width 450px)
+         2. PORTADA A PANTALLA COMPLETA CON IMAGEN REAL "sobre.jpg" + EXTENSIÓN PLANA DEL MISMO DISEÑO
          ========================================================================= -->
     <div id="welcome-portal" class="fixed inset-0 z-[9999] overflow-hidden">
         <div id="envelope-cover-frame" class="envelope-cover-frame">
 
-            <!-- Capa inferior: resto del sobre -->
-            <div id="envelope-flap-bottom" class="envelope-img-layer" aria-hidden="true"></div>
+            <!-- Mitad inferior a pantalla completa (extensión lateral 2D + cuerpo del sobre) -->
+            <div id="portal-bottom-half" class="portal-half-sheet" aria-hidden="true">
+                <div id="side-fill-bottom" class="envelope-side-fill">
+                    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" class="w-full h-full block">
+                        <!-- Marcos y filetes dorados laterales inferiores -->
+                        <line x1="22" y1="320" x2="22" y2="878" stroke="#CFA16B" stroke-width="2"/>
+                        <line x1="1418" y1="320" x2="1418" y2="878" stroke="#CFA16B" stroke-width="2"/>
+                        <line x1="22" y1="878" x2="1418" y2="878" stroke="#CFA16B" stroke-width="2"/>
+                        <line x1="34" y1="330" x2="34" y2="866" stroke="#E7C99E" stroke-width="1"/>
+                        <line x1="1406" y1="330" x2="1406" y2="866" stroke="#E7C99E" stroke-width="1"/>
 
-            <!-- Capa superior: solapa triangular hasta el sello central (55% de altura) -->
-            <div id="envelope-flap-top" class="envelope-img-layer" aria-hidden="true"></div>
+                        <!-- Ramas grabadas planas en tono rosa pastel (izquierda) -->
+                        <g fill="#F8DFDF" stroke="#E1AEAF" stroke-width="1">
+                            <path d="M55 830 Q145 710 250 610" fill="none" stroke="#CFA16B" stroke-width="1.4"/>
+                            <ellipse cx="115" cy="750" rx="22" ry="8" transform="rotate(-35 115 750)"/>
+                            <ellipse cx="155" cy="722" rx="20" ry="7" transform="rotate(15 155 722)"/>
+                            <ellipse cx="178" cy="680" rx="22" ry="8" transform="rotate(-40 178 680)"/>
+                            <ellipse cx="218" cy="656" rx="19" ry="7" transform="rotate(12 218 656)"/>
+                            <ellipse cx="130" cy="520" rx="24" ry="9" transform="rotate(28 130 520)"/>
+                            <ellipse cx="175" cy="548" rx="20" ry="7" transform="rotate(-22 175 548)"/>
+                            <ellipse cx="220" cy="500" rx="18" ry="6" transform="rotate(20 220 500)"/>
+                        </g>
+
+                        <!-- Ramas grabadas planas en tono rosa pastel (derecha) -->
+                        <g fill="#F8DFDF" stroke="#E1AEAF" stroke-width="1">
+                            <path d="M1385 830 Q1295 710 1190 610" fill="none" stroke="#CFA16B" stroke-width="1.4"/>
+                            <ellipse cx="1325" cy="750" rx="22" ry="8" transform="rotate(35 1325 750)"/>
+                            <ellipse cx="1285" cy="722" rx="20" ry="7" transform="rotate(-15 1285 722)"/>
+                            <ellipse cx="1262" cy="680" rx="22" ry="8" transform="rotate(40 1262 680)"/>
+                            <ellipse cx="1222" cy="656" rx="19" ry="7" transform="rotate(-12 1222 656)"/>
+                            <ellipse cx="1310" cy="520" rx="24" ry="9" transform="rotate(-28 1310 520)"/>
+                            <ellipse cx="1265" cy="548" rx="20" ry="7" transform="rotate(22 1265 548)"/>
+                            <ellipse cx="1220" cy="500" rx="18" ry="6" transform="rotate(-20 1220 500)"/>
+                        </g>
+
+                        <!-- Rosas planas 2D, florecitas blancas y pétalos sueltos en esquinas inferiores -->
+                        <g>
+                            <circle cx="82" cy="822" r="44" fill="#E8A6AC"/>
+                            <circle cx="82" cy="822" r="30" fill="#F2BDC1"/>
+                            <circle cx="82" cy="822" r="16" fill="#E2969D"/>
+                            <circle cx="146" cy="842" r="26" fill="#EFAEB3"/>
+                            <circle cx="146" cy="842" r="14" fill="#E2969D"/>
+                            <circle cx="56" cy="756" r="7" fill="#FFF7F5"/>
+                            <circle cx="128" cy="788" r="6" fill="#FFF7F5"/>
+                            <ellipse cx="235" cy="785" rx="18" ry="11" fill="#ECA7AD" transform="rotate(-24 235 785)"/>
+                            <ellipse cx="195" cy="445" rx="16" ry="10" fill="#ECA7AD" transform="rotate(18 195 445)"/>
+
+                            <circle cx="1358" cy="822" r="44" fill="#E8A6AC"/>
+                            <circle cx="1358" cy="822" r="30" fill="#F2BDC1"/>
+                            <circle cx="1358" cy="822" r="16" fill="#E2969D"/>
+                            <circle cx="1294" cy="842" r="26" fill="#EFAEB3"/>
+                            <circle cx="1294" cy="842" r="14" fill="#E2969D"/>
+                            <circle cx="1384" cy="756" r="7" fill="#FFF7F5"/>
+                            <circle cx="1312" cy="788" r="6" fill="#FFF7F5"/>
+                            <ellipse cx="1205" cy="785" rx="18" ry="11" fill="#ECA7AD" transform="rotate(24 1205 785)"/>
+                            <ellipse cx="1245" cy="445" rx="16" ry="10" fill="#ECA7AD" transform="rotate(-18 1245 445)"/>
+                        </g>
+                    </svg>
+                </div>
+                <div id="envelope-flap-bottom" class="envelope-img-layer"></div>
+            </div>
+
+            <!-- Mitad superior a pantalla completa (extensión lateral 2D + solapa triangular con sello) -->
+            <div id="portal-top-half" class="portal-half-sheet" aria-hidden="true">
+                <div id="side-fill-top" class="envelope-side-fill">
+                    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" class="w-full h-full block">
+                        <!-- Fileteado dorado superior y línea de unión de la solapa al 35.5% -->
+                        <line x1="22" y1="22" x2="1418" y2="22" stroke="#CFA16B" stroke-width="2"/>
+                        <line x1="22" y1="22" x2="22" y2="320" stroke="#CFA16B" stroke-width="2"/>
+                        <line x1="1418" y1="22" x2="1418" y2="320" stroke="#CFA16B" stroke-width="2"/>
+                        <line x1="0" y1="316" x2="1440" y2="316" stroke="#E9CB9F" stroke-width="1.5"/>
+                        <line x1="0" y1="319" x2="1440" y2="319" stroke="#C79962" stroke-width="2.5"/>
+
+                        <!-- Ramas grabadas planas y perlitas doradas en laterales superiores -->
+                        <g fill="#F8DFDF" stroke="#E1AEAF" stroke-width="1">
+                            <path d="M70 75 Q165 165 265 255" fill="none" stroke="#CFA16B" stroke-width="1.4"/>
+                            <ellipse cx="145" cy="145" rx="22" ry="8" transform="rotate(32 145 145)"/>
+                            <ellipse cx="185" cy="168" rx="20" ry="7" transform="rotate(-18 185 168)"/>
+                            <ellipse cx="215" cy="212" rx="22" ry="8" transform="rotate(28 215 212)"/>
+                            <circle cx="272" cy="245" r="4" fill="#DFB883" stroke="#B68B55"/>
+
+                            <path d="M1370 75 Q1275 165 1175 255" fill="none" stroke="#CFA16B" stroke-width="1.4"/>
+                            <ellipse cx="1295" cy="145" rx="22" ry="8" transform="rotate(-32 1295 145)"/>
+                            <ellipse cx="1255" cy="168" rx="20" ry="7" transform="rotate(18 1255 168)"/>
+                            <ellipse cx="1225" cy="212" rx="22" ry="8" transform="rotate(-28 1225 212)"/>
+                            <circle cx="1168" cy="245" r="4" fill="#DFB883" stroke="#B68B55"/>
+                        </g>
+
+                        <!-- Rosas planas 2D, florecitas blancas y pétalos sueltos en esquinas superiores -->
+                        <g>
+                            <circle cx="82" cy="78" r="44" fill="#E8A6AC"/>
+                            <circle cx="82" cy="78" r="30" fill="#F2BDC1"/>
+                            <circle cx="82" cy="78" r="16" fill="#E2969D"/>
+                            <circle cx="148" cy="60" r="25" fill="#EFAEB3"/>
+                            <circle cx="148" cy="60" r="13" fill="#E2969D"/>
+                            <circle cx="58" cy="142" r="7" fill="#FFF7F5"/>
+                            <circle cx="132" cy="116" r="6" fill="#FFF7F5"/>
+                            <ellipse cx="238" cy="122" rx="18" ry="11" fill="#ECA7AD" transform="rotate(22 238 122)"/>
+
+                            <circle cx="1358" cy="78" r="44" fill="#E8A6AC"/>
+                            <circle cx="1358" cy="78" r="30" fill="#F2BDC1"/>
+                            <circle cx="1358" cy="78" r="16" fill="#E2969D"/>
+                            <circle cx="1292" cy="60" r="25" fill="#EFAEB3"/>
+                            <circle cx="1292" cy="60" r="13" fill="#E2969D"/>
+                            <circle cx="1382" cy="142" r="7" fill="#FFF7F5"/>
+                            <circle cx="1308" cy="116" r="6" fill="#FFF7F5"/>
+                            <ellipse cx="1202" cy="122" rx="18" ry="11" fill="#ECA7AD" transform="rotate(-22 1202 122)"/>
+                        </g>
+                    </svg>
+                </div>
+                <div id="envelope-flap-top" class="envelope-img-layer"></div>
+            </div>
 
             <!-- Botón transparente con pulso luminoso sutil sobre el sello central -->
             <button id="seal-trigger-btn" type="button" onclick="openInvitationEnvelope()"
@@ -1157,9 +1305,15 @@
                 <h2 class="font-alex text-5xl sm:text-6xl text-palorosa-700 py-1 mb-2">
                     Confirmar Asistencia
                 </h2>
-                <p class="text-xs sm:text-sm text-palorosa-700 leading-relaxed mb-6">
+                <p class="text-xs sm:text-sm text-palorosa-700 leading-relaxed mb-4">
                     Esperamos contar con tu presencia en esta noche mágica. Por favor confírmanos tu asistencia.
                 </p>
+
+                <div class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-pastel-100 border border-palorosa-300 text-[11px] sm:text-xs text-palorosa-800 font-medium leading-snug mb-6 shadow-sm">
+                    <span class="text-palorosa-500">✦</span>
+                    <span>Favor de confirmar asistencia antes del <strong class="font-bold text-palorosa-700">26 de febrero del 2027</strong></span>
+                    <span class="text-palorosa-500">✦</span>
+                </div>
 
                 <!-- Formulario minimalista: únicamente Nombre/Familia y Sí/No -->
                 <form id="rsvp-form" class="space-y-5 text-left">
